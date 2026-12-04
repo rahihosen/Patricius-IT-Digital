@@ -1,0 +1,13 @@
+/* PALETTE OPTION 2 - Deep teal and coral
+   Swap palettes by changing ONE line in index.html:
+   <link rel="stylesheet" href="assets/css/palettes/option-2-deep-teal-coral.css">
+   Every colour on the site comes from these variables. */
+:root{
+  --color-primary:#0F766E;        /* buttons, headings, links */
+  --color-primary-dark:#0B3B3A;   /* hover, dark sections, footer */
+  --color-accent:#FF7A59;         /* highlights, bars, accents (decorative) */
+  --color-accent-text:#C2412D;    /* accent colour safe to use for text on light backgrounds */
+  --color-bg:#F5FAF8;             /* page background */
+  --color-soft:#D9F0EA;           /* soft tint sections, icon circles */
+  --color-text:#16302E;           /* body text */
+}

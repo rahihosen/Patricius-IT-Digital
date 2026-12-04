@@ -1,0 +1,394 @@
+/* ============================================================
+   MAIN SCRIPT - page behaviour. Reads settings from config.js.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var S = window.SITE || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var ICON = function (id) { return '<svg class="ic" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; };
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+  /* ---------- 1. Fill in company name etc. from config.js ---------- */
+  var computed = {
+    initial: (S.name || '').trim().charAt(0).toUpperCase(),
+    year: new Date().getFullYear()
+  };
+  $$('[data-site]').forEach(function (el) {
+    var key = el.getAttribute('data-site');
+    var val = (key in computed) ? computed[key] : S[key];
+    if (val !== undefined && val !== null) el.textContent = val;
+  });
+  document.title = (S.name || '') + (S.tagline ? ' - ' + S.tagline : '');
+  var meta = $('meta[name="description"]');
+  if (meta && S.description) meta.setAttribute('content', S.description);
+
+  // Footer contact lines + social links (only shown when set in config.js)
+  var lines = $('#contactLines');
+  if (lines) {
+    if (S.email) lines.insertAdjacentHTML('beforeend', '<li>' + ICON('mail') + '<a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a></li>');
+    if (S.phone) lines.insertAdjacentHTML('beforeend', '<li>' + ICON('phone') + '<a href="tel:' + esc(S.phone.replace(/\s/g, '')) + '">' + esc(S.phone) + '</a></li>');
+  }
+  var soc = $('#socials');
+  if (soc && S.socials) {
+    Object.keys(S.socials).forEach(function (k) {
+      if (S.socials[k]) soc.insertAdjacentHTML('beforeend', '<a href="' + esc(S.socials[k]) + '" target="_blank" rel="noopener">' + esc(k) + '</a>');
+    });
+  }
+
+  /* ---------- 2. Toast + pages that are not built yet ---------- */
+  var toastEl = $('#toast'), toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-page]');
+    if (!a) return;
+    var file = (a.getAttribute('href') || '').split('#')[0];
+    if ((S.pagesBuilt || []).indexOf(file) === -1) {
+      e.preventDefault();
+      if (dlg.open) dlg.close();
+      setMega(false);
+      toast('This page will be built next. The landing page comes first.');
+    }
+  });
+
+  /* ---------- 3. Mobile menu + services dropdown ---------- */
+  var nav = $('#nav'), menuBtn = $('#menuToggle'), mega = $('#mega'), megaBtn = $('#megaToggle');
+  menuBtn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+  });
+  function setMega(open) {
+    mega.classList.toggle('open', open);
+    megaBtn.setAttribute('aria-expanded', open);
+  }
+  megaBtn.addEventListener('click', function (e) { e.stopPropagation(); setMega(!mega.classList.contains('open')); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.navservice')) setMega(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMega(false); toggleChat(false); } });
+  var navService = $('.navservice');
+  var hoverOK = window.matchMedia('(min-width:991px) and (hover:hover)');
+  navService.addEventListener('mouseenter', function () { if (hoverOK.matches) setMega(true); });
+  navService.addEventListener('mouseleave', function () { if (hoverOK.matches) setMega(false); });
+
+  /* ---------- 4. Sub-navigation: appears after the first section, then highlights while scrolling ---------- */
+  var subnav = $('.subnav'), hero = $('#top'), siteHeader = $('.siteheader'), ticking = false;
+  function checkSubnav() {
+    ticking = false;
+    subnav.classList.toggle('show', hero.getBoundingClientRect().bottom <= siteHeader.offsetHeight);
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(checkSubnav); }
+  }, { passive: true });
+  window.addEventListener('resize', checkSubnav);
+  checkSubnav();
+  var subLinks = $$('#subnav a');
+  var subWrap = $('#subnav'), ind = document.createElement('span'), indPlaced = false;
+  ind.className = 'sub-ind nomove'; ind.setAttribute('aria-hidden', 'true');
+  subWrap.appendChild(ind);
+  function placeInd(follow) {
+    var a = $('#subnav a.active');
+    if (!a) { ind.style.opacity = 0; indPlaced = false; return; }
+    ind.classList.toggle('nomove', !indPlaced);          // first placement: no travel from nowhere
+    ind.style.width = a.offsetWidth + 'px';
+    ind.style.transform = 'translate(' + a.offsetLeft + 'px,' + (a.offsetTop + a.offsetHeight - 2) + 'px)';
+    ind.style.opacity = 1;
+    indPlaced = true;
+    if (follow && subWrap.scrollWidth > subWrap.clientWidth) {   // small screens: keep the active link in view
+      subWrap.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' });
+    }
+  }
+  function setActive(id) {
+    subLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + id); });
+    placeInd(true);
+  }
+  window.addEventListener('resize', function () { placeInd(false); });
+  window.addEventListener('load', function () { placeInd(false); });
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  $$('main section[id]').forEach(function (s) { spy.observe(s); });
+  subLinks.forEach(function (l) {
+    l.addEventListener('click', function () { nav.classList.remove('open'); });
+  });
+
+  /* ---------- 5. FAQ: one open at a time ---------- */
+  $$('#faqList details').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) $$('#faqList details').forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+
+  /* ---------- 6. Dialog ---------- */
+  var dlg = $('#dlg'), dlgBody = $('#dlgBody');
+  function openDialog(html, noFocus) {
+    dlgBody.innerHTML = html;
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    if (!noFocus) {
+      var first = dlgBody.querySelector('input,select,textarea,.btn');
+      if (first) first.focus();
+    }
+  }
+  $('#dlgClose').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  /* ---- Free Consultation / Free Trial request form ---- */
+  var GOALS = ['Generate more leads', 'Get more demos or signups', 'Improve search visibility', 'Build brand awareness',
+    'Improve website conversions', 'Automate marketing and follow-ups', 'Other / not sure'];
+  var BUDGETS = ['Under BDT 15,000', 'BDT 15,000-30,000', 'BDT 30,000-60,000', 'BDT 60,000+',
+    'Under USD 300', 'USD 300-600', 'USD 600-1,200', 'USD 1,200+'];
+  function opts(list, ph) {
+    return '<option value="">' + esc(ph) + '</option>' + list.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+  }
+  var COPY = {
+    consult: {
+      label: 'Free consultation',
+      title: 'Let’s talk about <em>your software.</em>',
+      lead: 'Tell us what you’re building and where you want to grow. We’ll review your goals and suggest the next step.',
+      expect: ['A quick review of your goals', 'A tailored recommendation', 'No commitment'],
+      button: 'Request Free Consultation'
+    },
+    trial: {
+      label: 'Free trial',
+      title: 'Test our approach <em>on your software.</em>',
+      lead: 'Get an initial SEO and AI visibility audit to see where your software could improve.',
+      expect: ['Initial search and AI visibility review', 'Practical opportunities to improve', 'Scope and eligibility confirmed by our team'],
+      button: 'Request Free Trial',
+      notice: '<strong>Standard Free Trial</strong><br>Proposed initial SEO and AI visibility audit. Final deliverables, duration and eligibility will be confirmed before work starts. No free advertising spend.'
+    }
+  };
+  function requestForm(kind, carry) {
+    carry = carry || {};
+    var c = COPY[kind];
+    openDialog(
+      '<span class="label">' + c.label + '</span><h2 id="dlgTitle">' + c.title + '</h2><p>' + c.lead + '</p>' +
+      '<ul class="expect">' + c.expect.map(function (x) { return '<li>' + ICON('check-circle') + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<form class="form" id="reqForm" novalidate>' +
+        '<div class="tabs" role="tablist">' +
+          '<button type="button" role="tab" data-tab="consult" aria-selected="' + (kind === 'consult') + '">Free Consultation</button>' +
+          '<button type="button" role="tab" data-tab="trial" aria-selected="' + (kind === 'trial') + '">Free Trial</button>' +
+        '</div>' +
+        (c.notice ? '<div class="notice">' + c.notice + '</div>' : '') +
+        '<label for="f-name">Your name *</label><input class="field" id="f-name" name="name" required autocomplete="name" placeholder="Your full name">' +
+        '<label for="f-email">Work email *</label><input class="field" id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">' +
+        '<label for="f-site">Company / software website *</label><input class="field" id="f-site" name="website" required inputmode="url" placeholder="e.g. yourcompany.com">' +
+        '<label for="f-goal">Primary goal *</label><select class="field" id="f-goal" name="goal" required>' + opts(GOALS, 'Select your primary goal') + '</select>' +
+        '<div class="two"><div><label for="f-budget">Estimated budget (optional)</label><select class="field" id="f-budget" name="budget">' + opts(BUDGETS, 'Select budget range') + '</select></div>' +
+        '<div><label for="f-phone">Phone / WhatsApp (optional)</label><input class="field" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone or WhatsApp"></div></div>' +
+        '<label class="check"><input type="checkbox" name="consent" id="f-consent"><span>I agree to be contacted about this inquiry. See our <a href="privacy.html" data-page>Privacy Policy</a>.</span></label>' +
+        '<p class="err" id="f-err" role="alert" hidden></p>' +
+        '<button class="btn" type="submit">' + c.button + '</button>' +
+      '</form>', true);
+    var form = $('#reqForm');
+    Object.keys(carry).forEach(function (k) { if (form.elements[k] && k !== 'consent') form.elements[k].value = carry[k]; });
+    if (!carry.name) form.elements.name.focus();
+    $$('.tabs button', form).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-tab');
+        if (t !== kind) requestForm(t, readForm(form));
+      });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = $('#f-err');
+      var d = readForm(form);
+      var miss = !d.name || !d.website || !d.goal;
+      if (miss || !/^\S+@\S+\.\S+$/.test(d.email || '')) {
+        err.hidden = false;
+        err.textContent = 'Please complete your name, a valid email, website and goal.';
+        return;
+      }
+      if (!form.elements.consent.checked) {
+        err.hidden = false;
+        err.textContent = 'Please tick the box to agree to be contacted.';
+        return;
+      }
+      err.hidden = true;
+      d.type = kind;
+      var endpoint = S.forms && S.forms.endpoint;
+      if (!endpoint) { thanks(kind, false); return; }
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { if (!r.ok) throw new Error(); thanks(kind, true); })
+        .catch(function () { err.hidden = false; err.textContent = 'Sorry, something went wrong. Please try again or message us on WhatsApp.'; });
+    });
+  }
+  function readForm(form) {
+    var d = {};
+    new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
+    return d;
+  }
+  function thanks(kind, sent) {
+    openDialog('<div class="thanks"><div class="tick">' + ICON('check') + '</div><h2 id="dlgTitle">Thank <em>you!</em></h2>' +
+      '<p>Your request has been received. Our team will review your details and contact you soon.</p>' +
+      (kind === 'trial' ? '<p>A trial request is not an approval. Our team will confirm eligibility and scope first.</p>' : '') +
+      (sent ? '' : '<p class="note">Preview mode: this form is not connected yet, so nothing was sent. Set the form address in <code>config.js</code>.</p>') +
+      '<div class="actions" style="justify-content:center"><button class="btn" data-close>Back to Home</button>' +
+      '<a class="btn btn-out" href="services.html" data-page>Explore Services</a></div></div>');
+  }
+
+  function videoDialog(title) {
+    var html = '<span class="label">Video</span><h2 id="dlgTitle">' + esc(title || 'How we help software businesses grow') + '</h2>';
+    if (S.introVideoUrl && !title) {
+      html += '<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden"><iframe src="' + esc(S.introVideoUrl) +
+        '" title="Introduction video" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+    } else {
+      html += '<p>The approved video has not been added yet. This is a placeholder.</p>' +
+        '<p>To add the introduction video, paste its embed link into <code>introVideoUrl</code> in <code>config.js</code>.</p>' +
+        '<div class="actions"><button class="btn" data-close>Back to website</button></div>';
+    }
+    openDialog(html);
+  }
+
+  function whatsapp() {
+    var n = (S.whatsappNumber || '').replace(/\D/g, '');
+    if (!n) {
+      openDialog('<span class="label">WhatsApp</span><h2 id="dlgTitle">Talk to our team.</h2>' +
+        '<p>The official WhatsApp number has not been added yet.</p><p>Add it in <code>config.js</code> (<code>whatsappNumber</code>) and this button will open the chat.</p>' +
+        '<div class="actions"><button class="btn" data-close>Back to website</button></div>');
+      return;
+    }
+    window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(S.whatsappMessage || ''), '_blank', 'noopener');
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-open],[data-whatsapp],[data-close]');
+    if (!t) return;
+    if (t.hasAttribute('data-close')) { dlg.close(); return; }
+    if (t.hasAttribute('data-whatsapp')) { e.preventDefault(); whatsapp(); return; }
+    var what = t.getAttribute('data-open');
+    toggleChat(false);
+    setMega(false);
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.querySelector('use').setAttribute('href', '#i-menu');
+    if (what === 'consult' || what === 'trial') requestForm(what);
+    if (what === 'video') videoDialog(t.getAttribute('data-video-title'));
+  });
+
+  /* ---------- 7. Free SEO audit box (footer) ---------- */
+  $('#auditForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('#auditUrl').value.trim();
+    var err = $('#auditErr');
+    if (!/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(v)) {
+      err.hidden = false;
+      err.textContent = 'Enter a website address like yourwebsite.com';
+      return;
+    }
+    err.hidden = true;
+    openDialog('<span class="label">Free SEO audit</span><h2 id="dlgTitle">We will review ' + esc(v) + '</h2>' +
+      '<p>Preview mode: the audit tool is not connected yet, so nothing was sent. Request a free trial and our team will follow up with an initial SEO and AI visibility review.</p>' +
+      '<div class="actions"><button class="btn" data-open="trial">Request Free Trial</button><button class="btn btn-out" data-close>Close</button></div>');
+  });
+
+  /* ---------- 8. AI Growth Assistant (preview chat) ---------- */
+  var chat = $('#chat'), chatBtn = $('#chatToggle'), log = $('#chatLog'), input = $('#chatInput');
+  var lang = 'en';
+  var T = {
+    en: {
+      hello: 'Hi! What are you trying to achieve?',
+      hint: 'Preview: not connected to a live AI yet.',
+      placeholder: 'Type your message...',
+      quick: [['Explore services', 'services', 'layers'], ['Get a custom plan', 'plan', 'doc'], ['Free trial', 'trial', 'play'], ['Talk to our team', 'team', 'chat']],
+      services: 'We help software businesses with social media, Google Ads, YouTube, SEO, AEO and GEO, content, website optimization and marketing automation.',
+      plan: 'You can explore our monthly packages or request a tailored plan based on your budget. Tell us your goals and we will recommend what fits.',
+      trial: 'You can request our standard free trial. An initial SEO and AI visibility audit is proposed; our team will confirm the scope and eligibility. Ad spend is not included.',
+      demos: 'Google Search and LinkedIn may help you reach relevant buyers for your SaaS product. These channels can bring more targeted traffic, sign-ups and demo requests. Would you like to share your budget, or request a trial to get started?',
+      seo: 'SEO, AEO and GEO help people discover your software through search and AI. Google Ads can also reach people actively searching for solutions.',
+      team: 'Our team will be happy to talk. Choose how you would like to reach us.',
+      free: 'This is a guided preview, not live AI. I can help you find services, pricing or a free consultation.',
+      consult: 'Free Consultation', trialBtn: 'Request Free Trial', wa: 'WhatsApp our team'
+    },
+    bn: {
+      hello: 'হ্যালো! আপনি কী অর্জন করতে চান?',
+      hint: 'প্রিভিউ: এখনো লাইভ এআই-এর সাথে যুক্ত নয়।',
+      placeholder: 'আপনার বার্তা লিখুন...',
+      quick: [['সেবাসমূহ দেখুন', 'services', 'layers'], ['কাস্টম প্ল্যান নিন', 'plan', 'doc'], ['ফ্রি ট্রায়াল', 'trial', 'play'], ['আমাদের টিমের সাথে কথা বলুন', 'team', 'chat']],
+      services: 'আমরা সফটওয়্যার ব্যবসাকে সোশ্যাল মিডিয়া, গুগল অ্যাডস, ইউটিউব, SEO, AEO ও GEO, কনটেন্ট, ওয়েবসাইট অপ্টিমাইজেশন এবং মার্কেটিং অটোমেশনে সাহায্য করি।',
+      plan: 'আপনি আমাদের মাসিক প্যাকেজ দেখতে পারেন, অথবা বাজেট অনুযায়ী কাস্টম প্ল্যানের অনুরোধ করতে পারেন। আপনার লক্ষ্য জানান, আমরা উপযুক্ত পরামর্শ দেব।',
+      trial: 'আপনি আমাদের স্ট্যান্ডার্ড ফ্রি ট্রায়ালের জন্য অনুরোধ করতে পারেন। প্রাথমিকভাবে একটি SEO ও এআই ভিজিবিলিটি অডিট প্রস্তাব করা হয়েছে; আমাদের টিম পরিধি ও যোগ্যতা নিশ্চিত করবে। বিজ্ঞাপন খরচ অন্তর্ভুক্ত নয়।',
+      demos: 'গুগল সার্চ ও লিংকডইন সঠিক ক্রেতাদের কাছে পৌঁছাতে এবং আরও ডেমো অনুরোধ পেতে সাহায্য করতে পারে। আপনি কি বাজেট জানাতে চান, নাকি ট্রায়ালের জন্য অনুরোধ করবেন?',
+      seo: 'SEO, AEO ও GEO সার্চ এবং এআই-এর মাধ্যমে মানুষকে আপনার সফটওয়্যার খুঁজে পেতে সাহায্য করে। গুগল অ্যাডসও সমাধান খুঁজছেন এমন মানুষের কাছে পৌঁছাতে পারে।',
+      team: 'আমাদের টিম আপনার সাথে কথা বলতে প্রস্তুত। কীভাবে যোগাযোগ করতে চান বেছে নিন।',
+      free: 'এটি একটি গাইডেড প্রিভিউ, লাইভ এআই নয়। আমি সেবা, মূল্য বা বিনামূল্যে পরামর্শ খুঁজে পেতে সাহায্য করতে পারি।',
+      consult: 'বিনামূল্যে পরামর্শ', trialBtn: 'ফ্রি ট্রায়ালের অনুরোধ', wa: 'WhatsApp-এ কথা বলুন'
+    }
+  };
+  function bot(html) { log.insertAdjacentHTML('beforeend', '<div class="bubble">' + html + '</div>'); log.scrollTop = log.scrollHeight; }
+  function me(text) { log.insertAdjacentHTML('beforeend', '<div class="bubble me">' + esc(text) + '</div>'); log.scrollTop = log.scrollHeight; }
+  function actions(key) {
+    var t = T[lang];
+    var first = (key === 'trial' || key === 'demos')
+      ? '<button class="solid" data-open="trial">' + ICON('play') + esc(t.trialBtn) + '</button>'
+      : '<button class="solid" data-open="consult">' + esc(t.consult) + '</button>';
+    return '<div class="row">' + first + '<button data-whatsapp>' + ICON('whatsapp') + esc(t.wa) + '</button></div>';
+  }
+  function greet() {
+    var t = T[lang];
+    log.innerHTML = '';
+    bot(esc(t.hello) + '<div class="note">' + esc(t.hint) + '</div><div class="row grid">' + t.quick.map(function (q) {
+      return '<button data-q="' + q[1] + '">' + ICON(q[2]) + esc(q[0]) + '</button>';
+    }).join('') + '</div>');
+    input.placeholder = t.placeholder;
+  }
+  function answer(key, label) {
+    var t = T[lang];
+    if (label) me(label);
+    bot(esc(t[key] || t.free) + actions(key));
+  }
+  function route(text) {
+    var l = text.toLowerCase();
+    if (/trial|ট্রায়াল/.test(l)) return 'trial';
+    if (/price|pricing|budget|plan|cost|package|প্ল্যান|মূল্য|বাজেট/.test(l)) return 'plan';
+    if (/demo|lead|sales|user|sign.?up|ডেমো/.test(l)) return 'demos';
+    if (/seo|search|google|aeo|geo|visibility/.test(l)) return 'seo';
+    if (/service|সেবা/.test(l)) return 'services';
+    if (/contact|human|team|talk|whatsapp|টিম/.test(l)) return 'team';
+    return 'free';
+  }
+  log.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-q]');
+    if (b) answer(b.getAttribute('data-q'), b.textContent.trim());
+  });
+  $$('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lang = b.getAttribute('data-lang');
+      $$('.lang button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      greet();
+    });
+  });
+  $('#chatForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!v) return;
+    me(v);
+    input.value = '';
+    setTimeout(function () { answer(route(v)); }, 400);
+  });
+  function toggleChat(open) {
+    if (open === undefined) open = !chat.classList.contains('open');
+    chat.classList.toggle('open', open);
+    chatBtn.setAttribute('aria-expanded', open);
+    if (open && !log.children.length) greet();
+    if (open) input.focus();
+  }
+  chatBtn.addEventListener('click', function () { toggleChat(); });
+  $('#chatClose').addEventListener('click', function () { toggleChat(false); });
+
+  /* ---------- 9. Optional pop-up (set popup.enabled in config.js) ---------- */
+  if (S.popup && S.popup.enabled && !sessionStorage.getItem('popupSeen')) {
+    setTimeout(function () {
+      if (dlg.open) return;
+      sessionStorage.setItem('popupSeen', '1');
+      openDialog('<h2 id="dlgTitle">Thousands of SaaS products. Why should <em>customers choose yours?</em></h2>' +
+        '<p>Let us help you reach the right buyers.</p>' +
+        '<div class="actions"><button class="btn" data-open="consult">Free Consultation</button><button class="btn btn-out" data-open="trial">Request Free Trial</button></div>');
+    }, (S.popup.delaySeconds || 30) * 1000);
+  }
+})();

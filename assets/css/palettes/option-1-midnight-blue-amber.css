@@ -1,0 +1,13 @@
+/* PALETTE OPTION 1 - Midnight blue and amber
+   Swap palettes by changing ONE line in index.html:
+   <link rel="stylesheet" href="assets/css/palettes/option-1-midnight-blue-amber.css">
+   Every colour on the site comes from these variables. */
+:root{
+  --color-primary:#1E3A8A;        /* buttons, headings, links */
+  --color-primary-dark:#0F1F4D;   /* hover, dark sections, footer */
+  --color-accent:#F59E0B;         /* highlights, bars, accents (decorative) */
+  --color-accent-text:#B45309;    /* accent colour safe to use for text on light backgrounds */
+  --color-bg:#F8FAFC;             /* page background */
+  --color-soft:#E0E9FA;           /* soft tint sections, icon circles */
+  --color-text:#1E293B;           /* body text */
+}

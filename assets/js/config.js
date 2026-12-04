@@ -1,0 +1,46 @@
+/* ============================================================
+   SITE SETTINGS  -  change things HERE, once.
+   Every place on the website that shows the company name,
+   tagline, contact details, etc. reads from this file.
+   ============================================================ */
+window.SITE = {
+
+  /* ---- Company ---- */
+  name: "Patricious Digital",                       // shown in header, footer, chat, browser tab
+  tagline: "AI-powered SaaS marketing agency",      // small label above the hero headline
+  description: "Marketing for software businesses that want to grow with SEO, content, ads and AI.",
+
+  /* ---- Contact (leave empty until the client approves real details) ---- */
+  email: "",                    // e.g. "hello@yourdomain.com"
+  phone: "",                    // e.g. "+880 1XXXXXXXXX"
+  whatsappNumber: "",           // digits only with country code, e.g. "8801XXXXXXXXX"
+  whatsappMessage: "Hi, I'd like to talk about marketing for my software business.",
+
+  /* ---- Social links (leave "" to hide an icon) ---- */
+  socials: {
+    Facebook: "",
+    Instagram: "",
+    LinkedIn: "",
+    YouTube: ""
+  },
+
+  /* ---- Media ---- */
+  introVideoUrl: "",            // YouTube/Vimeo EMBED link, e.g. "https://www.youtube.com/embed/XXXX"
+
+  /* ---- Forms ---- */
+  forms: {
+    endpoint: ""                // URL that receives the form (JSON POST). Empty = preview mode, nothing is sent.
+  },
+
+  /* ---- Pages ----
+     Pages that exist. Links to any page not listed here show a
+     "coming soon" message instead of a broken page.
+     Add each page name here as we build it. */
+  pagesBuilt: ["index.html"],
+
+  /* ---- Pop-up (customer acquisition) ---- */
+  popup: {
+    enabled: false,             // set true to show it
+    delaySeconds: 30
+  }
+};

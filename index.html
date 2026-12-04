@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex,nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- ============ COLOUR PALETTE (change this ONE line to switch palette) ============
+     option-1-midnight-blue-amber.css
+     option-2-deep-teal-coral.css
+     option-3-indigo-mint.css
+     option-4-charcoal-orange.css   <- current
+     option-5-royal-blue-sky.css
+     ================================================================================ -->
+<link rel="stylesheet" href="assets/css/palettes/option-4-charcoal-orange.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- ===== Icons + illustrations (shared, reused with <use>) ===== -->
+<svg class="art-hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.4L19.5 10l-5.6 1.7L12 17l-1.9-5.3L4.5 10l5.6-1.6z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M2 20h20"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.1-1.4-2.2-1.1-.9.8a4 4 0 0 1-2.1-2.1l.8-.9L11 8.1z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 9l-2 2 2 2M14 9l2 2-2 2M8 21h8"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c3 2 5 5 5 9l-2 3H9l-2-3c0-4 2-7 5-9z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M9 15l-2 5 5-2M15 15l2 5-5-2"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l13 7-5.5 2L10 18z"/><path d="M14 14l5 5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+
+    <!-- Laptop with dashboard (Who we help) -->
+    <symbol id="art-dashboard" viewBox="0 0 520 340">
+      <circle cx="268" cy="156" r="150" style="fill:var(--color-soft)"/>
+      <rect x="70" y="40" width="380" height="240" rx="14" style="fill:var(--color-primary-dark)"/>
+      <rect x="82" y="52" width="356" height="216" rx="8" style="fill:#fff"/>
+      <rect x="82" y="52" width="88" height="216" rx="8" style="fill:var(--color-primary)"/>
+      <rect x="160" y="52" width="10" height="216" style="fill:var(--color-primary)"/>
+      <text x="95" y="76" style="fill:#fff;font:700 15px 'Segoe UI',Arial,sans-serif">HRMS</text>
+      <rect x="95" y="94" width="62" height="8" rx="4" style="fill:var(--color-accent)"/>
+      <rect x="95" y="112" width="56" height="8" rx="4" style="fill:#fff;opacity:.35"/>
+      <rect x="95" y="130" width="60" height="8" rx="4" style="fill:#fff;opacity:.35"/>
+      <rect x="95" y="148" width="48" height="8" rx="4" style="fill:#fff;opacity:.35"/>
+      <text x="186" y="74" style="fill:var(--color-primary);font:700 12px 'Segoe UI',Arial,sans-serif">Welcome back</text>
+      <rect x="186" y="84" width="76" height="40" rx="7" style="fill:var(--color-soft)"/>
+      <rect x="276" y="84" width="76" height="40" rx="7" style="fill:var(--color-soft)"/>
+      <rect x="366" y="84" width="62" height="40" rx="7" style="fill:var(--color-soft)"/>
+      <text x="196" y="106" style="fill:var(--color-primary);font:700 16px 'Segoe UI',Arial,sans-serif">245</text>
+      <text x="286" y="106" style="fill:var(--color-primary);font:700 16px 'Segoe UI',Arial,sans-serif">98%</text>
+      <text x="376" y="106" style="fill:var(--color-primary);font:700 16px 'Segoe UI',Arial,sans-serif">12</text>
+      <rect x="196" y="112" width="44" height="5" rx="2.5" style="fill:var(--color-primary);opacity:.3"/>
+      <rect x="286" y="112" width="44" height="5" rx="2.5" style="fill:var(--color-primary);opacity:.3"/>
+      <rect x="376" y="112" width="36" height="5" rx="2.5" style="fill:var(--color-primary);opacity:.3"/>
+      <rect x="186" y="134" width="242" height="122" rx="7" style="fill:#fff;stroke:var(--color-border);stroke-width:1.5"/>
+      <path d="M198 238 L228 222 L258 230 L290 202 L322 212 L354 184 L386 192 L420 158" style="fill:none;stroke:var(--color-accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>
+      <circle cx="420" cy="158" r="5" style="fill:var(--color-accent)"/>
+      <path d="M38 280H482L464 298Q462 302 456 302H64Q58 302 56 298Z" style="fill:var(--color-border)"/>
+      <rect x="226" y="280" width="68" height="6" rx="3" style="fill:var(--color-primary);opacity:.18"/>
+    </symbol>
+
+    <!-- Laptop with tailored plan (Pricing) -->
+    <symbol id="art-plan" viewBox="0 0 560 360">
+      <circle cx="330" cy="170" r="165" style="fill:var(--color-soft)"/>
+      <rect x="100" y="40" width="400" height="250" rx="14" style="fill:var(--color-primary-dark)"/>
+      <rect x="112" y="52" width="376" height="226" rx="8" style="fill:#fff"/>
+      <text x="135" y="92" style="fill:var(--color-primary);font:700 19px 'Segoe UI',Arial,sans-serif">Your Tailored Marketing Plan</text>
+      <g style="fill:none;stroke:var(--color-primary);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round">
+        <circle cx="148" cy="132" r="11"/><path d="M143 132l4 4 7-8"/>
+        <circle cx="148" cy="176" r="11"/><path d="M143 176l4 4 7-8"/>
+        <circle cx="148" cy="220" r="11"/><path d="M143 220l4 4 7-8"/>
+      </g>
+      <text x="172" y="138" style="fill:var(--color-text);font:600 16px 'Segoe UI',Arial,sans-serif">Your product</text>
+      <text x="172" y="182" style="fill:var(--color-text);font:600 16px 'Segoe UI',Arial,sans-serif">Your goals</text>
+      <text x="172" y="226" style="fill:var(--color-text);font:600 16px 'Segoe UI',Arial,sans-serif">Your budget</text>
+      <rect x="340" y="190" width="30" height="58" rx="3" style="fill:var(--color-soft)"/>
+      <rect x="380" y="164" width="30" height="84" rx="3" style="fill:var(--color-accent);opacity:.55"/>
+      <rect x="420" y="130" width="30" height="118" rx="3" style="fill:var(--color-accent)"/>
+      <path d="M338 150 Q390 120 440 96" style="fill:none;stroke:var(--color-primary);stroke-width:3;stroke-linecap:round"/>
+      <path d="M426 92l16 2-4 15" style="fill:none;stroke:var(--color-primary);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
+      <path d="M70 290H530L510 312Q508 316 502 316H98Q92 316 90 312Z" style="fill:var(--color-border)"/>
+      <rect x="260" y="290" width="80" height="7" rx="3.5" style="fill:var(--color-primary);opacity:.18"/>
+    </symbol>
+
+    <!-- Speech bubbles (FAQ) -->
+    <symbol id="art-faq" viewBox="0 0 340 220">
+      <ellipse cx="170" cy="200" rx="120" ry="12" style="fill:var(--color-soft)"/>
+      <rect x="150" y="62" width="150" height="100" rx="22" style="fill:var(--color-soft)"/>
+      <path d="M270 160l18 30-40-22z" style="fill:var(--color-soft)"/>
+      <circle cx="198" cy="112" r="7" style="fill:var(--color-primary);opacity:.55"/>
+      <circle cx="226" cy="112" r="7" style="fill:var(--color-primary);opacity:.55"/>
+      <circle cx="254" cy="112" r="7" style="fill:var(--color-primary);opacity:.55"/>
+      <rect x="40" y="24" width="150" height="120" rx="26" style="fill:var(--color-primary)"/>
+      <path d="M70 140l-10 40 44-30z" style="fill:var(--color-primary)"/>
+      <text x="115" y="116" text-anchor="middle" style="fill:#fff;font:700 78px Georgia,serif">?</text>
+      <path d="M26 20l12 12M48 8l5 16M70 4l-2 16" style="stroke:var(--color-accent);stroke-width:5;stroke-linecap:round;fill:none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="siteheader">
+  <div class="head-inner">
+    <a href="index.html" class="brand" aria-label="Home"><span class="brand-mark" data-site="initial"></span><span data-site="name"></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <nav class="mainnav" id="nav" aria-label="Main navigation">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <div class="navservice">
+        <a href="services.html" data-page>Services</a>
+        <button id="megaToggle" aria-label="Open services menu" aria-expanded="false" aria-controls="mega"><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <div class="mega" id="mega">
+          <h4>Explore our services</h4>
+          <div class="mega-grid">
+            <a href="services.html#social" data-page><strong>Social Media Marketing</strong><span>Reach the right people where they already spend time.</span></a>
+            <a href="services.html#search" data-page><strong>SEO, AEO &amp; GEO</strong><span>Help people and AI tools discover your software.</span></a>
+            <a href="services.html#google-ads" data-page><strong>Google Ads</strong><span>Capture demand from people already searching for solutions.</span></a>
+            <a href="services.html#content" data-page><strong>Content &amp; Creative Production</strong><span>Explain your value with clear content and strong visuals.</span></a>
+            <a href="services.html#youtube" data-page><strong>YouTube Marketing</strong><span>Show what your software does and build trust.</span></a>
+            <a href="services.html#website" data-page><strong>Website &amp; Conversion Optimization</strong><span>Turn traffic into demos, trials and enquiries.</span></a>
+            <a href="services.html#automation" data-page><strong>Marketing &amp; AI Automation</strong><span>Save time and keep follow-up moving.</span></a>
+          </div>
+          <div class="mega-foot">
+            <a class="link" href="services.html" data-page>View All Services <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="btn-pair"><button class="btn btn-sm" data-open="consult">Free Consultation</button><button class="btn btn-sm btn-out" data-open="trial">Free Trial</button></span>
+          </div>
+        </div>
+      </div>
+      <a href="why-us.html" data-page>Why Us</a>
+      <a href="our-work.html" data-page>Our Work</a>
+      <a href="pricing.html" data-page>Pricing</a>
+      <a href="resources.html" data-page>Resources</a>
+      <div class="mobile-actions">
+        <button class="btn" data-open="consult">Free Consultation</button>
+        <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+      </div>
+    </nav>
+    <div class="head-actions">
+      <button class="btn" data-open="consult">Free Consultation</button>
+      <button class="btn btn-out" data-open="trial">Free Trial</button>
+    </div>
+  </div>
+</header>
+
+<div class="subnav" aria-label="On this page">
+  <div class="wrap" id="subnav">
+    <a href="#who">Who We Help</a>
+    <a href="#what">What We Do</a>
+    <a href="#different">Why We're Different</a>
+    <a href="#search">Search &amp; AI</a>
+    <a href="#how">How We Work</a>
+    <a href="#faq">FAQs</a>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== 01 HERO ===================== -->
+<section class="hero" id="top">
+  <div class="wrap split">
+    <div>
+      <div class="tag" data-site="tagline"></div>
+      <h1>You built the software.<br>We help you build its <em>market.</em></h1>
+      <p class="lead">Reach the right buyers, turn interest into demos and grow with premium marketing built around your goals.</p>
+      <div class="actions">
+        <button class="btn" data-open="consult">Free Consultation</button>
+        <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+      </div>
+    </div>
+    <div class="video">
+      <span class="chip">Introduction video preview</span>
+      <h2>How we help software businesses grow</h2>
+      <button class="play" data-open="video" aria-label="Play introduction video"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <span class="cc-line"><span class="cc">CC</span> Captions</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 WHO WE HELP ===================== -->
+<section class="section alt" id="who">
+  <div class="wrap split">
+    <div>
+      <div class="label">Who we help</div>
+      <h2>Built for businesses<br>that build software.</h2>
+      <div class="art" role="img" aria-label="Illustration of HRMS software on a laptop"><svg viewBox="0 0 520 340"><use href="#art-dashboard"/></svg></div>
+      <p class="note">Concept illustration</p>
+    </div>
+    <div>
+      <div class="feature"><div class="icon"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></div><div><h3>SaaS startups</h3><p>Launch your solution and find initial buyers with focused, cost-efficient marketing.</p></div></div>
+      <div class="feature"><div class="icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div><div><h3>Growing SaaS companies</h3><p>Acquire more qualified prospects and nurture them into long-term customers.</p></div></div>
+      <div class="feature"><div class="icon"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></div><div><h3>Established software businesses</h3><p>Improve conversion, strengthen brand visibility and create a more predictable growth pipeline.</p></div></div>
+      <p style="margin:22px 0 0"><strong>Examples:</strong>
+        <span class="pill">HRMS</span><span class="pill">ERP</span><span class="pill">CRM</span><span class="pill">Workforce Management</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 WHAT WE DO ===================== -->
+<section class="section" id="what">
+  <div class="wrap services-split">
+    <div>
+      <div class="label">Our services</div>
+      <h2>Everything your software needs to reach the right market.</h2>
+      <div class="actions">
+        <button class="btn" data-open="consult">Free Consultation</button>
+        <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+      </div>
+    </div>
+    <div class="service-cols">
+      <div>
+        <a class="service-row" href="services.html#social" data-page><span class="num">01</span><span><strong>Social Media Marketing</strong><span class="d">Reach buyers where they already spend time.</span></span></a>
+        <a class="service-row" href="services.html#google-ads" data-page><span class="num">02</span><span><strong>Google Ads</strong><span class="d">Capture search intent and generate qualified demand.</span></span></a>
+        <a class="service-row" href="services.html#youtube" data-page><span class="num">03</span><span><strong>YouTube Marketing</strong><span class="d">Show how your software works and builds trust.</span></span></a>
+        <p style="margin:22px 0 0"><a class="link" href="services.html" data-page>Explore All Services <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <div>
+        <a class="service-row" href="services.html#search" data-page><span class="num">04</span><span><strong>SEO, AEO &amp; GEO</strong><span class="d">Be discoverable in search and AI-generated answers.</span></span></a>
+        <a class="service-row" href="services.html#content" data-page><span class="num">05</span><span><strong>Content &amp; Creative Production</strong><span class="d">Explain your value with premium content and visuals.</span></span></a>
+        <a class="service-row" href="services.html#website" data-page><span class="num">06</span><span><strong>Website &amp; Conversion Optimization</strong><span class="d">Turn traffic into demos, trials and inquiries.</span></span></a>
+        <a class="service-row" href="services.html#automation" data-page><span class="num">07</span><span><strong>Marketing &amp; AI Automation</strong><span class="d">Nurture leads and reduce repetitive marketing work.</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 WHY WE'RE DIFFERENT ===================== -->
+<section class="section alt" id="different">
+  <div class="wrap split top">
+    <div>
+      <div class="label">Why work with us?</div>
+      <h2>You know your software.<br>We help you grow it.</h2>
+      <p class="lead">Good marketing starts with understanding your business.</p>
+      <div class="points">
+        <div class="point"><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><div><strong>We speak your language.</strong>Software isn't new to us.</div></div>
+        <div class="point"><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></span><div><strong>Built for SaaS.</strong>Find the right buyers, not just more visitors.</div></div>
+        <div class="point"><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div><strong>Smart use of AI.</strong>Great creative. Less repetitive work.</div></div>
+        <div class="point"><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><strong>More than just clicks.</strong>Let's focus on demos, trials and customers.</div></div>
+        <div class="point"><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><div><strong>Your goals. Your budget.</strong>A marketing plan that fits your business.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="compare2">
+        <div class="h">A general approach</div><div class="h us">Our approach</div>
+        <div class="c"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>Reach more people with broad campaigns.</span></div>
+        <div class="c us"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Reach the right buyers</strong> (e.g. HRMS, ERP, CRM).</span></div>
+        <div class="c"><svg class="ic" aria-hidden="true"><use href="#i-cursor"/></svg><span>Get more clicks and website traffic.</span></div>
+        <div class="c us"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Drive more demos and trials.</strong></span></div>
+        <div class="c"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>Offer ready-made packages.</span></div>
+        <div class="c us"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Create a plan built</strong> around your product, goals and stage.</span></div>
+      </div>
+      <p class="note">This compares general approaches with how we work. It is not a claim about any specific company.</p>
+      <div class="talk">
+        <h3>Not sure where to start? Let's talk.</h3>
+        <p>Tell us what you're working on. We'll help you figure out the next step.</p>
+        <div class="actions">
+          <button class="btn" data-open="consult">Free Consultation</button>
+          <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+          <a class="link" href="why-us.html" data-page>Get to know us <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 SEARCH EVERYWHERE ===================== -->
+<section class="section" id="search">
+  <div class="wrap split">
+    <div>
+      <div class="tag">Be found wherever your customers search.</div>
+      <h2>Your customers are asking AI for recommendations. Are you part of the answer?</h2>
+      <p class="lead">Google isn't the only place people search anymore. Let's make your software easier to discover.</p>
+      <button class="poster" data-open="video" data-video-title="SEO, AEO and GEO made simple" aria-label="Watch: SEO, AEO and GEO made simple">
+        <span class="poster-text"><span class="watch">Watch</span><strong>SEO, AEO &amp; GEO made simple.</strong><span>Understand the difference in just 60 seconds.</span><span class="dur"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> 1:00</span></span>
+        <span class="poster-mock" aria-hidden="true"><span class="q"><svg class="ic"><use href="#i-search"/></svg>How can I find the right HRMS for my business?</span><span class="ln"></span><span class="ln s"></span><span class="ln"></span></span>
+        <span class="play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+      </button>
+      <p class="note">Placeholder poster. The approved explainer video will replace it.</p>
+    </div>
+    <div class="trio">
+      <article><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><div><h3>SEO</h3><p>Help potential customers discover your software when they search online.</p></div></article>
+      <article><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><h3>AEO</h3><p>Make information about your software easy to find when people ask questions.</p></div></article>
+      <article><span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div><h3>GEO</h3><p>Help AI tools like ChatGPT and Gemini discover and understand your software.</p></div></article>
+      <div class="platforms"><span>Google Search</span><span>ChatGPT</span><span>Gemini</span><span>Perplexity</span><span>Copilot</span></div>
+      <div class="actions">
+        <button class="btn" data-open="trial">Request Free Trial <small>(Includes visibility audit)</small></button>
+        <a class="btn btn-out" href="services.html#search" data-page>Explore how it works <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="note">Visibility can improve, but we do not guarantee rankings or AI citations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 HOW WE WORK ===================== -->
+<section class="section soft" id="how">
+  <div class="wrap">
+    <div class="label">How we work</div>
+    <h2>Your first 90 days with us</h2>
+    <p class="lead">A simple plan to get things moving.</p>
+    <div class="timeline">
+      <article class="step"><div class="tl-top"><div class="stepnum">01</div></div><div class="card"><span class="chip">Days 01-30</span><h3>Understand &amp; prepare</h3><p>We learn about your software, your audience and your goals.</p></div></article>
+      <article class="step"><div class="tl-top"><div class="stepnum">02</div></div><div class="card"><span class="chip">Days 31-60</span><h3>Launch &amp; learn</h3><p>We start the work, test what matters and see what gets attention.</p></div></article>
+      <article class="step"><div class="tl-top"><div class="stepnum">03</div></div><div class="card"><span class="chip">Days 61-90</span><h3>Optimize &amp; grow</h3><p>We improve what's working and plan the next step with you.</p></div></article>
+    </div>
+    <p class="note" style="text-align:center;font-size:14px;font-style:italic;margin-top:22px">Every business is different. We'll tailor the plan to yours.</p>
+    <div class="actions" style="justify-content:center">
+      <button class="btn" data-open="consult">Free Consultation</button>
+      <a class="link" href="why-us.html" data-page>See how we work <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 PRICING PREVIEW ===================== -->
+<section class="section alt" id="pricing">
+  <div class="wrap split">
+    <div>
+      <div class="label">Pricing</div>
+      <h2>Premium marketing.<br>Built around your budget.</h2>
+      <p class="lead">Tell us your product, goals and budget. We will recommend a tailored plan.</p>
+      <div class="actions">
+        <button class="btn" data-open="consult">Free Consultation</button>
+        <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+      </div>
+      <div class="iconlinks">
+        <a class="link" href="pricing.html" data-page><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Explore Pricing <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link" href="pricing.html#packages" data-page><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>View Standard Packages <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link" href="services.html" data-page><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>See Individual Rates <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="note">Prices are confirmed after a consultation. Ad spend is separate.</p>
+    </div>
+    <div class="art" role="img" aria-label="Illustration of a tailored marketing plan on a laptop"><svg viewBox="0 0 560 360"><use href="#art-plan"/></svg></div>
+  </div>
+</section>
+
+<!-- ===================== 08 FAQ ===================== -->
+<section class="section" id="faq">
+  <div class="wrap split top">
+    <div>
+      <div class="label">FAQs</div>
+      <h2>Questions before<br>we start?</h2>
+      <p class="lead">Quick answers to the things people ask us most.</p>
+      <div class="art faq-art" role="img" aria-label="Illustration of speech bubbles with a question mark"><svg viewBox="0 0 340 220"><use href="#art-faq"/></svg></div>
+      <div class="actions">
+        <button class="btn" data-open="consult">Free Consultation</button>
+        <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+      </div>
+    </div>
+    <div class="faq" id="faqList">
+      <details open><summary>Who do you work with?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We work primarily with SaaS startups, growing software companies and established B2B software businesses. We also consider other businesses where our services fit.</p></details>
+      <details><summary>How do you use AI?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We use AI to support research, content production and automation. Our team reviews the work and adapts it to your business.</p></details>
+      <details><summary>What is included in the free trial?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The proposed standard trial includes an initial SEO and AI visibility audit. Our team will confirm eligibility, scope, duration and availability before any trial starts. Advertising spend is not included.</p></details>
+      <details><summary>How is pricing calculated?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Individual services have a proposed starting price and a defined scope. A custom plan depends on your goals, budget and workload.</p></details>
+      <details><summary>Are advertising costs included?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Ad spend is separate from our management fee. You decide the advertising budget with our guidance.</p></details>
+      <details><summary>What results can I expect?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We agree on relevant measures such as inquiries, demos, visits or conversions. Results depend on your product, market, budget and other factors. We do not guarantee rankings or sales.</p></details>
+      <details><summary>Can I start with one service?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Choose one service, a monthly plan or ask for a custom recommendation.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 FINAL CTA ===================== -->
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <div class="cta-text">
+      <h2>Ready to grow your software business?</h2>
+      <p>Let's discuss your goals and put together a plan that works for you.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" data-open="consult">Free Consultation</button>
+      <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="audit">
+      <div><h3>Free SEO audit</h3><p>See where your website could improve.</p></div>
+      <form id="auditForm" novalidate>
+        <input type="text" id="auditUrl" placeholder="yourwebsite.com" aria-label="Your website address" inputmode="url" autocomplete="url">
+        <button class="btn btn-light" type="submit">Check my site</button>
+      </form>
+      <p class="err" id="auditErr" role="alert" hidden></p>
+    </div>
+    <div class="footergrid">
+      <div>
+        <a href="index.html" class="brand"><span class="brand-mark" data-site="initial"></span><span data-site="name"></span></a>
+        <p data-site="description"></p>
+        <div class="socials" id="socials"></div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#social" data-page>Social Media Marketing</a></li>
+          <li><a href="services.html#google-ads" data-page>Google Ads</a></li>
+          <li><a href="services.html#youtube" data-page>YouTube Marketing</a></li>
+          <li><a href="services.html#search" data-page>SEO, AEO &amp; GEO</a></li>
+          <li><a href="services.html#content" data-page>Content &amp; Creative Production</a></li>
+          <li><a href="services.html#website" data-page>Website &amp; Conversion Optimization</a></li>
+          <li><a href="services.html#automation" data-page>Marketing &amp; AI Automation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="why-us.html" data-page>Why Us</a></li>
+          <li><a href="our-work.html" data-page>Our Work</a></li>
+          <li><a href="pricing.html" data-page>Pricing</a></li>
+          <li><a href="resources.html" data-page>Resources</a></li>
+          <li><a href="contact.html" data-page>Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul class="contact-lines" id="contactLines">
+          <li><a href="#" data-whatsapp><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Talk to our team on WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footbottom">
+      <nav aria-label="Legal"><a href="privacy.html" data-page>Privacy Policy</a><a href="terms.html" data-page>Terms</a></nav>
+      <span>&copy; <span data-site="year"></span> <span data-site="name"></span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== FLOATING: AI ASSISTANT + WHATSAPP ===================== -->
+<div class="floating">
+  <button class="ai-btn" id="chatToggle" aria-expanded="false" aria-controls="chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>AI Growth Assistant</button>
+  <button class="wa-btn" data-whatsapp aria-label="Chat on WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></button>
+</div>
+
+<aside class="chat" id="chat" aria-label="AI Growth Assistant">
+  <div class="chat-head">
+    <svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>
+    <div><strong>AI Growth Assistant</strong><small>Your marketing guide for software businesses</small></div>
+    <button id="chatClose" aria-label="Close assistant"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button class="on" data-lang="en">English</button><button data-lang="bn">বাংলা</button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" aria-label="Type your message" autocomplete="off">
+    <button aria-label="Send"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
+  </form>
+</aside>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <button class="dlg-close" id="dlgClose" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <div id="dlgBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

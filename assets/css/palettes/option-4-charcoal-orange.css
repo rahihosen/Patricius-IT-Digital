@@ -1,0 +1,13 @@
+/* PALETTE OPTION 4 - Charcoal and orange
+   Swap palettes by changing ONE line in index.html:
+   <link rel="stylesheet" href="assets/css/palettes/option-4-charcoal-orange.css">
+   Every colour on the site comes from these variables. */
+:root{
+  --color-primary:#1F2937;        /* buttons, headings, links */
+  --color-primary-dark:#111827;   /* hover, dark sections, footer */
+  --color-accent:#F97316;         /* highlights, bars, accents (decorative) */
+  --color-accent-text:#C2410C;    /* accent colour safe to use for text on light backgrounds */
+  --color-bg:#FAFAF8;             /* page background */
+  --color-soft:#FDE7D6;           /* soft tint sections, icon circles */
+  --color-text:#1F2937;           /* body text */
+}
