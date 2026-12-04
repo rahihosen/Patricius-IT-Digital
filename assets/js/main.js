@@ -117,6 +117,72 @@
     l.addEventListener('click', function () { nav.classList.remove('open'); });
   });
 
+  /* ---------- 4b. How we work: steps come one after another as you scroll ----------
+     Wide screens: the section is pinned and your scroll position decides which step is shown (scrub, works up and down).
+     Small / short screens: steps are stacked, so each one is revealed as it scrolls into view. */
+  var howSec = $('#how');
+  if (howSec && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var steps = $$('#how .step'), howWrap = $('#how .wrap'), howLabel = $('#how .label');
+    var spacer = document.createElement('div'); spacer.setAttribute('aria-hidden', 'true'); howSec.appendChild(spacer);
+    var pinMQ = window.matchMedia('(min-width: 991px) and (min-height: 650px)');
+    var PIN_AT = [0.04, 0.34, 0.64];          // scroll progress at which step 1, 2, 3 appear
+    var pinned = false, shown = 0, lastReveal = 0, howTimer, howTick = false, GAP = 650;
+    howSec.classList.add('anim');
+
+    var setStep = function (i, on) {            // used in pinned mode (steps are always side by side)
+      steps[i].classList.toggle('shown', on);
+      if (i > 0) steps[i - 1].classList.toggle('line-on', on);
+    };
+    var resetSteps = function () {
+      shown = 0;
+      steps.forEach(function (s) { s.classList.remove('shown', 'line-on'); });
+      howSec.classList.remove('done');
+    };
+    var applyMode = function () {
+      pinned = pinMQ.matches;
+      howSec.classList.toggle('pin', pinned);
+      spacer.style.height = pinned ? '170vh' : '0';
+      resetSteps();
+      howCheck();
+    };
+
+    var showNext = function () {                // stacked mode
+      var s = steps[shown];
+      s.classList.add('line-on', 'shown');
+      shown++; lastReveal = Date.now();
+      if (shown === steps.length) howSec.classList.add('done');
+      clearTimeout(howTimer); howTimer = setTimeout(howCheck, GAP + 10);
+    };
+
+    var howCheck = function () {
+      howTick = false;
+      var vh = window.innerHeight;
+      if (howLabel.getBoundingClientRect().top < vh * 0.92) howSec.classList.add('in');
+
+      if (pinned) {
+        var stickyTop = parseFloat(getComputedStyle(howWrap).top) || 0;
+        var padTop = parseFloat(getComputedStyle(howSec).paddingTop) || 0;
+        var travel = spacer.offsetHeight || 1;
+        var p = (stickyTop - (howSec.getBoundingClientRect().top + padTop)) / travel;
+        p = Math.max(0, Math.min(1, p));
+        steps.forEach(function (s, i) { setStep(i, p >= PIN_AT[i]); });
+        howSec.classList.toggle('done', p >= PIN_AT[steps.length - 1]);
+        return;
+      }
+
+      if (shown >= steps.length) return;
+      if (steps[shown].getBoundingClientRect().top < vh * 0.88) {
+        var wait = lastReveal + GAP - Date.now();
+        if (wait <= 0) showNext(); else { clearTimeout(howTimer); howTimer = setTimeout(howCheck, wait); }
+      }
+    };
+
+    window.addEventListener('scroll', function () { if (!howTick) { howTick = true; requestAnimationFrame(howCheck); } }, { passive: true });
+    window.addEventListener('resize', howCheck);
+    if (pinMQ.addEventListener) pinMQ.addEventListener('change', applyMode); else pinMQ.addListener(applyMode);
+    applyMode();
+  }
+
   /* ---------- 5. FAQ: one open at a time ---------- */
   $$('#faqList details').forEach(function (d) {
     d.addEventListener('toggle', function () {
