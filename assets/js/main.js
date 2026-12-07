@@ -5,6 +5,7 @@
   'use strict';
 
   var S = window.SITE || {};
+  if (window.PDLayout) window.PDLayout.end();   // footer, assistant, dialog (see layout.js)
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var ICON = function (id) { return '<svg class="ic" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; };
@@ -20,9 +21,10 @@
     var val = (key in computed) ? computed[key] : S[key];
     if (val !== undefined && val !== null) el.textContent = val;
   });
-  document.title = (S.name || '') + (S.tagline ? ' - ' + S.tagline : '');
+  var pageTitle = document.body.getAttribute('data-title');
+  document.title = pageTitle ? pageTitle + ' | ' + (S.name || '') : (S.name || '') + (S.tagline ? ' - ' + S.tagline : '');
   var meta = $('meta[name="description"]');
-  if (meta && S.description) meta.setAttribute('content', S.description);
+  if (meta && S.description && !meta.getAttribute('content')) meta.setAttribute('content', S.description);
 
   // Footer contact lines + social links (only shown when set in config.js)
   var lines = $('#contactLines');
@@ -53,7 +55,7 @@
       e.preventDefault();
       if (dlg.open) dlg.close();
       setMega(false);
-      toast('This page will be built next. The landing page comes first.');
+      toast('This page is coming soon.');
     }
   });
 
@@ -78,6 +80,7 @@
 
   /* ---------- 4. Sub-navigation: appears after the first section, then highlights while scrolling ---------- */
   var subnav = $('.subnav'), hero = $('#top'), siteHeader = $('.siteheader'), ticking = false;
+  if (subnav && hero) (function () {             // home page only
   function checkSubnav() {
     ticking = false;
     subnav.classList.toggle('show', hero.getBoundingClientRect().bottom <= siteHeader.offsetHeight);
@@ -116,6 +119,7 @@
   subLinks.forEach(function (l) {
     l.addEventListener('click', function () { nav.classList.remove('open'); });
   });
+  })();
 
   /* ---------- 4b. How we work: steps come one after another as you scroll ----------
      Wide screens: the section is pinned and your scroll position decides which step is shown (scrub, works up and down).
@@ -183,10 +187,12 @@
     applyMode();
   }
 
-  /* ---------- 5. FAQ: one open at a time ---------- */
-  $$('#faqList details').forEach(function (d) {
-    d.addEventListener('toggle', function () {
-      if (d.open) $$('#faqList details').forEach(function (o) { if (o !== d) o.open = false; });
+  /* ---------- 5. FAQ: one open at a time (any .faq list on any page) ---------- */
+  $$('.faq').forEach(function (list) {
+    $$('details', list).forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.open) $$('details', list).forEach(function (o) { if (o !== d) o.open = false; });
+      });
     });
   });
 
@@ -229,40 +235,52 @@
       notice: '<strong>Standard Free Trial</strong><br>Proposed initial SEO and AI visibility audit. Final deliverables, duration and eligibility will be confirmed before work starts. No free advertising spend.'
     }
   };
-  function requestForm(kind, carry) {
+  /* place (optional) = { intro: element, form: element } renders the form inside a page (Contact page)
+     instead of the pop-up. carry = values to keep, e.g. { interest: 'Google Search Ads' }. */
+  function requestForm(kind, carry, place) {
     carry = carry || {};
     var c = COPY[kind];
-    openDialog(
-      '<span class="label">' + c.label + '</span><h2 id="dlgTitle">' + c.title + '</h2><p>' + c.lead + '</p>' +
+    var px = place ? 'p-' : 'f-';            // keeps ids unique if the pop-up opens on the Contact page too
+    var H = place ? 'h1' : 'h2';
+    var intro = '<span class="label">' + c.label + '</span><' + H + (place ? '' : ' id="dlgTitle"') + '>' + c.title + '</' + H + '>' +
+      '<p' + (place ? ' class="lead"' : '') + '>' + c.lead + '</p>' +
+      (place ? '<div class="panel expect-panel"><h3>What to expect</h3>' : '') +
       '<ul class="expect">' + c.expect.map(function (x) { return '<li>' + ICON('check-circle') + esc(x) + '</li>'; }).join('') + '</ul>' +
-      '<form class="form" id="reqForm" novalidate>' +
+      (place ? '</div>' : '');
+    var formHtml =
+      '<form class="form" novalidate>' +
         '<div class="tabs" role="tablist">' +
           '<button type="button" role="tab" data-tab="consult" aria-selected="' + (kind === 'consult') + '">Free Consultation</button>' +
           '<button type="button" role="tab" data-tab="trial" aria-selected="' + (kind === 'trial') + '">Free Trial</button>' +
         '</div>' +
         (c.notice ? '<div class="notice">' + c.notice + '</div>' : '') +
-        '<label for="f-name">Your name *</label><input class="field" id="f-name" name="name" required autocomplete="name" placeholder="Your full name">' +
-        '<label for="f-email">Work email *</label><input class="field" id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">' +
-        '<label for="f-site">Company / software website *</label><input class="field" id="f-site" name="website" required inputmode="url" placeholder="e.g. yourcompany.com">' +
-        '<label for="f-goal">Primary goal *</label><select class="field" id="f-goal" name="goal" required>' + opts(GOALS, 'Select your primary goal') + '</select>' +
-        '<div class="two"><div><label for="f-budget">Estimated budget (optional)</label><select class="field" id="f-budget" name="budget">' + opts(BUDGETS, 'Select budget range') + '</select></div>' +
-        '<div><label for="f-phone">Phone / WhatsApp (optional)</label><input class="field" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone or WhatsApp"></div></div>' +
-        '<label class="check"><input type="checkbox" name="consent" id="f-consent"><span>I agree to be contacted about this inquiry. See our <a href="privacy.html" data-page>Privacy Policy</a>.</span></label>' +
-        '<p class="err" id="f-err" role="alert" hidden></p>' +
+        (carry.interest ? '<div class="notice"><strong>Your request:</strong> ' + esc(carry.interest) + '</div><input type="hidden" name="interest">' : '') +
+        '<label for="' + px + 'name">Your name *</label><input class="field" id="' + px + 'name" name="name" required autocomplete="name" placeholder="Your full name">' +
+        '<label for="' + px + 'email">Work email *</label><input class="field" id="' + px + 'email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">' +
+        '<label for="' + px + 'site">Company / software website *</label><input class="field" id="' + px + 'site" name="website" required inputmode="url" placeholder="e.g. yourcompany.com">' +
+        '<label for="' + px + 'goal">Primary goal *</label><select class="field" id="' + px + 'goal" name="goal" required>' + opts(GOALS, 'Select your primary goal') + '</select>' +
+        '<div class="two"><div><label for="' + px + 'budget">Estimated budget (optional)</label><select class="field" id="' + px + 'budget" name="budget">' + opts(BUDGETS, 'Select budget range') + '</select></div>' +
+        '<div><label for="' + px + 'phone">Phone / WhatsApp (optional)</label><input class="field" id="' + px + 'phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone or WhatsApp"></div></div>' +
+        '<label class="check"><input type="checkbox" name="consent"><span>I agree to be contacted about this inquiry. See our <a href="privacy.html" data-page>Privacy Policy</a>.</span></label>' +
+        '<p class="err" role="alert" hidden></p>' +
         '<button class="btn" type="submit">' + c.button + '</button>' +
-      '</form>', true);
-    var form = $('#reqForm');
+      '</form>';
+
+    var host;
+    if (place) { place.intro.innerHTML = intro; place.form.innerHTML = formHtml; host = place.form; }
+    else { openDialog(intro + formHtml, true); host = dlgBody; }
+    var form = $('form', host);
     Object.keys(carry).forEach(function (k) { if (form.elements[k] && k !== 'consent') form.elements[k].value = carry[k]; });
-    if (!carry.name) form.elements.name.focus();
+    if (!place && !carry.name) form.elements.name.focus();
     $$('.tabs button', form).forEach(function (b) {
       b.addEventListener('click', function () {
         var t = b.getAttribute('data-tab');
-        if (t !== kind) requestForm(t, readForm(form));
+        if (t !== kind) requestForm(t, readForm(form), place);
       });
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var err = $('#f-err');
+      var err = $('.err', form);
       var d = readForm(form);
       var miss = !d.name || !d.website || !d.goal;
       if (miss || !/^\S+@\S+\.\S+$/.test(d.email || '')) {
@@ -277,10 +295,12 @@
       }
       err.hidden = true;
       d.type = kind;
+      d.page = location.pathname.split('/').pop() || 'index.html';
+      var done = function (sent) { if (place) form.reset(); thanks(kind, sent); };
       var endpoint = S.forms && S.forms.endpoint;
-      if (!endpoint) { thanks(kind, false); return; }
+      if (!endpoint) { done(false); return; }
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
-        .then(function (r) { if (!r.ok) throw new Error(); thanks(kind, true); })
+        .then(function (r) { if (!r.ok) throw new Error(); done(true); })
         .catch(function () { err.hidden = false; err.textContent = 'Sorry, something went wrong. Please try again or message us on WhatsApp.'; });
     });
   }
@@ -290,11 +310,13 @@
     return d;
   }
   function thanks(kind, sent) {
+    var onHome = document.body.getAttribute('data-nav') === 'home';
     openDialog('<div class="thanks"><div class="tick">' + ICON('check') + '</div><h2 id="dlgTitle">Thank <em>you!</em></h2>' +
       '<p>Your request has been received. Our team will review your details and contact you soon.</p>' +
       (kind === 'trial' ? '<p>A trial request is not an approval. Our team will confirm eligibility and scope first.</p>' : '') +
       (sent ? '' : '<p class="note">Preview mode: this form is not connected yet, so nothing was sent. Set the form address in <code>config.js</code>.</p>') +
-      '<div class="actions" style="justify-content:center"><button class="btn" data-close>Back to Home</button>' +
+      '<div class="actions" style="justify-content:center">' +
+      (onHome ? '<button class="btn" data-close>Back to Home</button>' : '<a class="btn" href="index.html">Back to Home</a>') +
       '<a class="btn btn-out" href="services.html" data-page>Explore Services</a></div></div>');
   }
 
@@ -333,7 +355,7 @@
     nav.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.querySelector('use').setAttribute('href', '#i-menu');
-    if (what === 'consult' || what === 'trial') requestForm(what);
+    if (what === 'consult' || what === 'trial') requestForm(what, t.getAttribute('data-interest') ? { interest: t.getAttribute('data-interest') } : null);
     if (what === 'video') videoDialog(t.getAttribute('data-video-title'));
   });
 
@@ -446,6 +468,42 @@
   }
   chatBtn.addEventListener('click', function () { toggleChat(); });
   $('#chatClose').addEventListener('click', function () { toggleChat(false); });
+
+  /* ---------- 10. Currency (BDT / USD) - shared by Services, Pricing and the tools ---------- */
+  var CUR_KEY = 'pdCurrency';
+  function getCurrency() {
+    var c = null;
+    try { c = localStorage.getItem(CUR_KEY); } catch (e) { /* storage blocked */ }
+    if (c !== 'BDT' && c !== 'USD') c = S.defaultCurrency === 'USD' ? 'USD' : 'BDT';
+    return c;
+  }
+  function setCurrency(c) {
+    try { localStorage.setItem(CUR_KEY, c); } catch (e) { /* storage blocked */ }
+    syncCurrencySwitches();
+    document.dispatchEvent(new CustomEvent('pd:currency', { detail: c }));
+  }
+  function syncCurrencySwitches() {
+    var c = getCurrency();
+    $$('[data-cur]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cur') === c); });
+  }
+  function fmtNum(n) { return Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  function money(bdt, usd) { return getCurrency() === 'BDT' ? '৳' + fmtNum(bdt) : '$' + fmtNum(usd); }
+  function currencySwitch() {
+    return '<div class="currency" role="group" aria-label="Choose currency"><span>Currency</span>' +
+      '<button type="button" data-cur="BDT">BDT (৳)</button><button type="button" data-cur="USD">USD ($)</button></div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cur]');
+    if (b && b.getAttribute('data-cur') !== getCurrency()) setCurrency(b.getAttribute('data-cur'));
+  });
+
+  /* ---------- 11. Helpers for the page scripts (assets/js/pages/*.js) ---------- */
+  window.PD = {
+    $: $, $$: $$, esc: esc, icon: ICON, toast: toast,
+    openDialog: openDialog, requestForm: requestForm, videoDialog: videoDialog, whatsapp: whatsapp,
+    currency: getCurrency, setCurrency: setCurrency, money: money, fmt: fmtNum,
+    currencySwitch: currencySwitch, syncCurrency: syncCurrencySwitches
+  };
 
   /* ---------- 9. Optional pop-up (set popup.enabled in config.js) ---------- */
   if (S.popup && S.popup.enabled && !sessionStorage.getItem('popupSeen')) {

@@ -36,7 +36,17 @@ window.SITE = {
      Pages that exist. Links to any page not listed here show a
      "coming soon" message instead of a broken page.
      Add each page name here as we build it. */
-  pagesBuilt: ["index.html"],
+  pagesBuilt: ["index.html", "services.html", "why-us.html", "our-work.html", "pricing.html",
+               "resources.html", "contact.html", "privacy.html", "terms.html"],
+
+  /* ---- Prices ---- */
+  defaultCurrency: "BDT",       // "BDT" or "USD" - visitors can switch on the Services / Pricing pages
+
+  /* ---- Founder (Why Us page) - leave name "" to hide the name line ---- */
+  founder: {
+    name: "Ayman Rahman",       // from the client's design file - confirm before launch
+    title: "Founder"
+  },
 
   /* ---- Pop-up (customer acquisition) ---- */
   popup: {

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources</title>
+<meta name="description" content="Helpful articles and simple tools to improve your SaaS marketing: SEO vs AEO vs GEO, Google Ads vs LinkedIn Ads, SEO ROI calculator and ad budget planner.">
+<meta name="robots" content="noindex,nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/palette.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-nav="resources" data-title="Resources">
+<script src="assets/js/layout.js"></script>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== ARTICLES ===================== -->
+<section class="page-hero" id="articles">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a><span class="sep">/</span><span aria-current="page">Resources</span></nav>
+    <div class="label">Resources</div>
+    <h1>Learn, plan and grow your <em>software business.</em></h1>
+    <p class="lead">Helpful articles and simple tools to improve your marketing and get more customers.</p>
+
+    <div class="res-grid" style="margin-top:30px">
+      <article class="res-feature">
+        <div>
+          <span class="chip">Featured article</span>
+          <h3>How to Market a SaaS Product</h3>
+          <p>A clear, step-by-step guide to reach the right users, generate leads and grow your SaaS product.</p>
+          <button class="btn btn-light" data-article="saas-marketing">Read Article <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 520 340"><use href="#art-growth"/></svg></div>
+      </article>
+      <div class="res-side">
+        <article class="panel res-card">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 520 340"><use href="#art-signs"/></svg></div>
+          <div>
+            <h3>SEO vs AEO vs GEO</h3>
+            <p>What they are and which one to focus on for your software business.</p>
+            <button class="link link-btn" data-article="seo-aeo-geo">Read Article <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </article>
+        <article class="panel res-card">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 520 340"><use href="#art-ads"/></svg></div>
+          <div>
+            <h3>Google Ads vs LinkedIn Ads for SaaS</h3>
+            <p>A simple comparison to help you choose the right platform.</p>
+            <button class="link link-btn" data-article="google-vs-linkedin">Read Article <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FREE TOOLS ===================== -->
+<section class="section alt" id="tools">
+  <div class="wrap">
+    <div class="toolbar">
+      <div>
+        <div class="label">Free tools</div>
+        <h2>Simple tools for <em>smarter marketing.</em></h2>
+        <p>Use these quick estimates to plan your SEO and advertising budget.</p>
+      </div>
+      <div id="toolCurrency"></div>
+    </div>
+
+    <div class="tool-grid">
+      <form class="panel" id="seoTool" novalidate>
+        <div class="tool-head"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span><h3>SEO ROI Calculator</h3></div>
+        <p>See the potential revenue-based return from your SEO investment.</p>
+        <div class="calc-row"><label for="visits">Monthly visits from SEO</label><input class="field" id="visits" type="number" min="0" step="1" value="1000"></div>
+        <div class="calc-row"><label for="leadRate">Lead rate (%)</label><input class="field" id="leadRate" type="number" min="0" max="100" step="any" value="2"></div>
+        <div class="calc-row"><label for="customerRate">Lead-to-customer rate (%)</label><input class="field" id="customerRate" type="number" min="0" max="100" step="any" value="10"></div>
+        <div class="calc-row"><label for="revenue">Revenue per new customer (<span data-cur-code></span>)</label><input class="field" id="revenue" type="number" min="0" step="any" data-bdt="15000" data-usd="150"></div>
+        <div class="calc-row"><label for="seoCost">SEO cost (<span data-cur-code></span>)</label><input class="field" id="seoCost" type="number" min="0" step="any" data-bdt="10000" data-usd="100"></div>
+        <div class="results" id="seoResult" aria-live="polite"></div>
+        <p class="note">Revenue-based ROI = (estimated revenue − SEO cost) ÷ SEO cost × 100. An illustrative estimate, not profit or a guarantee.</p>
+        <button type="button" class="link link-btn" data-open="consult" data-interest="SEO (from the SEO ROI Calculator)">Talk to us about SEO <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+
+      <form class="panel" id="adTool" novalidate>
+        <div class="tool-head"><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Ad Budget Planner</h3></div>
+        <p>Estimate your media budget based on the number of leads you want.</p>
+        <div class="calc-row"><label for="targetLeads">Target leads</label><input class="field" id="targetLeads" type="number" min="0" step="1" value="100"></div>
+        <div class="calc-row"><label for="cpl">Assumed cost per lead (<span data-cur-code></span>)</label><input class="field" id="cpl" type="number" min="0" step="any" data-bdt="150" data-usd="1.5"></div>
+        <div class="results" id="adResult" aria-live="polite"></div>
+        <p class="note">Estimated media budget = target leads × assumed cost per lead. Service fees are excluded. Actual advertising costs and results may vary.</p>
+        <button type="button" class="link link-btn" data-open="consult" data-interest="Google Ads (from the Ad Budget Planner)">Talk to us about Google Ads <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-text">
+      <h2>Want a plan, not just an estimate?</h2>
+      <p>Share your goals and budget. We'll recommend where to start.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" data-open="consult">Free Consultation</button>
+      <a class="btn btn-out" href="pricing.html#custom">Build a custom plan</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages/resources.js"></script>
+</body>
+</html>

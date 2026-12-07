@@ -1,0 +1,8 @@
+/* ============ COLOUR PALETTE (change this ONE line to switch palette on every page) ============
+     palettes/option-1-midnight-blue-amber.css
+     palettes/option-2-deep-teal-coral.css
+     palettes/option-3-indigo-mint.css
+     palettes/option-4-charcoal-orange.css   <- current
+     palettes/option-5-royal-blue-sky.css
+   ============================================================================================== */
+@import url("palettes/option-4-charcoal-orange.css");

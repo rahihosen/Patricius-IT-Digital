@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing</title>
+<meta name="description" content="Premium SaaS marketing built around your budget. Compare monthly plans or build a custom growth plan.">
+<meta name="robots" content="noindex,nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/palette.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-nav="pricing" data-title="Pricing">
+<script src="assets/js/layout.js"></script>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== HERO ===================== -->
+<section class="page-hero" id="top">
+  <div class="wrap">
+    <div class="toolbar" style="margin-bottom:10px">
+      <nav class="crumbs" aria-label="Breadcrumb" style="margin:0"><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a><span class="sep">/</span><span aria-current="page">Pricing</span></nav>
+      <div data-currency-slot></div>
+    </div>
+    <div class="split">
+      <div>
+        <div class="label">Pricing</div>
+        <h1>Premium marketing.<br><em>Built around your budget.</em></h1>
+        <p class="lead">Tell us your goals and budget. We'll recommend a tailored plan for your business.</p>
+        <div class="actions">
+          <button class="btn" data-open="consult">Free Consultation</button>
+          <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+        </div>
+        <div class="hero-pills">
+          <span><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Goal-based plan</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Flexible scope</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Expert recommendation</span>
+        </div>
+      </div>
+      <div class="video" role="group" aria-label="Pricing explainer video preview">
+        <div>
+          <span class="chip">Pricing explainer</span>
+          <h2>How our pricing works</h2>
+          <button class="play" data-open="video" data-video-title="How our pricing works" aria-label="Play pricing explainer video"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+          <div><span class="cc-line"><span class="cc">CC</span> Your goals · Recommended plan · Separate ad spend</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STANDARD PLANS ===================== -->
+<section class="section" id="packages">
+  <div class="wrap">
+    <div class="toolbar">
+      <div>
+        <div class="label">Monthly packages</div>
+        <h2>Explore our standard plans.</h2>
+        <p>Prefer a ready option? Compare the monthly plans, or build a custom plan with us.</p>
+      </div>
+      <div data-currency-slot></div>
+    </div>
+    <!-- Plans come from assets/js/data/catalog.js -->
+    <div class="plans" id="plans"></div>
+    <p class="legal-note">Proposed monthly fees. Advertising spend, external subscriptions, additional production and advanced integrations are separate.</p>
+    <div class="actions">
+      <a class="btn btn-out" href="services.html">See individual rates</a>
+      <a class="btn btn-out" href="#custom">Build a custom plan</a>
+      <a class="link" href="#pricing-faq">Pricing FAQ <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BUILD YOUR GROWTH PLAN ===================== -->
+<section class="section alt" id="custom">
+  <div class="wrap">
+    <div class="toolbar">
+      <div>
+        <div class="label">Custom plan</div>
+        <h2>Build your growth plan.</h2>
+        <p>Tell us what you need, your budget and goal. We'll recommend a tailored marketing plan for your business.</p>
+      </div>
+      <span class="hero-pills" style="margin:0"><span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Free consultation, no commitment.</span></span>
+    </div>
+    <form class="panel builder" id="planForm" novalidate>
+      <div>
+        <h3>Choose the services you're interested in</h3>
+        <p class="sub">Select one or more services.</p>
+        <div id="planServices"></div>
+      </div>
+      <div>
+        <h3>Estimated monthly budget</h3>
+        <p class="sub">What is your total monthly marketing budget?</p>
+        <div class="budget-opts" id="planBudget"></div>
+        <h3>Your primary goal</h3>
+        <p class="sub">What do you want to achieve with this marketing effort?</p>
+        <select class="field" id="planGoal" name="goal" aria-label="Your primary goal">
+          <option value="">Select your primary goal</option>
+          <option>Generate more leads</option>
+          <option>Get more demos or signups</option>
+          <option>Improve search visibility</option>
+          <option>Build brand awareness</option>
+          <option>Improve website conversions</option>
+          <option>Automate marketing and follow-ups</option>
+          <option>Other / not sure</option>
+        </select>
+        <div class="notice">No automatic quotation. We will review your needs and suggest a plan.</div>
+        <p class="err" id="planErr" role="alert" hidden></p>
+        <button class="btn" type="submit" style="width:100%;margin-top:18px">Get My Custom Plan <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== PRICING FAQ ===================== -->
+<section class="section" id="pricing-faq">
+  <div class="wrap split top">
+    <div>
+      <div class="label">Pricing FAQ</div>
+      <h2>Questions about pricing?</h2>
+      <p class="lead">Short answers to what most software businesses ask first.</p>
+      <div class="actions"><button class="btn" data-open="consult">Ask our team</button></div>
+    </div>
+    <div class="faq">
+      <details open><summary>How is pricing calculated?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Individual services have a proposed starting price and a defined scope. A custom plan depends on your goals, budget and workload.</p></details>
+      <details><summary>Are advertising costs included?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Ad spend is separate from our management fee. You decide the advertising budget with our guidance.</p></details>
+      <details><summary>Can I start with one service?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Choose one service, a monthly plan or ask for a custom recommendation.</p></details>
+      <details><summary>What is included in the free trial?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The proposed standard trial includes an initial SEO and AI visibility audit. Our team will confirm eligibility, scope, duration and availability before any trial starts. Advertising spend is not included.</p></details>
+      <details><summary>What results can I expect?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We agree on relevant measures such as inquiries, demos, visits or conversions. Results depend on your product, market, budget and other factors. We do not guarantee rankings or sales.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-text">
+      <h2>Ready to grow your software business?</h2>
+      <p>Let's discuss your goals and put together a plan that works for you.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" data-open="consult">Free Consultation</button>
+      <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/data/catalog.js"></script>
+<script src="assets/js/pages/pricing.js"></script>
+</body>
+</html>

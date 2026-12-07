@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Work</title>
+<meta name="description" content="From building software to creating content that helps it get noticed. See what we've been working on.">
+<meta name="robots" content="noindex,nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/palette.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-nav="our-work" data-title="Our Work">
+<script src="assets/js/layout.js"></script>
+
+<main id="main" tabindex="-1">
+
+<section class="page-hero slim" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a><span class="sep">/</span><span aria-current="page">Our Work</span></nav>
+    <div class="label">Our work</div>
+    <h1>See what we've been <em>working on.</em></h1>
+    <p class="lead">From building software to creating content that helps it get noticed.</p>
+
+    <div class="filters" role="group" aria-label="Filter work">
+      <button type="button" data-filter="all" aria-pressed="true">All Work</button>
+      <button type="button" data-filter="software" aria-pressed="false">Software</button>
+      <button type="button" data-filter="marketing" aria-pressed="false">Marketing</button>
+      <button type="button" data-filter="case-studies" aria-pressed="false">Case Studies</button>
+    </div>
+
+    <div class="work-grid" id="workGrid">
+      <article class="panel work-card" data-type="software">
+        <div class="art" role="img" aria-label="FactorKPI dashboard concept"><svg viewBox="0 0 520 340"><use href="#art-dashboard"/></svg></div>
+        <div class="body">
+          <span class="kicker">Software development</span>
+          <h3>FactorKPI</h3>
+          <p>Making workforce performance easier to track, understand and manage.</p>
+          <button class="link link-btn" data-work="factorkpi">Explore FactorKPI <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <span class="note">Illustrative asset</span>
+        </div>
+      </article>
+      <article class="panel work-card" data-type="software">
+        <div class="art" role="img" aria-label="Software project list concept"><svg viewBox="0 0 520 340"><use href="#art-it"/></svg></div>
+        <div class="body">
+          <span class="kicker">Software development</span>
+          <h3>Software built for real businesses.</h3>
+          <p>A closer look at our software development experience through Patricious IT.</p>
+          <button class="link link-btn" data-work="patricious-it">Explore our projects <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <span class="note">Illustrative asset</span>
+        </div>
+      </article>
+      <article class="panel work-card" data-type="marketing">
+        <div class="art" role="img" aria-label="Product video and brochure concept"><svg viewBox="0 0 520 340"><use href="#art-creative"/></svg></div>
+        <div class="body">
+          <span class="kicker">Marketing &amp; creative</span>
+          <h3>Good software deserves good storytelling.</h3>
+          <p>Explore our approach to product videos, social content and campaign design.</p>
+          <button class="link link-btn" data-work="creative">Explore our creative work <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <span class="note">Illustrative asset</span>
+        </div>
+      </article>
+    </div>
+    <div class="empty hidden" id="workEmpty">
+      <h3>Case studies are on the way.</h3>
+      <p>Verified case studies are being prepared. Explore our software and creative work in the meantime.</p>
+      <button class="btn btn-out" type="button" data-filter="all">Show all work</button>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-text">
+      <h2>Want results like these for your software?</h2>
+      <p>Tell us about your product and goals. We'll suggest where to start.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" data-open="consult">Free Consultation</button>
+      <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  /* Our Work: filters + details pop-up */
+  (function () {
+    var WORK = {
+      'factorkpi': { tag: 'Software development', title: 'FactorKPI',
+        body: 'FactorKPI is a workforce performance and KPI management product. It supports tracking of work output, time, quality and safety, alongside reporting and dashboards.',
+        note: 'The illustration is a design concept; it is not evidence of marketing results.' },
+      'patricious-it': { tag: 'Software development', title: 'Software built for real businesses.',
+        body: 'Our software development background includes B2B systems such as POS and QMS. We bring that product understanding to every marketing project.',
+        note: 'Detailed customer stories and approved project assets are still to be added.' },
+      'creative': { tag: 'Marketing & creative', title: 'Good software deserves good storytelling.',
+        body: 'Product videos, explainers, social media content and advertising creatives help people understand how software solves their problems.',
+        note: 'These concept illustrations show the types of work we offer; they are not verified client results.' }
+    };
+    var cards = PD.$$('#workGrid .work-card'), empty = PD.$('#workEmpty');
+    function filter(type) {
+      PD.$$('.filters [data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === type); });
+      var shown = 0;
+      cards.forEach(function (c) {
+        var on = type === 'all' || c.getAttribute('data-type') === type;
+        c.classList.toggle('hidden', !on);
+        if (on) shown++;
+      });
+      empty.classList.toggle('hidden', shown > 0);
+    }
+    document.addEventListener('click', function (e) {
+      var f = e.target.closest('[data-filter]');
+      if (f) { filter(f.getAttribute('data-filter')); return; }
+      var w = e.target.closest('[data-work]');
+      if (w) {
+        var d = WORK[w.getAttribute('data-work')];
+        PD.openDialog('<span class="label">' + PD.esc(d.tag) + '</span><h2 id="dlgTitle">' + PD.esc(d.title) + '</h2><p>' + PD.esc(d.body) + '</p>' +
+          '<p class="note">' + PD.esc(d.note) + '</p><div class="actions"><button class="btn" data-open="consult" data-interest="' + PD.esc(d.title) + '">Free Consultation</button>' +
+          '<button class="btn btn-out" data-close>Back to our work</button></div>');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<meta name="description" content="Tell us what you're building and where you want to grow. Request a free consultation or a free trial.">
+<meta name="robots" content="noindex,nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/palette.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-nav="contact" data-title="Contact">
+<script src="assets/js/layout.js"></script>
+
+<main id="main" tabindex="-1">
+
+<section class="page-hero" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a><span class="sep">/</span><span aria-current="page">Contact</span></nav>
+    <div class="contact-grid">
+      <div>
+        <!-- Heading + "What to expect" change with the Consultation / Free Trial tab (main.js) -->
+        <div id="contactIntro"></div>
+        <div class="panel wa-card">
+          <span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+          <div>
+            <h3>WhatsApp</h3>
+            <p>Prefer to chat? Message our team directly.</p>
+            <button class="btn btn-sm" data-whatsapp>Talk to our team on WhatsApp <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <ul class="expect" id="contactDirect" style="margin-top:18px"></ul>
+      </div>
+      <div class="panel contact-form" id="contactForm"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  /* Contact page: the request form, shown on the page instead of in a pop-up.
+     contact.html#trial opens on the Free Trial tab. */
+  (function () {
+    var kind = /trial/.test(location.hash + location.search) ? 'trial' : 'consult';
+    PD.requestForm(kind, {}, { intro: document.getElementById('contactIntro'), form: document.getElementById('contactForm') });
+
+    // email / phone from config.js, when set
+    var S = window.SITE || {}, list = document.getElementById('contactDirect'), html = '';
+    if (S.email) html += '<li>' + PD.icon('mail') + '<a href="mailto:' + PD.esc(S.email) + '">' + PD.esc(S.email) + '</a></li>';
+    if (S.phone) html += '<li>' + PD.icon('phone') + '<a href="tel:' + PD.esc(S.phone.replace(/\s/g, '')) + '">' + PD.esc(S.phone) + '</a></li>';
+    list.innerHTML = html;
+    list.hidden = !html;
+  })();
+</script>
+</body>
+</html>
