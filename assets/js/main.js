@@ -21,6 +21,11 @@
     var val = (key in computed) ? computed[key] : S[key];
     if (val !== undefined && val !== null) el.textContent = val;
   });
+  // Logo wordmark: company name with the last word in the accent colour
+  $$('[data-site="logo-name"]').forEach(function (el) {
+    var words = (S.name || '').trim().split(/\s+/), last = words.length > 1 ? words.pop() : '';
+    el.innerHTML = esc(words.join(' ')) + (last ? ' <span class="brand-accent">' + esc(last) + '</span>' : '');
+  });
   var pageTitle = document.body.getAttribute('data-title');
   document.title = pageTitle ? pageTitle + ' | ' + (S.name || '') : (S.name || '') + (S.tagline ? ' - ' + S.tagline : '');
   var meta = $('meta[name="description"]');
@@ -504,6 +509,68 @@
     currency: getCurrency, setCurrency: setCurrency, money: money, fmt: fmtNum,
     currencySwitch: currencySwitch, syncCurrency: syncCurrencySwitches
   };
+
+  /* ---------- 12. Palette preview button (paletteSwitcher in config.js) ---------- */
+  (function () {
+    var LIST = window.PD_PALETTES || [], KEY = 'pdPalette';
+    function store(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+    function current() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+    if (!S.paletteSwitcher || !LIST.length) {   // switched off: drop any preview so visitors see the real palette
+      var old = $('#pdPaletteLink'); if (old) old.remove();
+      store('');
+      return;
+    }
+    function apply(file) {
+      var link = $('#pdPaletteLink');
+      if (!file) { if (link) link.remove(); }
+      else {
+        if (!link) { link = document.createElement('link'); link.rel = 'stylesheet'; link.id = 'pdPaletteLink'; document.head.appendChild(link); }
+        link.href = 'assets/css/palettes/' + file;
+      }
+      store(file);
+      mark();
+    }
+    function mark() {
+      var cur = current();
+      $$('.pal-opt', panel).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-pal') === cur)); });
+    }
+    var palIcon = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.9.7-1.6 1.6-1.6h1.9A4.6 4.6 0 0 0 21 11.1C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15.5" cy="7.8" r="1.2"/></svg>';
+    var fab = document.createElement('button');
+    fab.type = 'button'; fab.className = 'pal-fab'; fab.setAttribute('aria-label', 'Preview colour palettes');
+    fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'palPanel');
+    fab.innerHTML = palIcon + '<span>Colours</span>';
+    var panel = document.createElement('div');
+    panel.className = 'pal-panel'; panel.id = 'palPanel'; panel.hidden = true;
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Preview colour palettes');
+    panel.innerHTML =
+      '<div class="pal-head"><div><strong>Preview colour palettes</strong><small>Changes only this browser. Pick one, then browse the site.</small></div>' +
+      '<button type="button" class="pal-x" aria-label="Close">&times;</button></div>' +
+      '<div class="pal-list">' + LIST.map(function (p, i) {
+        return '<button type="button" class="pal-opt" data-pal="' + esc(p.file) + '" aria-pressed="false">' +
+          '<span class="pal-sw">' + p.swatch.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span>' +
+          '<span class="pal-name"><b>' + (i + 1) + '. ' + esc(p.name) + '</b>' + (p.from ? '<small>from ' + esc(p.from) + '</small>' : '') + '</span>' +
+          '<svg class="ic pal-tick" aria-hidden="true"><use href="#i-check"/></svg></button>';
+      }).join('') + '</div>' +
+      '<button type="button" class="pal-opt pal-reset" data-pal="" aria-pressed="false"><span class="pal-name"><b>Site default</b><small>the palette set in assets/css/palette.css</small></span><svg class="ic pal-tick" aria-hidden="true"><use href="#i-check"/></svg></button>';
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+    function open(on) {
+      panel.hidden = !on;
+      fab.setAttribute('aria-expanded', String(on));
+      if (on) { mark(); var sel = $('.pal-opt[aria-pressed="true"]', panel) || $('.pal-opt', panel); sel.focus(); }
+    }
+    fab.addEventListener('click', function () { open(panel.hidden); });
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('.pal-x')) { open(false); fab.focus(); return; }
+      var b = e.target.closest('.pal-opt');
+      if (!b) return;
+      var file = b.getAttribute('data-pal'), p = LIST.filter(function (x) { return x.file === file; })[0];
+      apply(file);
+      toast(p ? 'Palette: ' + p.name : 'Back to the site default palette');
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { open(false); fab.focus(); } });
+    document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !fab.contains(e.target)) open(false); });
+  })();
 
   /* ---------- 9. Optional pop-up (set popup.enabled in config.js) ---------- */
   if (S.popup && S.popup.enabled && !sessionStorage.getItem('popupSeen')) {

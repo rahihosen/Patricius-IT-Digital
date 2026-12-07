@@ -6,7 +6,7 @@
 window.SITE = {
 
   /* ---- Company ---- */
-  name: "Patricious Digital",                       // shown in header, footer, chat, browser tab
+  name: "Patricius Digital",                       // shown in header, footer, chat, browser tab
   tagline: "AI-powered SaaS marketing agency",      // small label above the hero headline
   description: "Marketing for software businesses that want to grow with SEO, content, ads and AI.",
 
@@ -47,6 +47,11 @@ window.SITE = {
     name: "Ayman Rahman",       // from the client's design file - confirm before launch
     title: "Founder"
   },
+
+  /* ---- "Colours" button (bottom-left) to preview the 7 palettes ----
+     For choosing a palette only. Set false before launch.
+     The real palette is the one line in assets/css/palette.css. */
+  paletteSwitcher: true,
 
   /* ---- Pop-up (customer acquisition) ---- */
   popup: {

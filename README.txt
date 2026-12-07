@@ -1,4 +1,4 @@
-PATRICIOUS DIGITAL - Website
+PATRICIUS DIGITAL - Website
 ============================
 Open index.html in any browser. No installation needed.
 Live preview: https://rahihosen.github.io/Patricius-IT-Digital/
@@ -27,7 +27,27 @@ CHANGE THE COLOUR PALETTE (all pages)
     option-3-indigo-mint.css
     option-4-charcoal-orange.css   (current)
     option-5-royal-blue-sky.css
+    option-6-petronas-emerald-purple.css     colours from petronas.com
+    option-7-factorkpi-espresso-orange.css   colours from factorkpi.com
   To make a new palette, copy any palette file and change the 7 colour values.
+
+  TRY PALETTES LIVE: the "Colours" button at the bottom-left of every page lists
+  all 7 palettes. Clicking one recolours the whole site in that browser only (it is
+  remembered while you browse). It does not change the real palette - when you have
+  chosen, put that file name in assets/css/palette.css.
+  Before launch, hide the button: paletteSwitcher: false in assets/js/config.js.
+  A new palette file also needs a line in the PALETTES list at the top of layout.js.
+
+LOGO
+  The logo is a symbol only (no text): a folded arrow pointing up and forward.
+  On the website it is drawn in assets/js/layout.js (symbol "logo-mark") and uses the
+  palette colours, so it changes with the palette. The company name shown next to it
+  in the header comes from config.js.
+  Files to use elsewhere (charcoal & orange colours):
+    assets/img/logo-mark.svg         logo for light backgrounds
+    assets/img/logo-mark-white.svg   logo for dark backgrounds
+    assets/img/favicon.svg           logo on a dark tile: browser tab icon, social
+                                     profile picture, app icon
 
 CHANGE SERVICES OR PRICES
   Edit assets/js/data/catalog.js (service names, BDT/USD prices, scope, monthly plans).

@@ -15,9 +15,35 @@
 (function () {
   'use strict';
 
+  /* ---------- Palette preview (the "Colours" button, bottom-left) ----------
+     The site's real palette is the one line in assets/css/palette.css.
+     The button only lets someone try another palette in THEIR browser.
+     Turn the button off with paletteSwitcher:false in config.js.
+     swatch = primary, accent, soft, primary-dark (keep in step with the palette file) */
+  var PALETTES = [
+    { file: 'option-1-midnight-blue-amber.css',       name: 'Midnight blue & amber', swatch: ['#1E3A8A', '#F59E0B', '#E0E9FA', '#0F1F4D'] },
+    { file: 'option-2-deep-teal-coral.css',           name: 'Deep teal & coral',     swatch: ['#0F766E', '#FF7A59', '#D9F0EA', '#0B3B3A'] },
+    { file: 'option-3-indigo-mint.css',               name: 'Indigo & mint',         swatch: ['#4F46E5', '#2DD4A7', '#E4E3FD', '#25206B'] },
+    { file: 'option-4-charcoal-orange.css',           name: 'Charcoal & orange',     swatch: ['#1F2937', '#F97316', '#FDE7D6', '#111827'] },
+    { file: 'option-5-royal-blue-sky.css',            name: 'Royal blue & sky',      swatch: ['#2563EB', '#06B6D4', '#DBE8FE', '#0B2A6F'] },
+    { file: 'option-6-petronas-emerald-purple.css',   name: 'Emerald & purple',      from: 'petronas.com',  swatch: ['#007F7A', '#00A19C', '#DDF2F1', '#763F98'] },
+    { file: 'option-7-factorkpi-espresso-orange.css', name: 'Espresso & orange',     from: 'factorkpi.com', swatch: ['#2A1C12', '#F97316', '#F8EBDF', '#1A110A'] }
+  ];
+  window.PD_PALETTES = PALETTES;
+  // apply a palette picked earlier, before the page is painted (no colour flash)
+  try {
+    var picked = localStorage.getItem('pdPalette');
+    if (picked && PALETTES.some(function (p) { return p.file === picked; })) {
+      var pl = document.createElement('link');
+      pl.rel = 'stylesheet'; pl.id = 'pdPaletteLink'; pl.href = 'assets/css/palettes/' + picked;
+      document.head.appendChild(pl);
+    }
+  } catch (e) { /* storage blocked - keep the default palette */ }
+
   var SPRITE = `<!-- ===== Icons + illustrations (shared, reused with <use>) ===== -->
 <svg class="art-hidden" aria-hidden="true" focusable="false">
   <defs>
+    <symbol id="logo-mark" viewBox="0 0 48 48"><path d="M6 42l16.5-16.5v-18L6 24z" style="fill:var(--logo-a,var(--color-primary));stroke:none"/><path d="M24 6h15.9L24 21.9z" style="fill:var(--logo-b,var(--color-accent));stroke:none"/><path d="M24 24L42 6v18L24 42z" style="fill:var(--logo-a,var(--color-primary));stroke:none;opacity:.55"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
@@ -217,7 +243,7 @@
   var HEADER = `<!-- ===================== HEADER ===================== -->
 <header class="siteheader">
   <div class="head-inner">
-    <a href="index.html" class="brand" aria-label="Home"><span class="brand-mark" data-site="initial"></span><span data-site="name"></span></a>
+    <a href="index.html" class="brand" aria-label="Home"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg><span class="brand-name" data-site="logo-name"></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav class="mainnav" id="nav" aria-label="Main navigation">
       <a href="index.html" data-nav="home">Home</a>
@@ -271,7 +297,7 @@
     </div>
     <div class="footergrid">
       <div>
-        <a href="index.html" class="brand"><span class="brand-mark" data-site="initial"></span><span data-site="name"></span></a>
+        <a href="index.html" class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg><span class="brand-name" data-site="logo-name"></span></a>
         <p data-site="description"></p>
         <div class="socials" id="socials"></div>
       </div>

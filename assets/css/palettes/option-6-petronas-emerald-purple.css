@@ -1,0 +1,13 @@
+/* PALETTE OPTION 6 - Emerald and purple (taken from petronas.com)
+   Brand colours found on the site: emerald #00A19C, deep teal #00615E, purple #763F98.
+   Buttons use a slightly deeper emerald (#007F7A) so white button text stays readable.
+   Every colour on the site comes from these variables. */
+:root{
+  --color-primary:#007F7A;        /* buttons, headings, links */
+  --color-primary-dark:#002E2C;   /* hover, dark sections, footer */
+  --color-accent:#00A19C;         /* highlights, bars, accents (decorative) */
+  --color-accent-text:#763F98;    /* accent colour safe to use for text on light backgrounds */
+  --color-bg:#F6FAFA;             /* page background */
+  --color-soft:#DDF2F1;           /* soft tint sections, icon circles */
+  --color-text:#343A40;           /* body text */
+}

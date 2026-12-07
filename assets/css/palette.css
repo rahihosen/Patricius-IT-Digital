@@ -4,5 +4,8 @@
      palettes/option-3-indigo-mint.css
      palettes/option-4-charcoal-orange.css   <- current
      palettes/option-5-royal-blue-sky.css
+     palettes/option-6-petronas-emerald-purple.css     (colours from petronas.com)
+     palettes/option-7-factorkpi-espresso-orange.css   (colours from factorkpi.com)
+   Tip: the "Colours" button (bottom-left of every page) previews them all live.
    ============================================================================================== */
 @import url("palettes/option-4-charcoal-orange.css");
