@@ -221,7 +221,7 @@
   $('#dlgClose').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 
-  /* ---- Free Consultation / Free Trial request form ---- */
+  /* ---- Book a Free Strategy Call / Free Trial request form ---- */
   var GOALS = ['Generate more leads', 'Get more demos or signups', 'Improve search visibility', 'Build brand awareness',
     'Improve website conversions', 'Automate marketing and follow-ups', 'Other / not sure'];
   var BUDGETS = ['Under BDT 15,000', 'BDT 15,000-30,000', 'BDT 30,000-60,000', 'BDT 60,000+',
@@ -231,11 +231,11 @@
   }
   var COPY = {
     consult: {
-      label: 'Free consultation',
+      label: 'Free strategy call',
       title: 'Let’s talk about <em>your software.</em>',
       lead: 'Tell us what you’re building and where you want to grow. We’ll review your goals and suggest the next step.',
       expect: ['A quick review of your goals', 'A tailored recommendation', 'No commitment'],
-      button: 'Request Free Consultation'
+      button: 'Book My Free Strategy Call'
     },
     trial: {
       label: 'Free trial',
@@ -261,7 +261,7 @@
     var formHtml =
       '<form class="form" novalidate>' +
         '<div class="tabs" role="tablist">' +
-          '<button type="button" role="tab" data-tab="consult" aria-selected="' + (kind === 'consult') + '">Free Consultation</button>' +
+          '<button type="button" role="tab" data-tab="consult" aria-selected="' + (kind === 'consult') + '">Strategy Call</button>' +
           '<button type="button" role="tab" data-tab="trial" aria-selected="' + (kind === 'trial') + '">Free Trial</button>' +
         '</div>' +
         (c.notice ? '<div class="notice">' + c.notice + '</div>' : '') +
@@ -401,8 +401,8 @@
       demos: 'Google Search and LinkedIn may help you reach relevant buyers for your SaaS product. These channels can bring more targeted traffic, sign-ups and demo requests. Would you like to share your budget, or request a trial to get started?',
       seo: 'SEO, AEO and GEO help people discover your software through search and AI. Google Ads can also reach people actively searching for solutions.',
       team: 'Our team will be happy to talk. Choose how you would like to reach us.',
-      free: 'This is a guided preview, not live AI. I can help you find services, pricing or a free consultation.',
-      consult: 'Free Consultation', trialBtn: 'Request Free Trial', wa: 'WhatsApp our team'
+      free: 'This is a guided preview, not live AI. I can help you find services, pricing or a free strategy call.',
+      consult: 'Book a Free Strategy Call', trialBtn: 'Request Free Trial', wa: 'WhatsApp our team'
     },
     bn: {
       hello: 'হ্যালো! আপনি কী অর্জন করতে চান?',
@@ -619,7 +619,7 @@
       sessionStorage.setItem('popupSeen', '1');
       openDialog('<h2 id="dlgTitle">Thousands of SaaS products. Why should <em>customers choose yours?</em></h2>' +
         '<p>Let us help you reach the right buyers.</p>' +
-        '<div class="actions"><button class="btn" data-open="consult">Free Consultation</button><button class="btn btn-out" data-open="trial">Request Free Trial</button></div>');
+        '<div class="actions"><button class="btn" data-open="consult">Book a Free Strategy Call</button><button class="btn btn-out" data-open="trial">Request Free Trial</button></div>');
     }, (S.popup.delaySeconds || 30) * 1000);
   }
 })();

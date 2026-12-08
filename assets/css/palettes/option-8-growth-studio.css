@@ -1,0 +1,15 @@
+/* PALETTE OPTION 8 - Growth Studio (deep navy, electric blue, violet)
+   Swap palettes by changing ONE line in assets/css/palette.css.
+   Every colour on the site comes from these variables. */
+:root{
+  --color-primary:#0B1530;        /* headings, dark buttons, links */
+  --color-primary-dark:#070B1A;   /* dark sections, footer */
+  --color-accent:#2B5CFF;         /* electric blue: main buttons, highlights */
+  --color-accent-text:#2547D9;    /* blue that is safe for text on light backgrounds */
+  --color-accent-2:#7C5CFF;       /* violet: second accent (gradients, stage colours) */
+  --color-accent-3:#0E9F9A;       /* teal: third stage colour, "good" signals */
+  --color-on-accent:#FFFFFF;      /* text on accent-coloured buttons */
+  --color-bg:#F6F7FB;             /* page background (light grey) */
+  --color-soft:#E8EEFF;           /* soft blue tint: icon boxes, chips */
+  --color-text:#0F172A;           /* body text */
+}

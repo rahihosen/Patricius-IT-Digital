@@ -16,7 +16,7 @@
       topic: 'Strategy', date: '',
       title: 'How to Market a SaaS Product',
       desc: 'A clear, step-by-step guide to reach the right users, generate leads and grow your software.',
-      cta: ['consult', 'Free Consultation', 'SaaS marketing plan'],
+      cta: ['consult', 'Book a Free Strategy Call', 'SaaS marketing plan'],
       sections: [
         ['Start with the right customers', 'Define the type of business that needs your software, the person who makes buying decisions, and the problem your product solves.'],
         ['Make your value clear', 'Show the benefits in language your buyers understand. Use a landing page, product demo and answers to common questions.'],
@@ -40,7 +40,7 @@
       topic: 'Advertising', date: '',
       title: 'Google Ads vs LinkedIn Ads for SaaS',
       desc: 'A simple comparison to help you choose the right platform.',
-      cta: ['consult', 'Free Consultation', 'Google Ads or LinkedIn Ads advice'],
+      cta: ['consult', 'Book a Free Strategy Call', 'Google Ads or LinkedIn Ads advice'],
       sections: [
         ['Google Ads: capture demand', 'Reach people who are actively searching for your type of software. This is useful when buyers already know what problem they need to solve.'],
         ['LinkedIn Ads: reach specific buyers', 'Reach business audiences based on relevant professional characteristics where platform targeting permits. This is useful for B2B products and decision-makers.'],

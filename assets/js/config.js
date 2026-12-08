@@ -55,6 +55,11 @@ window.SITE = {
   /* ---- Team photo (Why Us page, top right) - empty shows the "our journey" card instead ---- */
   teamPhoto: "",                // e.g. "assets/img/team.jpg" (landscape, about 4:3)
 
+  /* ---- Home page testimonials - the section stays hidden while this list is empty.
+     Only real, approved quotes from real clients. Example:
+     { quote: "…", name: "Full Name", role: "Head of Marketing", company: "Company", photo: "assets/img/clients/name.jpg" } */
+  testimonials: [],
+
   /* ---- Contact page extras - each is hidden while empty ---- */
   replyTime: "",                // e.g. "We reply within 1 business day" - only if the client can promise it
   bookingUrl: "",               // e.g. a Calendly link - shows a "Book a call" button

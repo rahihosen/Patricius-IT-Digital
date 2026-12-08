@@ -1577,6 +1577,8 @@ window.CATALOG = {
     "bdt": 14900,
     "usd": 349,
     "desc": "Build visibility and generate early traction.",
+    "bestFor": "Just launched",          // growth stage this plan suits (home page + Pricing)
+    "reporting": "Monthly performance report",
     "includes": [
       "1 social platform: 8 posts, 2 short video edits",
       "Integrated SEO, AEO & GEO: 5 keywords, 2 pages, 1 article, 5 AI checks",
@@ -1589,6 +1591,8 @@ window.CATALOG = {
     "bdt": 22900,
     "usd": 499,
     "desc": "Drive more leads and steady user sign-ups.",
+    "bestFor": "Growing",
+    "reporting": "Combined monthly report",
     "highlight": true,
     "includes": [
       "Everything in Starter",
@@ -1602,6 +1606,8 @@ window.CATALOG = {
     "bdt": 39900,
     "usd": 899,
     "desc": "A broader, high-impact marketing program.",
+    "bestFor": "Established",
+    "reporting": "Combined monthly reporting",
     "includes": [
       "Everything in Growth",
       "Additional social platform: adapt 8 posts and 2 videos",

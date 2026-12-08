@@ -21,6 +21,7 @@
       return '<article class="panel plan' + (p.highlight ? ' highlight' : '') + '">' +
         (p.highlight ? '<span class="badge">Balanced starting point</span>' : '') +
         '<div class="plan-name"><span class="ic-box">' + I(p.icon) + '</span><h3>' + esc(p.name) + '</h3></div>' +
+        (p.bestFor ? '<span class="plan-best">Best for: ' + esc(p.bestFor) + '</span>' : '') +
         '<p>' + esc(p.desc) + '</p>' +
         '<div class="price">' + P.money(p.bdt, p.usd) + ' <small>/ month</small></div>' +
         '<ul class="checklist">' + p.includes.map(function (x) { return '<li>' + I('check') + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul>' +

@@ -102,7 +102,7 @@
       '</div>' +
       '<div class="excl">' + I('ban') + '<span><strong>Not included:</strong> ' + esc(it.excludes) + '.</span></div>' +
       '<div class="actions">' +
-        '<button class="btn" data-open="consult" data-interest="' + esc(interest) + '">Request Free Consultation</button>' +
+        '<button class="btn" data-open="consult" data-interest="' + esc(interest) + '">Book a Free Strategy Call</button>' +
         '<button class="btn btn-out" data-open="trial" data-interest="' + esc(interest) + '">Request Free Trial</button>' +
         '<a class="link" href="pricing.html#custom">Build a custom plan ' + I('arrow') + '</a>' +
       '</div>';

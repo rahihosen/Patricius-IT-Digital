@@ -20,19 +20,22 @@ CHANGE THE COMPANY NAME (or tagline, contacts, social links, founder)
 
 CHANGE THE COLOUR PALETTE (all pages)
   Edit ONE line in assets/css/palette.css:
-    @import url("palettes/option-4-charcoal-orange.css");
+    @import url("palettes/option-8-growth-studio.css");
   Change the file name to another palette:
     option-1-midnight-blue-amber.css
     option-2-deep-teal-coral.css
     option-3-indigo-mint.css
-    option-4-charcoal-orange.css   (current)
+    option-4-charcoal-orange.css
     option-5-royal-blue-sky.css
     option-6-petronas-emerald-purple.css     colours from petronas.com
     option-7-factorkpi-espresso-orange.css   colours from factorkpi.com
-  To make a new palette, copy any palette file and change the 7 colour values.
+    option-8-growth-studio.css     (current) navy, electric blue, violet, teal
+  To make a new palette, copy any palette file and change the colour values.
+  Option 8 adds --color-accent-2 / --color-accent-3 (growth-stage colours); other
+  palettes fall back to the main accent.
 
   TRY PALETTES LIVE: the "Colours" button at the bottom-left of every page lists
-  all 7 palettes. Clicking one recolours the whole site in that browser only (it is
+  all 8 palettes. Clicking one recolours the whole site in that browser only (it is
   remembered while you browse). It does not change the real palette - when you have
   chosen, put that file name in assets/css/palette.css.
   Before launch, hide the button: paletteSwitcher: false in assets/js/config.js.
@@ -49,6 +52,13 @@ LOGO
     assets/img/favicon.svg           logo on a dark tile: browser tab icon, social
                                      profile picture, app icon
 
+HOME PAGE GROWTH STAGES
+  The three stages (Just launched / Growing / Established) are written in index.html
+  (section "03 GROWTH STAGES"). Each stage names a plan (data-stage-plan="Starter")
+  whose price and items come from catalog.js. Each plan's bestFor and reporting
+  fields are shown on the home page and the Pricing page.
+  Dashboards and mockups on the home page are labelled illustrations, not client data.
+
 CHANGE SERVICES OR PRICES
   Edit assets/js/data/catalog.js (service names, BDT/USD prices, scope, monthly plans).
   Services, Pricing and the home page update automatically.
@@ -61,6 +71,7 @@ PHOTOS AND CONTACT EXTRAS (assets/js/config.js - each one is hidden while empty)
   founder.signature   transparent signature image on Why Us (the name until set)
   teamPhoto           team photo at the top of Why Us (the "our journey" card until set)
   address, hours      shown in the footer and on the Contact page
+  testimonials        real client quotes for the home page (section hidden while empty)
   replyTime           e.g. "We reply within 1 business day" on the Contact page
   bookingUrl          a booking link (e.g. Calendly): "Book a call" on the Contact page
   Project screenshots (Our Work): put an <img> inside the card's .art box instead of the drawing.
@@ -73,12 +84,13 @@ FOLDER
   *.html                      the pages
   assets/css/palette.css      which colour palette is used (one line)
   assets/css/styles.css       layout and components (no brand colours inside)
-  assets/css/palettes/        the 5 colour palettes
+  assets/css/studio.css       "Growth Studio" design layer: font, buttons, home page sections
+  assets/css/palettes/        the colour palettes
   assets/js/config.js         company settings
   assets/js/layout.js         shared header, footer, icons, assistant, pop-up
   assets/js/main.js           menu, chat, forms, pop-ups, currency switch
   assets/js/data/catalog.js   services + prices + monthly plans
-  assets/js/pages/            page scripts (services, pricing, resources)
+  assets/js/pages/            page scripts (home, services, pricing, resources)
 
 NOTES
   - Content follows the client Final PDF + With_Free_Trial HTML.

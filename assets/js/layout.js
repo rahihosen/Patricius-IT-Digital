@@ -27,7 +27,8 @@
     { file: 'option-4-charcoal-orange.css',           name: 'Charcoal & orange',     swatch: ['#1F2937', '#F97316', '#FDE7D6', '#111827'] },
     { file: 'option-5-royal-blue-sky.css',            name: 'Royal blue & sky',      swatch: ['#2563EB', '#06B6D4', '#DBE8FE', '#0B2A6F'] },
     { file: 'option-6-petronas-emerald-purple.css',   name: 'Emerald & purple',      from: 'petronas.com',  swatch: ['#007F7A', '#00A19C', '#DDF2F1', '#763F98'] },
-    { file: 'option-7-factorkpi-espresso-orange.css', name: 'Espresso & orange',     from: 'factorkpi.com', swatch: ['#2A1C12', '#F97316', '#F8EBDF', '#1A110A'] }
+    { file: 'option-7-factorkpi-espresso-orange.css', name: 'Espresso & orange',     from: 'factorkpi.com', swatch: ['#2A1C12', '#F97316', '#F8EBDF', '#1A110A'] },
+    { file: 'option-8-growth-studio.css',             name: 'Growth Studio',         swatch: ['#0B1530', '#2B5CFF', '#E8EEFF', '#7C5CFF'] }
   ];
   window.PD_PALETTES = PALETTES;
   // apply a palette picked earlier, before the page is painted (no colour flash)
@@ -269,7 +270,7 @@
           </div>
           <div class="mega-foot">
             <a class="link" href="services.html" data-page>View All Services <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <span class="btn-pair"><button class="btn btn-sm" data-open="consult">Free Consultation</button><button class="btn btn-sm btn-out" data-open="trial">Free Trial</button></span>
+            <span class="btn-pair"><button class="btn btn-sm" data-open="consult">Book a Strategy Call</button></span>
           </div>
         </div>
       </div>
@@ -278,13 +279,12 @@
       <a href="pricing.html" data-page data-nav="pricing">Pricing</a>
       <a href="resources.html" data-page data-nav="resources">Resources</a>
       <div class="mobile-actions">
-        <button class="btn" data-open="consult">Free Consultation</button>
+        <button class="btn" data-open="consult">Book a Free Strategy Call</button>
         <button class="btn btn-out" data-open="trial">Request Free Trial</button>
       </div>
     </nav>
     <div class="head-actions">
-      <button class="btn" data-open="consult">Free Consultation</button>
-      <button class="btn btn-out" data-open="trial">Free Trial</button>
+      <button class="btn btn-accent" data-open="consult">Book a Strategy Call <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
   </div>
 </header>
@@ -334,7 +334,7 @@
         <ul class="contact-lines" id="contactLines">
           <li><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg><a href="#" data-whatsapp>Talk to our team on WhatsApp</a></li>
         </ul>
-        <div class="foot-cta"><button class="btn btn-sm" data-open="consult">Book a free consultation</button></div>
+        <div class="foot-cta"><button class="btn btn-sm" data-open="consult">Book a free strategy call</button></div>
       </div>
     </div>
     <div class="footbottom">

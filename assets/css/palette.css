@@ -2,10 +2,11 @@
      palettes/option-1-midnight-blue-amber.css
      palettes/option-2-deep-teal-coral.css
      palettes/option-3-indigo-mint.css
-     palettes/option-4-charcoal-orange.css   <- current
+     palettes/option-4-charcoal-orange.css
      palettes/option-5-royal-blue-sky.css
      palettes/option-6-petronas-emerald-purple.css     (colours from petronas.com)
      palettes/option-7-factorkpi-espresso-orange.css   (colours from factorkpi.com)
+     palettes/option-8-growth-studio.css     <- current (navy, electric blue, violet)
    Tip: the "Colours" button (bottom-left of every page) previews them all live.
    ============================================================================================== */
-@import url("palettes/option-4-charcoal-orange.css");
+@import url("palettes/option-8-growth-studio.css");

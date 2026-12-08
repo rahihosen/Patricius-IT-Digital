@@ -9,10 +9,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/palette.css">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/studio.css">
 </head>
 <body data-nav="our-work" data-title="Our Work">
 <script src="assets/js/layout.js"></script>
@@ -80,7 +81,7 @@
       <p>Tell us about your product and goals. We'll suggest where to start.</p>
     </div>
     <div class="actions">
-      <button class="btn" data-open="consult">Free Consultation</button>
+      <button class="btn" data-open="consult">Book a Free Strategy Call</button>
       <button class="btn btn-out" data-open="trial">Request Free Trial</button>
     </div>
   </div>
@@ -140,7 +141,7 @@
           '<ol class="cs-steps">' + parts.map(function (p, i) {
             return '<li><span class="cs-n">' + (i + 1) + '</span><div><h3>' + PD.esc(p[0]) + '</h3><p>' + PD.esc(p[1]) + '</p></div></li>';
           }).join('') + '</ol>' +
-          '<p class="note">' + PD.esc(d.note) + '</p><div class="actions"><button class="btn" data-open="consult" data-interest="' + PD.esc(d.title) + '">Free Consultation</button>' +
+          '<p class="note">' + PD.esc(d.note) + '</p><div class="actions"><button class="btn" data-open="consult" data-interest="' + PD.esc(d.title) + '">Book a Free Strategy Call</button>' +
           '<button class="btn btn-out" data-close>Back to our work</button></div>');
       }
     });
