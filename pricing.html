@@ -42,12 +42,25 @@
           <span><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Expert recommendation</span>
         </div>
       </div>
-      <div class="video" role="group" aria-label="Pricing explainer video preview">
-        <div>
-          <span class="chip">Pricing explainer</span>
+      <!-- Pricing explainer video preview. The video itself is set with introVideoUrl in config.js -->
+      <div class="vx" role="group" aria-label="Pricing explainer video preview">
+        <div class="vx-screen">
+          <div class="vx-top">
+            <span class="vx-chip"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Pricing explainer</span>
+            <span class="vx-cc">CC</span>
+          </div>
           <h2>How our pricing works</h2>
-          <button class="play" data-open="video" data-video-title="How our pricing works" aria-label="Play pricing explainer video"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
-          <div><span class="cc-line"><span class="cc">CC</span> Your goals · Recommended plan · Separate ad spend</span></div>
+          <button class="vx-play" data-open="video" data-video-title="How our pricing works" aria-label="Play the pricing explainer video"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+          <ol class="vx-steps" aria-label="What the video covers">
+            <li><span class="vx-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><span><b>Your goals</b><small>What you need</small></span></li>
+            <li><span class="vx-ic"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><span><b>Your plan</b><small>Only what fits</small></span></li>
+            <li><span class="vx-ic"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><span><b>Ad spend</b><small>Paid separately</small></span></li>
+          </ol>
+        </div>
+        <div class="vx-bar" aria-hidden="true">
+          <svg class="ic"><use href="#i-play"/></svg>
+          <span class="vx-track"><i></i><em style="left:33.3%"></em><em style="left:66.6%"></em></span>
+          <span class="vx-ch">Goals &middot; Plan &middot; Ad spend</span>
         </div>
       </div>
     </div>
