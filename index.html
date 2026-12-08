@@ -82,21 +82,108 @@
   </div>
 </section>
 
-<!-- ===================== 02 WHO WE HELP ===================== -->
+<!-- ===================== 02 WHO WE HELP =====================
+     Pick a stage -> see the problems we solve, what we focus on and where we'd start.
+     Plan names must match catalog.js (plans); price + inclusions are filled in by assets/js/pages/home.js.
+     Without JavaScript all three stages are shown one under another. -->
 <section class="section alt" id="who">
-  <div class="wrap split">
-    <div>
-      <div class="label">Who we help</div>
-      <h2>Built for businesses<br>that build software.</h2>
-      <div class="art" role="img" aria-label="Illustration of HRMS software on a laptop"><svg viewBox="0 0 520 340"><use href="#art-dashboard"/></svg></div>
-      <!-- Illustration: replace with an approved product screenshot when available -->
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="label">Who we help</div>
+        <h2>Built for businesses that build software.</h2>
+      </div>
+      <div class="sec-head-side"><p>Startup or established, every software business needs something different. Pick the stage closest to yours to see where we'd start.</p></div>
     </div>
-    <div>
-      <div class="feature"><div class="icon"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></div><div><h3>SaaS startups</h3><p>Launch your solution and find initial buyers with focused, cost-efficient marketing.</p></div></div>
-      <div class="feature"><div class="icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div><div><h3>Growing SaaS companies</h3><p>Acquire more qualified prospects and nurture them into long-term customers.</p></div></div>
-      <div class="feature"><div class="icon"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></div><div><h3>Established software businesses</h3><p>Improve conversion, strengthen brand visibility and create a more predictable growth pipeline.</p></div></div>
-      <p style="margin:22px 0 0"><strong>Examples:</strong>
-        <span class="pill">HRMS</span><span class="pill">ERP</span><span class="pill">CRM</span><span class="pill">Workforce Management</span></p>
+
+    <div class="stage" id="stagePicker">
+      <div class="stage-tabs" role="tablist" aria-label="Your stage">
+        <button type="button" role="tab" id="st-tab-launch" aria-controls="st-launch" aria-selected="true">
+          <span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></span>
+          <span class="st-txt"><b>Just launched</b><small>Finding your first customers</small></span>
+        </button>
+        <button type="button" role="tab" id="st-tab-grow" aria-controls="st-grow" aria-selected="false" tabindex="-1">
+          <span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>
+          <span class="st-txt"><b>Growing</b><small>Steady sign-ups, need more</small></span>
+        </button>
+        <button type="button" role="tab" id="st-tab-scale" aria-controls="st-scale" aria-selected="false" tabindex="-1">
+          <span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span>
+          <span class="st-txt"><b>Established</b><small>Growth has slowed down</small></span>
+        </button>
+      </div>
+
+      <!-- Stage 1 -->
+      <div class="stage-panel" role="tabpanel" id="st-launch" aria-labelledby="st-tab-launch" tabindex="0">
+        <div class="sp-main">
+          <h3 class="sp-h">Sounds familiar?</h3>
+          <ul class="sp-pains">
+            <li>&ldquo;We've launched, but hardly anyone knows our product exists.&rdquo;</li>
+            <li>&ldquo;Every taka of the budget has to count.&rdquo;</li>
+            <li>&ldquo;We don't know which channel to try first.&rdquo;</li>
+          </ul>
+          <h3 class="sp-h">What we'd focus on</h3>
+          <ul class="sp-gains">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><b>Get found</b> on Google and in AI answers for the searches your buyers make.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><b>Build trust early</b> with a steady social presence your first buyers can check.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><b>Spend wisely</b> with a monthly report that shows what's working.</span></li>
+          </ul>
+        </div>
+        <aside class="sp-plan" data-stage-plan="Starter" data-stage-name="Just launched"></aside>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="stage-panel" role="tabpanel" id="st-grow" aria-labelledby="st-tab-grow" tabindex="0">
+        <div class="sp-main">
+          <h3 class="sp-h">Sounds familiar?</h3>
+          <ul class="sp-pains">
+            <li>&ldquo;We get sign-ups, but not enough to hit our targets.&rdquo;</li>
+            <li>&ldquo;Leads come in, but too few turn into demos.&rdquo;</li>
+            <li>&ldquo;We can't tell which marketing actually brings customers.&rdquo;</li>
+          </ul>
+          <h3 class="sp-h">What we'd focus on</h3>
+          <ul class="sp-gains">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><b>Capture demand</b> with Google Search Ads that reach buyers while they're looking.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><b>Keep compounding</b> your search and AI visibility month after month.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><b>See the full picture</b> in one combined report across search and ads.</span></li>
+          </ul>
+        </div>
+        <aside class="sp-plan" data-stage-plan="Growth" data-stage-name="Growing"></aside>
+      </div>
+
+      <!-- Stage 3 -->
+      <div class="stage-panel" role="tabpanel" id="st-scale" aria-labelledby="st-tab-scale" tabindex="0">
+        <div class="sp-main">
+          <h3 class="sp-h">Sounds familiar?</h3>
+          <ul class="sp-pains">
+            <li>&ldquo;Growth has slowed and our usual channels have plateaued.&rdquo;</li>
+            <li>&ldquo;Buyers know us, but we're missing from AI search.&rdquo;</li>
+            <li>&ldquo;Our leads go cold before sales can follow up.&rdquo;</li>
+          </ul>
+          <h3 class="sp-h">What we'd focus on</h3>
+          <ul class="sp-gains">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><b>Reach new buyers</b> on Google, Facebook and Instagram, not just one channel.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><b>Nurture every lead</b> with email sequences that keep your product top of mind.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><b>Run it as one program</b> with combined reporting across every channel.</span></li>
+          </ul>
+        </div>
+        <aside class="sp-plan" data-stage-plan="Scale" data-stage-name="Established"></aside>
+      </div>
+    </div>
+
+    <!-- Software we understand: categories we know from building software ourselves -->
+    <div class="sw-strip">
+      <div class="sw-head">
+        <b>Software we understand</b>
+        <span>We build software too: <a href="why-us.html" data-page>Patricius IT and FactorKPI <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></span>
+      </div>
+      <ul class="sw-list">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>HRMS</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>ERP</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>CRM</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Workforce &amp; KPI</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>POS</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>QMS</li>
+      </ul>
     </div>
   </div>
 </section>
