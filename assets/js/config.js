@@ -47,7 +47,8 @@ window.SITE = {
   /* ---- Founder (Why Us page) - leave name "" to hide the name line ---- */
   founder: {
     name: "Ayman Rahman",       // from the client's design file - confirm before launch
-    title: "Founder"
+    title: "Founder",
+    photo: ""                   // optional, e.g. "assets/img/founder.jpg" (square). Empty = initials. Shown on the home page FAQ card
   },
 
   /* ---- "Colours" button (bottom-left) to preview the 7 palettes ----

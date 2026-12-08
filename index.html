@@ -273,9 +273,9 @@
     <h2>Your first 90 days with us</h2>
     <p class="lead">A simple plan to get things moving.</p>
     <div class="timeline">
-      <article class="step"><div class="tl-top"><div class="stepnum">01</div></div><div class="card"><span class="chip">Days 01-30</span><h3>Understand &amp; prepare</h3><p>We learn about your software, your audience and your goals.</p></div></article>
-      <article class="step"><div class="tl-top"><div class="stepnum">02</div></div><div class="card"><span class="chip">Days 31-60</span><h3>Launch &amp; learn</h3><p>We start the work, test what matters and see what gets attention.</p></div></article>
-      <article class="step"><div class="tl-top"><div class="stepnum">03</div></div><div class="card"><span class="chip">Days 61-90</span><h3>Optimize &amp; grow</h3><p>We improve what's working and plan the next step with you.</p></div></article>
+      <article class="step"><div class="tl-top"><div class="stepnum">01</div></div><div class="card"><div class="step-head"><span class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><span class="chip">Days 01-30</span></div><h3>Understand &amp; prepare</h3><p>We learn about your software, your audience and your goals.</p><ul class="step-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Product and audience review</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Competitor and keyword research</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Your 90-day growth plan</li></ul></div></article>
+      <article class="step"><div class="tl-top"><div class="stepnum">02</div></div><div class="card"><div class="step-head"><span class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></span><span class="chip">Days 31-60</span></div><h3>Launch &amp; learn</h3><p>We start the work, test what matters and see what gets attention.</p><ul class="step-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Campaigns and content go live</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tracking for leads and demos</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Regular checks on what works</li></ul></div></article>
+      <article class="step"><div class="tl-top"><div class="stepnum">03</div></div><div class="card"><div class="step-head"><span class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="chip">Days 61-90</span></div><h3>Optimize &amp; grow</h3><p>We improve what's working and plan the next step with you.</p><ul class="step-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Budget moved to what performs</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Monthly performance report</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Plan for the next 90 days</li></ul></div></article>
     </div>
     <p class="note" style="text-align:center;font-size:14px;font-style:italic;margin-top:22px">Every business is different. We'll tailor the plan to yours.</p>
     <div class="actions" style="justify-content:center">
@@ -291,19 +291,18 @@
     <div>
       <div class="label">Pricing</div>
       <h2>Premium marketing.<br>Built around your budget.</h2>
-      <p class="lead">Tell us your product, goals and budget. We will recommend a tailored plan.</p>
+      <p class="lead">Start with a monthly plan, pick individual services, or let us build a custom plan around your goals.</p>
       <div class="actions">
-        <button class="btn" data-open="consult">Free Consultation</button>
-        <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+        <a class="btn" href="pricing.html#packages" data-page>Compare plans <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link" href="services.html" data-page>See individual rates <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="iconlinks">
-        <a class="link" href="pricing.html" data-page><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Explore Pricing <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="link" href="pricing.html#packages" data-page><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>View Standard Packages <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="link" href="services.html" data-page><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>See Individual Rates <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-      <p class="note">Prices are confirmed after a consultation. Ad spend is separate.</p>
+      <p class="note">Proposed monthly fees. Prices are confirmed after a consultation. Ad spend is separate.</p>
     </div>
-    <div class="art" role="img" aria-label="Illustration of a tailored marketing plan on a laptop"><svg viewBox="0 0 560 360"><use href="#art-plan"/></svg></div>
+    <div class="plan-peek">
+      <div class="plan-peek-head"><span>Monthly plans</span><span data-home-currency></span></div>
+      <!-- Plan rows are filled in from assets/js/data/catalog.js (plans) -->
+      <div class="plan-rows" id="homePlans"></div>
+    </div>
   </div>
 </section>
 
@@ -314,10 +313,18 @@
       <div class="label">FAQs</div>
       <h2>Questions before<br>we start?</h2>
       <p class="lead">Quick answers to the things people ask us most.</p>
-      <div class="art faq-art" role="img" aria-label="Illustration of speech bubbles with a question mark"><svg viewBox="0 0 340 220"><use href="#art-faq"/></svg></div>
-      <div class="actions">
-        <button class="btn" data-open="consult">Free Consultation</button>
-        <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+      <div class="ask-card">
+        <div class="ask-who">
+          <!-- Founder photo: set founder.photo in config.js (falls back to initials) -->
+          <span class="ask-avatar" id="askAvatar" aria-hidden="true"></span>
+          <span><b id="askName"></b><small id="askTitle"></small></span>
+        </div>
+        <h3>Still have a question?</h3>
+        <p>Tell us what you're working on. We'll answer your questions and help you figure out the next step.</p>
+        <div class="actions">
+          <button class="btn" data-open="consult">Free Consultation</button>
+          <a class="btn btn-out" href="#" data-whatsapp><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp us</a>
+        </div>
       </div>
     </div>
     <div class="faq" id="faqList">
