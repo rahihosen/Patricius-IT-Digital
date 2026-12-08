@@ -34,13 +34,17 @@
   // Footer contact lines + social links (only shown when set in config.js)
   var lines = $('#contactLines');
   if (lines) {
-    if (S.email) lines.insertAdjacentHTML('beforeend', '<li>' + ICON('mail') + '<a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a></li>');
-    if (S.phone) lines.insertAdjacentHTML('beforeend', '<li>' + ICON('phone') + '<a href="tel:' + esc(S.phone.replace(/\s/g, '')) + '">' + esc(S.phone) + '</a></li>');
+    var first = lines.firstElementChild;   // the WhatsApp line stays last
+    var addLine = function (html) { if (first) first.insertAdjacentHTML('beforebegin', html); else lines.insertAdjacentHTML('beforeend', html); };
+    if (S.email) addLine('<li>' + ICON('mail') + '<a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a></li>');
+    if (S.phone) addLine('<li>' + ICON('phone') + '<a href="tel:' + esc(S.phone.replace(/\s/g, '')) + '">' + esc(S.phone) + '</a></li>');
+    if (S.address) addLine('<li>' + ICON('pin') + '<span>' + esc(S.address) + '</span></li>');
+    if (S.hours) addLine('<li>' + ICON('clock') + '<span>' + esc(S.hours) + '</span></li>');
   }
   var soc = $('#socials');
   if (soc && S.socials) {
     Object.keys(S.socials).forEach(function (k) {
-      if (S.socials[k]) soc.insertAdjacentHTML('beforeend', '<a href="' + esc(S.socials[k]) + '" target="_blank" rel="noopener">' + esc(k) + '</a>');
+      if (S.socials[k]) soc.insertAdjacentHTML('beforeend', '<a href="' + esc(S.socials[k]) + '" target="_blank" rel="noopener" aria-label="' + esc((S.name || '') + ' on ' + k) + '" title="' + esc(k) + '">' + ICON(k.toLowerCase()) + '</a>');
     });
   }
 
@@ -509,6 +513,40 @@
     currency: getCurrency, setCurrency: setCurrency, money: money, fmt: fmtNum,
     currencySwitch: currencySwitch, syncCurrency: syncCurrencySwitches
   };
+
+  /* ---------- 13. Gentle fade-up as sections scroll into view ----------
+     Skips the home hero and "How we work" (they have their own animation).
+     Runs after page scripts so sections built by script (Services) are included. */
+  function setupReveal() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var items = [];
+    $$('main .section:not(#how) > .wrap, main .page-hero > .wrap, main .cta-band > .wrap').forEach(function (wrap) {
+      var kids = wrap.closest('.cta-band') ? [wrap] : Array.prototype.slice.call(wrap.children);
+      kids.forEach(function (el, i) {
+        if (el.matches('script, style, [hidden]')) return;
+        el.classList.add('rv');
+        el.style.setProperty('--rv-d', Math.min(i, 4) * 0.08 + 's');
+        items.push(el);
+      });
+    });
+    // show everything that is in view or already scrolled past (also covers fast scrolls and anchor jumps)
+    var waiting = false;
+    function sweep() {
+      waiting = false;
+      var limit = window.innerHeight * 0.92;
+      items = items.filter(function (el) {
+        if (el.getBoundingClientRect().top < limit) { el.classList.add('rv-in'); return false; }
+        return true;
+      });
+      if (!items.length) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); }
+    }
+    function onScroll() { if (!waiting) { waiting = true; setTimeout(sweep, 60); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    sweep();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupReveal);
+  else setupReveal();
 
   /* ---------- 12. Palette preview button (paletteSwitcher in config.js) ---------- */
   (function () {

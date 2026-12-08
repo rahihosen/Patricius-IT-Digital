@@ -13,6 +13,8 @@ window.SITE = {
   /* ---- Contact (leave empty until the client approves real details) ---- */
   email: "",                    // e.g. "hello@yourdomain.com"
   phone: "",                    // e.g. "+880 1XXXXXXXXX"
+  address: "",                  // office address shown in the footer, e.g. "House 12, Road 5, Dhaka"
+  hours: "",                    // e.g. "Sun-Thu, 10am-7pm"
   whatsappNumber: "",           // digits only with country code, e.g. "8801XXXXXXXXX"
   whatsappMessage: "Hi, I'd like to talk about marketing for my software business.",
 

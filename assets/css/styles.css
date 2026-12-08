@@ -714,3 +714,107 @@ dialog h2{font-size:30px}
   .hx-rows{display:none}
   .hx-watch{position:relative;left:auto;bottom:auto;width:100%;margin-top:16px;padding-right:14px}
 }
+
+/* ============================================================
+   SITE-WIDE POLISH (branch redesign/hero, group 1)
+   One card style, clearer section rhythm, calmer orange,
+   scroll reveal, final banner and footer.
+   ============================================================ */
+:root{
+  --card-radius:16px;
+  --card-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -14px rgba(16,24,40,.14);
+  --card-shadow-hover:0 2px 6px rgba(16,24,40,.06),0 22px 44px -18px rgba(16,24,40,.26);
+}
+
+/* --- one card style --- */
+.card,.panel,.compare2{border-radius:var(--card-radius);border:1px solid var(--color-border);box-shadow:var(--card-shadow)}
+.work-card,.res-card,.plan,.found-grid .panel,.trio article{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,border-color .25s ease}
+.work-card:hover,.res-card:hover,.plan:hover,.found-grid .panel:hover{transform:translateY(-4px);box-shadow:var(--card-shadow-hover);border-color:color-mix(in srgb,var(--color-primary) 22%,#fff)}
+
+/* --- section rhythm: white / light tint / soft --- */
+.section{background:var(--surface)}
+.section.alt{background:color-mix(in srgb,var(--color-primary) 4%,var(--color-bg))}
+.section.soft{background:var(--color-soft)}
+.section{padding:clamp(72px,8vw,104px) 0}
+
+/* --- calmer orange: dots instead of bars, quieter links and numbers --- */
+.label{border-left:0;padding-left:0;display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.12em;color:var(--color-primary)}
+.label:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--color-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--color-accent) 20%,transparent);flex:none}
+.tag:before{width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 4px color-mix(in srgb,var(--color-accent) 20%,transparent)}
+.link{border-bottom:1.5px solid color-mix(in srgb,var(--color-primary) 22%,transparent);transition:color .15s,border-color .15s}
+.link:hover{color:var(--color-primary);border-bottom-color:var(--color-accent)}
+.link .ic{transition:transform .2s ease}
+.link:hover .ic:last-child{transform:translateX(3px)}
+.service-row .num{color:color-mix(in srgb,var(--color-primary) 38%,transparent)}
+.service-row:hover .num{color:var(--color-accent-text)}
+.note{font-size:13px}
+
+/* --- scroll reveal (added by main.js; content stays visible without JS) --- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .85s cubic-bezier(.22,1,.36,1);transition-delay:var(--rv-d,0s)}
+.rv.rv-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media print{.rv{opacity:1!important;transform:none!important}}
+
+/* --- final banner: contained dark card on every page --- */
+.cta-band{background:var(--surface);padding:clamp(56px,7vw,96px) 0;border-top:0}
+.cta-band .wrap{position:relative;overflow:hidden;isolation:isolate;background:var(--color-primary-dark);border-radius:28px;padding:clamp(36px,5vw,68px) clamp(26px,5.5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:32px 56px;flex-wrap:wrap;box-shadow:0 30px 70px -30px rgba(0,0,0,.5)}
+.cta-band .wrap:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 85% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 85% 50%,#000 20%,transparent 75%)}
+.cta-band .wrap:after{content:"";position:absolute;z-index:-1;width:560px;aspect-ratio:1;right:-160px;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-accent) 32%,transparent) 0%,transparent 65%);pointer-events:none}
+.cta-text{border-left:0;padding-left:0;flex:1 1 420px}
+.cta-text h2{color:#fff;font-size:clamp(30px,3.4vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;max-width:20ch}
+.cta-text p{color:rgba(255,255,255,.72);font-size:clamp(16px,1.3vw,18px);margin:0;max-width:52ch}
+.cta-band .actions{margin:0;padding-left:0;border-left:0;gap:12px}
+.cta-band .btn{min-height:56px;padding:15px 28px;font-size:16px;border-radius:10px;background:var(--color-accent);border-color:var(--color-accent);color:var(--color-primary-dark)}
+.cta-band .btn:hover{background:color-mix(in srgb,var(--color-accent) 85%,#fff);border-color:color-mix(in srgb,var(--color-accent) 85%,#fff);color:var(--color-primary-dark)}
+.cta-band .btn-out{background:transparent;border-color:rgba(255,255,255,.32);color:#fff}
+.cta-band .btn-out:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.6);color:#fff}
+@media(max-width:780px){
+  .cta-band{padding:48px 0}
+  .cta-band .wrap{border-radius:20px;width:94%}
+  .cta-text{flex:0 0 auto}
+  .cta-band .actions{width:100%}
+  .cta-band .actions .btn{flex:1 1 220px}
+}
+
+/* --- footer --- */
+.footer{padding:64px 0 28px;color:rgba(255,255,255,.7)}
+.footer a{color:rgba(255,255,255,.72);transition:color .15s}
+.footer a:hover{color:#fff}
+.audit{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px 32px;gap:28px}
+.audit h3{font-size:26px;display:flex;align-items:center;gap:12px}
+.audit h3 .ic{font-size:26px;color:var(--color-accent)}
+.audit p{color:rgba(255,255,255,.62);font-size:15px;margin-top:2px}
+.audit form{gap:8px;background:#fff;border-radius:14px;padding:6px}
+.audit input{border:0;border-radius:10px;min-height:50px;padding:12px 14px;font-size:15px;outline:none}
+.audit input:focus-visible{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--color-accent) 60%,transparent)}
+.audit .btn{min-height:50px;border-radius:10px;background:var(--color-primary-dark);border-color:var(--color-primary-dark);color:#fff;padding:12px 22px}
+.audit .btn:hover{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+.footergrid{grid-template-columns:1.5fr 1.1fr .8fr 1.1fr;gap:40px;margin:56px 0 10px}
+.footer .brand{margin-bottom:16px}
+.footer-about{max-width:34ch;line-height:1.6}
+.footer h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.5);margin:6px 0 16px}
+.footer li{padding:5px 0;font-size:14.5px}
+.socials{gap:10px;margin-top:20px}
+.socials a{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);transition:background .2s,border-color .2s,transform .2s}
+.socials a:hover{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-primary-dark);transform:translateY(-2px)}
+.socials .ic{font-size:18px}
+.contact-lines li{align-items:flex-start;gap:11px}
+.contact-lines .ic{font-size:18px;color:var(--color-accent);margin-top:2px}
+.contact-lines .foot-cta{margin-top:14px}
+.footer .btn-sm{min-height:42px;padding:9px 16px;border-radius:10px;background:var(--color-accent);border-color:var(--color-accent);color:var(--color-primary-dark);font-size:14px}
+.footer .btn-sm:hover{background:color-mix(in srgb,var(--color-accent) 85%,#fff);border-color:color-mix(in srgb,var(--color-accent) 85%,#fff);color:var(--color-primary-dark)}
+.footbottom{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;font-size:13.5px;color:rgba(255,255,255,.55);align-items:center}
+.footbottom nav{gap:22px}
+.to-top{display:inline-flex;align-items:center;gap:7px}
+.to-top .ic{transform:rotate(-90deg);font-size:16px}
+@media(max-width:1050px){.footergrid{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){
+  .audit{padding:22px 20px}
+  .audit form{flex-wrap:nowrap}
+  .audit .btn{padding:12px 16px}
+}
+@media(max-width:520px){
+  .footergrid{grid-template-columns:1fr;gap:30px}
+  .audit form{flex-wrap:wrap;background:transparent;padding:0}
+  .audit input,.audit .btn{width:100%}
+}

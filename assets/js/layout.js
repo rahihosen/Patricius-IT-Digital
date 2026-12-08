@@ -44,6 +44,11 @@
 <svg class="art-hidden" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="logo-mark" viewBox="0 0 48 48"><path d="M6 42l16.5-16.5v-18L6 24z" style="fill:var(--logo-a,var(--color-primary));stroke:none"/><path d="M24 6h15.9L24 21.9z" style="fill:var(--logo-b,var(--color-accent));stroke:none"/><path d="M24 24L42 6v18L24 42z" style="fill:var(--logo-a,var(--color-primary));stroke:none;opacity:.55"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M22.5 6.4a2.8 2.8 0 0 0-1.9-2C18.9 4 12 4 12 4s-6.9 0-8.6.5a2.8 2.8 0 0 0-1.9 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 1.9 2c1.7.4 8.6.4 8.6.4s6.9 0 8.6-.5a2.8 2.8 0 0 0 1.9-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6z"/><path d="M9.8 15.5l5.7-3.5-5.7-3.5z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
@@ -288,7 +293,7 @@
 <footer class="footer">
   <div class="wrap">
     <div class="audit">
-      <div><h3>Free SEO audit</h3><p>See where your website could improve.</p></div>
+      <div><h3><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Free SEO audit</h3><p>See where your website could improve. Enter your address and we'll take a look.</p></div>
       <form id="auditForm" novalidate>
         <input type="text" id="auditUrl" placeholder="yourwebsite.com" aria-label="Your website address" inputmode="url" autocomplete="url">
         <button class="btn btn-light" type="submit">Check my site</button>
@@ -298,7 +303,7 @@
     <div class="footergrid">
       <div>
         <a href="index.html" class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg><span class="brand-name" data-site="logo-name"></span></a>
-        <p data-site="description"></p>
+        <p class="footer-about" data-site="description"></p>
         <div class="socials" id="socials"></div>
       </div>
       <div>
@@ -326,13 +331,15 @@
       <div>
         <h4>Get in touch</h4>
         <ul class="contact-lines" id="contactLines">
-          <li><a href="#" data-whatsapp><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Talk to our team on WhatsApp</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg><a href="#" data-whatsapp>Talk to our team on WhatsApp</a></li>
         </ul>
+        <div class="foot-cta"><button class="btn btn-sm" data-open="consult">Book a free consultation</button></div>
       </div>
     </div>
     <div class="footbottom">
       <nav aria-label="Legal"><a href="privacy.html" data-page>Privacy Policy</a><a href="terms.html" data-page>Terms</a></nav>
-      <span>&copy; <span data-site="year"></span> <span data-site="name"></span></span>
+      <span>&copy; <span data-site="year"></span> <span data-site="name"></span>. All rights reserved.</span>
+      <a href="#main" class="to-top">Back to top <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </footer>
