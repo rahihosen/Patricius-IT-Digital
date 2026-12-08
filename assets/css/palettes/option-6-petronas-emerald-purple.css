@@ -10,4 +10,7 @@
   --color-bg:#F6FAFA;             /* page background */
   --color-soft:#DDF2F1;           /* soft tint sections, icon circles */
   --color-text:#343A40;           /* body text */
+  --color-accent-2:#763F98;      /* second accent (gradients, stage 2) - Growth Studio layer */
+  --color-accent-3:#007F7A;      /* third accent (stage 3, positive signals) */
+  --color-on-accent:#002E2C;    /* text on accent-coloured buttons */
 }

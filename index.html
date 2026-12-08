@@ -54,41 +54,60 @@
     </div>
 
     <!-- Example dashboard (illustration, not client data) -->
-    <div class="sx-visual" role="img" aria-label="Example growth dashboard showing qualified leads, demo requests, trial sign-ups and campaign performance rising">
-      <div class="sx-dash">
-        <div class="sx-dash-top"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Growth dashboard</span><span class="sx-tag">Example</span></div>
+    <div class="sx-visual" role="img" aria-label="Example growth dashboard: qualified leads, demo requests and trial sign-ups rising over six months, with lead sources">
+      <div class="sx-dash" aria-hidden="true">
+        <div class="sx-dash-top">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="ttl">Growth overview</span>
+          <span class="sx-tag">Example data</span>
+        </div>
         <div class="sx-dash-body">
-          <div class="sx-side" aria-hidden="true">
-            <span class="on"><svg class="ic"><use href="#i-chart"/></svg>Overview</span>
-            <span><svg class="ic"><use href="#i-target"/></svg>Campaigns</span>
-            <span><svg class="ic"><use href="#i-search"/></svg>Search &amp; AI</span>
-            <span><svg class="ic"><use href="#i-users"/></svg>Leads</span>
-          </div>
-          <div class="sx-main" aria-hidden="true">
-            <div class="sx-kpis">
-              <div><small>Qualified leads</small><b>248</b><em>&#9650; 32%</em></div>
-              <div><small>Demo requests</small><b>61</b><em>&#9650; 18%</em></div>
-              <div><small>Trial sign-ups</small><b>137</b><em>&#9650; 24%</em></div>
-              <div><small>Cost per lead</small><b>&minus;15%</b><em class="good">this quarter</em></div>
+          <div class="sx-kpis">
+            <div>
+              <small>Qualified leads</small>
+              <span class="kv"><b>248</b><em>+32%</em></span>
+              <svg class="spark" viewBox="0 0 100 28"><path d="M0 24 C12 24 14 20 25 20 S38 22 50 16 S70 12 78 9 S92 4 100 3"/></svg>
             </div>
+            <div>
+              <small>Demo requests</small>
+              <span class="kv"><b>61</b><em>+18%</em></span>
+              <svg class="spark" viewBox="0 0 100 28"><path d="M0 22 C12 22 14 23 25 20 S40 18 50 17 S68 12 78 12 S92 8 100 7"/></svg>
+            </div>
+            <div>
+              <small>Trial sign-ups</small>
+              <span class="kv"><b>137</b><em>+24%</em></span>
+              <svg class="spark" viewBox="0 0 100 28"><path d="M0 25 C12 25 16 21 25 22 S38 15 50 15 S66 13 75 9 S90 6 100 4"/></svg>
+            </div>
+          </div>
+
+          <div class="sx-panels">
             <div class="sx-chart">
-              <div class="sx-chart-h"><b>Pipeline growth</b><span><i class="l1"></i>Leads <i class="l2"></i>Demos</span></div>
-              <svg viewBox="0 0 400 130" preserveAspectRatio="none">
-                <defs><linearGradient id="sxArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
-                <path class="g" d="M0 32H400M0 64H400M0 96H400"/>
-                <path class="area" d="M0 112 L50 104 L100 106 L150 88 L200 80 L250 62 L300 50 L350 34 L400 18 L400 130 L0 130Z"/>
-                <path class="line" d="M0 112 L50 104 L100 106 L150 88 L200 80 L250 62 L300 50 L350 34 L400 18"/>
-                <path class="line2" d="M0 122 L50 119 L100 117 L150 110 L200 106 L250 96 L300 90 L350 80 L400 70"/>
-              </svg>
+              <div class="sx-ph"><b>Pipeline</b><span class="lg"><i class="l1"></i>Leads<i class="l2"></i>Demos</span></div>
+              <div class="sx-plot">
+                <svg viewBox="0 0 360 140">
+                  <defs><linearGradient id="sxArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+                  <path class="g" d="M0 30H360M0 70H360M0 110H360"/>
+                  <path class="area" d="M0 112 C30 112 30 100 60 100 C90 100 90 104 120 104 C150 104 150 80 180 80 C210 80 210 66 240 66 C270 66 270 44 300 44 C330 44 330 22 360 22 L360 140 L0 140Z"/>
+                  <path class="line2" d="M0 128 C30 128 30 124 60 124 C90 124 90 122 120 122 C150 122 150 112 180 112 C210 112 210 106 240 106 C270 106 270 94 300 94 C330 94 330 84 360 84"/>
+                  <path class="line" d="M0 112 C30 112 30 100 60 100 C90 100 90 104 120 104 C150 104 150 80 180 80 C210 80 210 66 240 66 C270 66 270 44 300 44 C330 44 330 22 360 22"/>
+                  <circle class="end" cx="360" cy="22" r="5"/>
+                </svg>
+                <span class="tip">248 leads</span>
+              </div>
               <div class="sx-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
             </div>
-            <div class="sx-channels">
-              <div><span>Google Ads</span><i style="--w:82%"></i><b>42%</b></div>
-              <div><span>SEO + AI search</span><i style="--w:64%"></i><b>31%</b></div>
-              <div><span>LinkedIn</span><i style="--w:38%"></i><b>17%</b></div>
+            <div class="sx-src">
+              <div class="sx-ph"><b>Lead sources</b></div>
+              <div class="donut"></div>
+              <ul>
+                <li><i class="d1"></i>Google Ads<b>42%</b></li>
+                <li><i class="d2"></i>SEO &amp; AI search<b>31%</b></li>
+                <li><i class="d3"></i>LinkedIn<b>17%</b></li>
+              </ul>
             </div>
           </div>
         </div>
+        <div class="sx-dash-foot"><i></i>Updated just now</div>
       </div>
       <div class="sx-float sx-ai" aria-hidden="true">
         <span class="who"><svg class="ic"><use href="#i-sparkle"/></svg>AI answer</span>
