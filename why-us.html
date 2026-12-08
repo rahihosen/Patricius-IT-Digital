@@ -36,31 +36,38 @@
           <a class="link" href="our-work.html">See our work <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
-      <figure class="art" style="margin:0" role="img" aria-label="Illustration of a software team working together">
-        <svg viewBox="0 0 520 340"><use href="#art-team"/></svg>
-        <!-- Illustration: replace with approved team photos -->
-      </figure>
+      <!-- Our journey. To show a team photo here instead, set teamPhoto in config.js -->
+      <div class="journey" id="journey">
+        <div class="journey-h">The foundation behind our work</div>
+        <ol>
+          <li>
+            <span class="j-ic"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span>
+            <div><small>Where we started</small><h3>Patricius IT</h3><p>Our IT company, delivering custom software across industries, including business systems such as POS and QMS.</p></div>
+          </li>
+          <li>
+            <span class="j-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <div><small>Our own product</small><h3>FactorKPI</h3><p>Our SaaS product for workforce and KPI management, used by industrial and project-based teams.</p></div>
+          </li>
+          <li class="now">
+            <span class="j-ic"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg></span>
+            <div><small>Today</small><h3 data-site="name"></h3><p>Marketing for software businesses, built on what we learned building and selling software.</p></div>
+          </li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== FOUNDATION + APPROACH ===================== -->
+<!-- ===================== APPROACH ===================== -->
 <section class="section alt" id="foundation">
   <div class="wrap">
-    <div class="label">The foundation behind our work</div>
-    <h2>Software-first thinking.</h2>
-    <div class="found-grid" style="margin-top:26px">
-      <article class="panel">
-        <h3><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span>Patricius IT</h3>
-        <p>Our IT company, delivering custom software solutions across industries, including business systems such as POS and QMS.</p>
-      </article>
-      <article class="panel">
-        <h3><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>FactorKPI</h3>
-        <p>Our SaaS product for workforce and KPI management, used by industrial and project-based teams.</p>
-      </article>
+    <div class="sec-head">
+      <div>
+        <div class="label">Our approach</div>
+        <h2>Software-first thinking.</h2>
+      </div>
+      <div class="sec-head-side"><p>How we work with every software business, whatever its size or stage.</p></div>
     </div>
-
-    <div class="label" style="margin-top:56px">Our approach</div>
     <div class="approach">
       <article><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><h3>Software-first mindset</h3><p>We understand your product, users and business model.</p></article>
       <article><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Growth-focused execution</h3><p>Marketing that drives real users, not just reach.</p></article>
@@ -76,12 +83,16 @@
 
 <!-- ===================== FOUNDER'S MESSAGE ===================== -->
 <section class="section soft" id="founder">
-  <div class="wrap founder">
-    <div class="avatar" aria-hidden="true" id="founderInitial"></div>
-    <div>
-      <div class="label">Founder's message</div>
-      <blockquote>Building software has never been easier. Building a successful business around it is still a challenge. We started <span data-site="name"></span> to bridge that gap, to help great software find the customers it deserves.</blockquote>
-      <cite id="founderCite"></cite>
+  <div class="wrap">
+    <div class="founder">
+      <!-- Founder photo: set founder.photo in config.js (falls back to initials) -->
+      <div class="avatar" aria-hidden="true" id="founderInitial"></div>
+      <div>
+        <div class="label">Founder's message</div>
+        <blockquote>Building software has never been easier. Building a successful business around it is still a challenge. We started <span data-site="name"></span> to bridge that gap, to help great software find the customers it deserves.</blockquote>
+        <!-- Signature: set founder.signature in config.js to an image (transparent PNG/SVG); otherwise the name is shown -->
+        <div class="founder-sign"><span class="sign" id="founderSign"></span><cite id="founderCite"></cite></div>
+      </div>
     </div>
   </div>
 </section>
@@ -140,13 +151,22 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
 <script>
-  /* Founder name + title come from config.js */
+  /* Founder name, title, photo and signature + optional team photo come from config.js */
   (function () {
-    var f = (window.SITE && window.SITE.founder) || {}, name = f.name || '';
-    document.getElementById('founderInitial').textContent = (name || (window.SITE && window.SITE.name) || '').charAt(0);
-    document.getElementById('founderCite').innerHTML = name
-      ? PD.esc(name) + '<span>' + PD.esc((f.title || 'Founder') + ', ' + window.SITE.name) + '</span>'
-      : '<span>' + PD.esc((f.title || 'Founder') + ', ' + window.SITE.name) + '</span>';
+    var S = window.SITE || {}, f = S.founder || {}, name = f.name || '';
+    var av = document.getElementById('founderInitial');
+    if (f.photo) { av.innerHTML = '<img src="' + PD.esc(f.photo) + '" alt="">'; av.classList.add('has-photo'); }
+    else av.textContent = (name || S.name || '').split(' ').filter(Boolean).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+    var sign = document.getElementById('founderSign');
+    if (f.signature) sign.innerHTML = '<img src="' + PD.esc(f.signature) + '" alt="' + PD.esc(name ? name + ' signature' : '') + '">';
+    else if (name) sign.textContent = name;
+    else sign.hidden = true;
+    document.getElementById('founderCite').innerHTML = (f.signature && name ? PD.esc(name) : '') +
+      '<span>' + PD.esc((f.title || 'Founder') + ', ' + S.name) + '</span>';
+    // team photo replaces the journey card in the hero
+    if (S.teamPhoto) {
+      document.getElementById('journey').outerHTML = '<figure class="team-photo"><img src="' + PD.esc(S.teamPhoto) + '" alt="The ' + PD.esc(S.name) + ' team"></figure>';
+    }
   })();
 </script>
 </body>

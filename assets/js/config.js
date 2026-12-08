@@ -48,8 +48,16 @@ window.SITE = {
   founder: {
     name: "Ayman Rahman",       // from the client's design file - confirm before launch
     title: "Founder",
-    photo: ""                   // optional, e.g. "assets/img/founder.jpg" (square). Empty = initials. Shown on the home page FAQ card
+    photo: "",                  // optional, e.g. "assets/img/founder.jpg" (square). Empty = initials. Home page FAQ card + Why Us
+    signature: ""               // optional, e.g. "assets/img/signature.png" (transparent). Empty = the name is shown. Why Us
   },
+
+  /* ---- Team photo (Why Us page, top right) - empty shows the "our journey" card instead ---- */
+  teamPhoto: "",                // e.g. "assets/img/team.jpg" (landscape, about 4:3)
+
+  /* ---- Contact page extras - each is hidden while empty ---- */
+  replyTime: "",                // e.g. "We reply within 1 business day" - only if the client can promise it
+  bookingUrl: "",               // e.g. a Calendly link - shows a "Book a call" button
 
   /* ---- "Colours" button (bottom-left) to preview the 7 palettes ----
      For choosing a palette only. Set false before launch.

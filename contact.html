@@ -26,15 +26,15 @@
       <div>
         <!-- Heading + "What to expect" change with the Consultation / Free Trial tab (main.js) -->
         <div id="contactIntro"></div>
-        <div class="panel wa-card">
-          <span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-          <div>
-            <h3>WhatsApp</h3>
-            <p>Prefer to chat? Message our team directly.</p>
-            <button class="btn btn-sm" data-whatsapp>Talk to our team on WhatsApp <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          </div>
+        <!-- Other ways to reach us: email, phone, address, hours, reply time and booking link come from config.js (each hidden while empty) -->
+        <div class="panel reach-card">
+          <h3>Other ways to reach us</h3>
+          <p class="reach-time" id="contactReply" hidden></p>
+          <ul class="reach-list" id="contactDirect">
+            <li><span class="r-ic wa"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><small>WhatsApp</small><button class="link link-btn" data-whatsapp>Message our team <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></span></li>
+          </ul>
+          <a class="btn btn-out btn-sm" id="contactBook" href="#" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Book a call instead</a>
         </div>
-        <ul class="expect" id="contactDirect" style="margin-top:18px"></ul>
       </div>
       <div class="panel contact-form" id="contactForm"></div>
     </div>
@@ -52,12 +52,18 @@
     var kind = /trial/.test(location.hash + location.search) ? 'trial' : 'consult';
     PD.requestForm(kind, {}, { intro: document.getElementById('contactIntro'), form: document.getElementById('contactForm') });
 
-    // email / phone from config.js, when set
-    var S = window.SITE || {}, list = document.getElementById('contactDirect'), html = '';
-    if (S.email) html += '<li>' + PD.icon('mail') + '<a href="mailto:' + PD.esc(S.email) + '">' + PD.esc(S.email) + '</a></li>';
-    if (S.phone) html += '<li>' + PD.icon('phone') + '<a href="tel:' + PD.esc(S.phone.replace(/\s/g, '')) + '">' + PD.esc(S.phone) + '</a></li>';
-    list.innerHTML = html;
-    list.hidden = !html;
+    // email, phone, address, hours, reply time and booking link from config.js, when set
+    var S = window.SITE || {}, E = PD.esc, html = '';
+    function row(icon, label, value) {
+      return '<li><span class="r-ic">' + PD.icon(icon) + '</span><span><small>' + label + '</small>' + value + '</span></li>';
+    }
+    if (S.email) html += row('mail', 'Email', '<a href="mailto:' + E(S.email) + '">' + E(S.email) + '</a>');
+    if (S.phone) html += row('phone', 'Phone', '<a href="tel:' + E(S.phone.replace(/\s/g, '')) + '">' + E(S.phone) + '</a>');
+    if (S.address) html += row('pin', 'Office', E(S.address));
+    if (S.hours) html += row('clock', 'Hours', E(S.hours));
+    document.getElementById('contactDirect').insertAdjacentHTML('beforeend', html);
+    if (S.replyTime) { var r = document.getElementById('contactReply'); r.innerHTML = PD.icon('clock') + E(S.replyTime); r.hidden = false; }
+    if (S.bookingUrl) { var b = document.getElementById('contactBook'); b.href = S.bookingUrl; b.hidden = false; }
   })();
 </script>
 </body>

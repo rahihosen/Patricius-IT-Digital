@@ -124,7 +124,9 @@
   var spy = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
   }, { rootMargin: '-30% 0px -60% 0px' });
-  $$('main section[id]').forEach(function (s) { spy.observe(s); });
+  function watchSections() { $$('main section[id]').forEach(function (s) { spy.observe(s); }); }
+  // page scripts (e.g. services.js) build some sections after this file runs, so wait for them
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchSections); else watchSections();
   subLinks.forEach(function (l) {
     l.addEventListener('click', function () { nav.classList.remove('open'); });
   });

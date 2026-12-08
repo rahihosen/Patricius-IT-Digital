@@ -24,6 +24,9 @@
     return 'Timeline agreed after the scope is confirmed.';
   }
 
+  // "Recommended" label: names listed per category in catalog.js (recommended)
+  function isRec(c, it) { return ((C.recommended || {})[c.id] || []).indexOf(it.name) !== -1; }
+
   // which group / service is open in each category
   var state = C.categories.map(function () { return { g: 0, i: 0 }; });
 
@@ -74,10 +77,10 @@
     desc.hidden = !g.desc;
     root.querySelector('[data-side="' + ci + '"]').innerHTML = g.items.map(function (it, i) {
       return '<button type="button" data-c="' + ci + '" data-i="' + i + '"' + (i === s.i ? ' aria-current="true"' : '') + '>' +
-        '<span>' + esc(it.name) + '</span><small>' + esc(price(it)) + '</small></button>';
+        '<span>' + esc(it.name) + (isRec(c, it) ? '<em class="rec">' + I('star') + 'Recommended</em>' : '') + '</span><small>' + esc(price(it)) + '</small></button>';
     }).join('');
     root.querySelector('[data-pick="' + ci + '"]').innerHTML = g.items.map(function (it, i) {
-      return '<option value="' + i + '"' + (i === s.i ? ' selected' : '') + '>' + esc(it.name) + ' - ' + esc(price(it)) + '</option>';
+      return '<option value="' + i + '"' + (i === s.i ? ' selected' : '') + '>' + esc(it.name) + (isRec(c, it) ? ' (recommended)' : '') + ' - ' + esc(price(it)) + '</option>';
     }).join('');
     renderDetail(ci);
   }
@@ -88,7 +91,7 @@
     var box = root.querySelector('[data-detail="' + ci + '"]');
     box.innerHTML =
       '<div class="svc-top">' +
-        '<div><span class="chip">' + esc(g.name) + '</span><h3>' + esc(it.name) + '</h3><p>' + esc(it.desc) + '</p></div>' +
+        '<div><span class="chip">' + esc(g.name) + '</span>' + (isRec(c, it) ? '<span class="chip chip-rec">' + I('star') + 'Recommended starting point</span>' : '') + '<h3>' + esc(it.name) + '</h3><p>' + esc(it.desc) + '</p></div>' +
         '<div class="pricebox"><div class="small">Proposed starting fee</div><div class="price">' + esc(price(it)) + '</div><div class="small">' + esc(UNITS[it.unit] || it.unit) + '</div></div>' +
       '</div>' +
       '<div class="svc-facts">' +

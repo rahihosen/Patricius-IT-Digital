@@ -24,9 +24,33 @@
         '<p>' + esc(p.desc) + '</p>' +
         '<div class="price">' + P.money(p.bdt, p.usd) + ' <small>/ month</small></div>' +
         '<ul class="checklist">' + p.includes.map(function (x) { return '<li>' + I('check') + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul>' +
-        '<button class="btn' + (p.highlight ? '' : ' btn-out') + '" data-open="consult" data-interest="' + esc(interest) + '">Discuss ' + esc(p.name) + '</button>' +
+        '<button class="btn' + (p.highlight ? ' btn-accent' : ' btn-out') + '" data-open="consult" data-interest="' + esc(interest) + '">Discuss ' + esc(p.name) + '</button>' +
       '</article>';
     }).join('');
+    renderCompare();
+  }
+
+  // "Compare all features" table (rows from catalog.js planCompare)
+  function renderCompare() {
+    var t = $('#planCompare');
+    if (!t || !C.planCompare) return;
+    var hl = C.plans.map(function (p) { return p.highlight ? ' class="hl"' : ''; });
+    function cell(v, i) {
+      var inner = v === true ? I('check') + '<span class="sr-only">Included</span>'
+        : (v === false || v === '' || v == null) ? '<span class="cmp-no" aria-hidden="true">–</span><span class="sr-only">Not included</span>'
+        : esc(v);
+      return '<td' + hl[i] + '>' + inner + '</td>';
+    }
+    t.innerHTML = '<caption class="sr-only">Compare the monthly plans</caption>' +
+      '<thead><tr><td></td>' + C.plans.map(function (p, i) {
+        return '<th scope="col"' + hl[i] + '>' + esc(p.name) + '<small>' + esc(P.money(p.bdt, p.usd)) + ' / month</small></th>';
+      }).join('') + '</tr></thead>' +
+      C.planCompare.map(function (g) {
+        return '<tbody><tr class="cmp-group"><th scope="colgroup" colspan="' + (C.plans.length + 1) + '">' + esc(g.group) + '</th></tr>' +
+          g.rows.map(function (r) {
+            return '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map(cell).join('') + '</tr>';
+          }).join('') + '</tbody>';
+      }).join('');
   }
 
   $('#planServices').innerHTML = C.categories.map(function (c, i) {

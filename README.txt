@@ -51,7 +51,20 @@ LOGO
 
 CHANGE SERVICES OR PRICES
   Edit assets/js/data/catalog.js (service names, BDT/USD prices, scope, monthly plans).
-  Services and Pricing pages update automatically.
+  Services, Pricing and the home page update automatically.
+  Also in catalog.js:
+    planCompare   rows of the "Compare all features" table on the Pricing page
+    recommended   services shown with a "Recommended" label on the Services page
+
+PHOTOS AND CONTACT EXTRAS (assets/js/config.js - each one is hidden while empty)
+  founder.photo       square photo: home page FAQ card + Why Us (initials until set)
+  founder.signature   transparent signature image on Why Us (the name until set)
+  teamPhoto           team photo at the top of Why Us (the "our journey" card until set)
+  address, hours      shown in the footer and on the Contact page
+  replyTime           e.g. "We reply within 1 business day" on the Contact page
+  bookingUrl          a booking link (e.g. Calendly): "Book a call" on the Contact page
+  Project screenshots (Our Work): put an <img> inside the card's .art box instead of the drawing.
+  The "Case Studies" filter appears by itself once a card has data-type="case-studies".
 
 CHANGE THE HEADER, MENU OR FOOTER
   Edit assets/js/layout.js once - every page uses it.

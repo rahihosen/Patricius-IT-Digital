@@ -66,7 +66,27 @@
     </div>
     <!-- Plans come from assets/js/data/catalog.js -->
     <div class="plans" id="plans"></div>
+
+    <!-- "Every plan includes": only promises the client has confirmed. Edit or remove items here. -->
+    <div class="plan-all">
+      <span class="plan-all-h">Every plan includes</span>
+      <ul>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Free consultation before you start</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Scope agreed before work begins</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>You decide your ad budget</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Monthly performance report</li>
+      </ul>
+    </div>
     <p class="legal-note">Proposed monthly fees. Advertising spend, external subscriptions, additional production and advanced integrations are separate.</p>
+
+    <!-- Compare table: rows live in assets/js/data/catalog.js (planCompare) -->
+    <div class="cmp-block" id="compare">
+      <h3>Compare all features</h3>
+      <div class="cmp-wrap" tabindex="0" role="region" aria-label="Plan comparison (scrolls sideways on small screens)">
+        <table class="cmp" id="planCompare"></table>
+      </div>
+    </div>
+
     <div class="actions">
       <a class="btn btn-out" href="services.html">See individual rates</a>
       <a class="btn btn-out" href="#custom">Build a custom plan</a>

@@ -6,11 +6,14 @@
   'use strict';
   var P = window.PD;
   if (!P) return;
-  var $ = P.$, $$ = P.$$, esc = P.esc;
+  var $ = P.$, $$ = P.$$, esc = P.esc, I = P.icon;
 
-  /* ---------- Articles: edit the text here ---------- */
+  /* ---------- Articles: edit the text here ----------
+     topic = small label on the card; date = e.g. '2027-01-15' (hidden while empty).
+     Reading time is worked out from the text. */
   var ARTICLES = {
     'saas-marketing': {
+      topic: 'Strategy', date: '',
       title: 'How to Market a SaaS Product',
       desc: 'A clear, step-by-step guide to reach the right users, generate leads and grow your software.',
       cta: ['consult', 'Free Consultation', 'SaaS marketing plan'],
@@ -22,6 +25,7 @@
       ]
     },
     'seo-aeo-geo': {
+      topic: 'Search & AI', date: '',
       title: 'SEO, AEO & GEO. What’s the difference?',
       desc: 'Your buyers search on Google, ask questions and use AI. Here’s how to make your software easier to find.',
       cta: ['trial', 'Request a visibility audit', 'SEO and AI visibility audit'],
@@ -33,6 +37,7 @@
       ]
     },
     'google-vs-linkedin': {
+      topic: 'Advertising', date: '',
       title: 'Google Ads vs LinkedIn Ads for SaaS',
       desc: 'A simple comparison to help you choose the right platform.',
       cta: ['consult', 'Free Consultation', 'Google Ads or LinkedIn Ads advice'],
@@ -45,10 +50,34 @@
     }
   };
 
+  /* ---------- Article details: topic, author, date, reading time (~200 words a minute) ---------- */
+  var S = window.SITE || {};
+  function minutes(a) {
+    var words = (a.desc + ' ' + a.sections.map(function (s) { return s.join(' '); }).join(' ')).split(/\s+/).length;
+    return Math.max(1, Math.round(words / 200));
+  }
+  function dateText(d) {
+    var t = d ? new Date(d + 'T00:00:00') : null;
+    return t && !isNaN(t) ? t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  }
+  function metaHTML(a, withAuthor) {
+    var bits = [];
+    if (withAuthor) bits.push('By the ' + esc(S.name || '') + ' team');
+    if (dateText(a.date)) bits.push(esc(dateText(a.date)));
+    bits.push(I('clock') + minutes(a) + ' min read');
+    return '<div class="res-meta"><span class="res-topic">' + esc(a.topic || 'Guide') + '</span>' +
+      bits.map(function (b) { return '<span>' + b + '</span>'; }).join('') + '</div>';
+  }
+  Object.keys(ARTICLES).forEach(function (key) {
+    var btn = $('[data-article="' + key + '"]'), card = btn && btn.closest('article'), h = card && card.querySelector('h3');
+    if (h) h.insertAdjacentHTML('beforebegin', metaHTML(ARTICLES[key], false));
+  });
+
   function openArticle(key) {
     var a = ARTICLES[key];
     if (!a) return;
     P.openDialog('<div class="article-body"><span class="label">Marketing guide</span><h2 id="dlgTitle">' + esc(a.title) + '</h2>' +
+      metaHTML(a, true) +
       '<p class="lead">' + esc(a.desc) + '</p>' +
       a.sections.map(function (s) { return '<h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p>'; }).join('') +
       '<div class="actions"><button class="btn" data-open="' + a.cta[0] + '" data-interest="' + esc(a.cta[2]) + '">' + esc(a.cta[1]) + '</button>' +

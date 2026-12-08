@@ -93,18 +93,32 @@
 <script>
   /* Our Work: filters + details pop-up */
   (function () {
+    /* Each project: challenge -> what we did -> result.
+       Leave "result" empty until there are approved, verified figures; it is hidden while empty. */
     var WORK = {
       'factorkpi': { tag: 'Software development', title: 'FactorKPI',
-        body: 'FactorKPI is a workforce performance and KPI management product. It supports tracking of work output, time, quality and safety, alongside reporting and dashboards.',
+        challenge: 'Industrial and project-based teams needed a clearer way to track work output, time, quality and safety.',
+        did: 'We built FactorKPI, a workforce performance and KPI management product with reporting and dashboards.',
+        result: '',
         note: 'The illustration is a design concept; it is not evidence of marketing results.' },
       'patricius-it': { tag: 'Software development', title: 'Software built for real businesses.',
-        body: 'Our software development background includes B2B systems such as POS and QMS. We bring that product understanding to every marketing project.',
+        challenge: 'Businesses need dependable systems for everyday work, such as point of sale and quality management.',
+        did: 'Through Patricius IT we design and build custom B2B software, including POS and QMS systems. We bring that product understanding to every marketing project.',
+        result: '',
         note: 'Detailed customer stories and approved project assets are still to be added.' },
       'creative': { tag: 'Marketing & creative', title: 'Good software deserves good storytelling.',
-        body: 'Product videos, explainers, social media content and advertising creatives help people understand how software solves their problems.',
+        challenge: 'Software can be hard to explain, so good products are often overlooked.',
+        didLabel: 'What we offer',
+        did: 'Product videos, explainers, social media content and advertising creatives that show how software solves real problems.',
+        result: '',
         note: 'These concept illustrations show the types of work we offer; they are not verified client results.' }
     };
     var cards = PD.$$('#workGrid .work-card'), empty = PD.$('#workEmpty');
+    // hide a filter until at least one card has that type (e.g. "Case Studies")
+    PD.$$('.filters [data-filter]').forEach(function (b) {
+      var t = b.getAttribute('data-filter');
+      if (t !== 'all' && !cards.some(function (c) { return c.getAttribute('data-type') === t; })) b.hidden = true;
+    });
     function filter(type) {
       PD.$$('.filters [data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === type); });
       var shown = 0;
@@ -121,7 +135,11 @@
       var w = e.target.closest('[data-work]');
       if (w) {
         var d = WORK[w.getAttribute('data-work')];
-        PD.openDialog('<span class="label">' + PD.esc(d.tag) + '</span><h2 id="dlgTitle">' + PD.esc(d.title) + '</h2><p>' + PD.esc(d.body) + '</p>' +
+        var parts = [['The challenge', d.challenge], [d.didLabel || 'What we did', d.did], ['The result', d.result]].filter(function (p) { return p[1]; });
+        PD.openDialog('<span class="label">' + PD.esc(d.tag) + '</span><h2 id="dlgTitle">' + PD.esc(d.title) + '</h2>' +
+          '<ol class="cs-steps">' + parts.map(function (p, i) {
+            return '<li><span class="cs-n">' + (i + 1) + '</span><div><h3>' + PD.esc(p[0]) + '</h3><p>' + PD.esc(p[1]) + '</p></div></li>';
+          }).join('') + '</ol>' +
           '<p class="note">' + PD.esc(d.note) + '</p><div class="actions"><button class="btn" data-open="consult" data-interest="' + PD.esc(d.title) + '">Free Consultation</button>' +
           '<button class="btn btn-out" data-close>Back to our work</button></div>');
       }

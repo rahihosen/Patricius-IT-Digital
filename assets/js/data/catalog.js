@@ -1610,5 +1610,44 @@ window.CATALOG = {
       "Combined monthly reporting"
     ]
   }
-]
+],
+
+  /* ---- Pricing page: "Compare all features" table ----
+     One value per plan, in the same order as plans above (Starter, Growth, Scale).
+     true = included (tick), false = not included (dash), text = shown as written.
+     Built from the plan lists above - keep the two in step when a plan changes. */
+  planCompare: [
+    { group: "Social media", rows: [
+      ["Platforms managed", "1", "1", "2"],
+      ["Posts per month", "8", "8", "8 + 8 adapted"],
+      ["Short video edits per month", "2", "2", "2 + 2 adapted"]
+    ]},
+    { group: "Search & AI visibility (SEO, AEO & GEO)", rows: [
+      ["Target keywords", "5", "5", "5"],
+      ["Pages optimized", "2", "2", "2"],
+      ["Articles", "1", "1", "1"],
+      ["AI visibility checks", "5", "5", "5"]
+    ]},
+    { group: "Advertising", rows: [
+      ["Google Search Ads", false, "1 campaign", "1 campaign"],
+      ["Facebook & Instagram Ads", false, false, "1 campaign"]
+    ]},
+    { group: "Email & reporting", rows: [
+      ["Email marketing", false, false, "1 segment, 3-email sequence"],
+      ["Monthly performance report", true, "Combined report", "Combined report"]
+    ]}
+  ],
+
+  /* ---- Services page: "Recommended" label ----
+     Service names (exactly as written above) to mark as a good place to start, per category id.
+     Leave a list empty [] to show no label in that category. CONFIRM WITH THE CLIENT BEFORE LAUNCH. */
+  recommended: {
+    "social": ["Demo & signup", "LinkedIn advertising"],
+    "google-ads": ["Google Search Ads", "Conversion tracking setup"],
+    "youtube": ["Product tutorial video"],
+    "search": ["Basic SEO and AI visibility audit", "Integrated SEO, AEO & GEO"],
+    "content": ["SaaS product demo", "SEO article"],
+    "website": ["Conversion optimization (CRO)", "GA4 & GTM setup"],
+    "automation": ["Email marketing & automation", "CRM & lead automation"]
+  }
 };
