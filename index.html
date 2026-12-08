@@ -32,22 +32,52 @@
 <main id="main" tabindex="-1">
 
 <!-- ===================== 01 HERO ===================== -->
-<section class="hero" id="top">
-  <div class="wrap split">
-    <div>
-      <div class="tag" data-site="tagline"></div>
-      <h1>You built the software.<br>We help you build its <em>market.</em></h1>
+<section class="hero hero-dark" id="top">
+  <div class="wrap hx-grid">
+    <div class="hx-copy">
+      <div class="hx-eyebrow"><span class="dot" aria-hidden="true"></span><span data-site="tagline"></span></div>
+      <h1><span>You built the software.</span> <span>We'll build its <em>market.</em></span></h1>
       <p class="lead">Reach the right buyers, turn interest into demos and grow with premium marketing built around your goals.</p>
       <div class="actions">
-        <button class="btn" data-open="consult">Free Consultation</button>
-        <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+        <button class="btn btn-accent btn-lg" data-open="consult">Free Consultation <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn-ghost-light btn-lg" data-open="trial">Request Free Trial</button>
       </div>
+      <p class="hx-note">Free consultation &middot; No commitment &middot; Plan built around your budget</p>
+      <ul class="hx-proof">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span><b>Software team</b>behind every campaign</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg><span><b>Creators of FactorKPI</b>our own SaaS product</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg><span><b>Google + AI search</b>SEO, AEO and GEO</span></li>
+      </ul>
     </div>
-    <div class="video">
-      <span class="chip">Introduction video preview</span>
-      <h2>How we help software businesses grow</h2>
-      <button class="play" data-open="video" aria-label="Play introduction video"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
-      <span class="cc-line"><span class="cc">CC</span> Captions</span>
+
+    <div class="hx-visual">
+      <div class="hx-frame" role="img" aria-label="Example growth report showing qualified leads, demo requests and AI search visibility rising over six months">
+        <div class="hx-bar"><i></i><i></i><i></i><span>Growth report</span><em>Example</em></div>
+        <div class="hx-kpis">
+          <div><small>Qualified leads</small><b>248</b><span>&#9650; 32%</span></div>
+          <div><small>Demo requests</small><b>61</b><span>&#9650; 18%</span></div>
+          <div><small>AI search visibility</small><b>74<sub>/100</sub></b><span>&#9650; 21 pts</span></div>
+        </div>
+        <div class="hx-chart">
+          <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+            <path class="area" d="M0 104 L57 96 L114 99 L171 78 L228 70 L285 52 L342 40 L400 18 L400 120 L0 120Z"/>
+            <path class="line" d="M0 104 L57 96 L114 99 L171 78 L228 70 L285 52 L342 40 L400 18"/>
+            <path class="base" d="M0 110 L57 108 L114 106 L171 101 L228 98 L285 92 L342 88 L400 80"/>
+          </svg>
+          <div class="hx-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+        </div>
+        <div class="hx-rows">
+          <div><span>Google Ads</span><i style="--w:78%"></i></div>
+          <div><span>LinkedIn</span><i style="--w:56%"></i></div>
+          <div><span>SEO + AI search</span><i style="--w:66%"></i></div>
+        </div>
+      </div>
+      <div class="hx-chip c1"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Found on Google and in AI answers</div>
+      <div class="hx-chip c2"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Ads that reach decision-makers</div>
+      <button class="hx-watch" data-open="video" data-video-title="How we help software businesses grow">
+        <span class="pl"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+        <span><b>Watch the intro</b><small>How we help software businesses grow</small></span>
+      </button>
     </div>
   </div>
 </section>
