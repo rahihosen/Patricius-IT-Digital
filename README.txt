@@ -131,3 +131,12 @@ NOTES
     nothing is sent anywhere until a form endpoint is set in config.js.
   - All images are placeholder illustrations. Replace with approved assets.
   - Articles open in a reading pop-up on the Resources page.
+
+INTRODUCTION VIDEO (assets/video/intro.html)
+  A 75-second motion-graphic intro with on-screen captions (no voice-over): brand, the challenge,
+  who we help, what we do, search + AI, the 90-day process, reporting, call to action.
+  It plays in the pop-up from the home page hero ("Watch our story"). Play/pause, seek bar, replay and Space key work.
+  Edit the wording in the scenes and the CAPTIONS list at the bottom of the file.
+  To preview a moment: intro.html?t=40&pause=1   (seconds)
+  When you have a recorded video, put its link in introVideoUrl (config.js) and this page is no longer used.
+  The "Illustration only" report scene is not client data; do not replace it with figures unless verified.
