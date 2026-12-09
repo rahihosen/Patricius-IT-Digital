@@ -67,8 +67,8 @@ CHANGE SERVICES OR PRICES
     recommended   services shown with a "Recommended" label on the Services page
 
 PHOTOS AND CONTACT EXTRAS (assets/js/config.js - each one is hidden while empty)
-  founder.photo       square photo: home page FAQ card + Why Us (initials until set)
-  founder.signature   transparent signature image on Why Us (the name until set)
+  founder.name/title/quote/photo/signature  Why Us founder message. The whole section stays HIDDEN
+                      until BOTH name and quote are filled in (use the owner's own words + real photo)
   teamPhoto           team photo at the top of Why Us (the "our journey" card until set)
   address, hours      shown in the footer and on the Contact page
   testimonials        real client quotes for the home page (section hidden while empty)
@@ -76,6 +76,32 @@ PHOTOS AND CONTACT EXTRAS (assets/js/config.js - each one is hidden while empty)
   bookingUrl          a booking link (e.g. Calendly): "Book a call" on the Contact page
   Project screenshots (Our Work): put an <img> inside the card's .art box instead of the drawing.
   The "Case Studies" filter appears by itself once a card has data-type="case-studies".
+
+WEBSITE IMPROVEMENT GUIDELINE (v3) - THINGS YOU SUPPLY (assets/js/config.js, assets/js/data/portfolio.js)
+  introVideoUrl       homepage intro video (YouTube/Vimeo embed URL or .mp4). Opens from the hero video card.
+  introVideoPreview   short silent .mp4 that auto-plays in the hero card after 3 seconds (optional)
+  seoVideoUrl         "SEO, AEO and GEO" explainer video (Search & AI section + Services > SEO)
+  teamPhoto           real team photo: appears blurred behind the "Our work" section on the home page
+  assets/js/data/portfolio.js
+                      the creative work gallery (home page + Our Work). Add items like
+                      { title, category, client, image, video, alt }. Videos play in a pop-up.
+                      Nothing is invented: while the list is empty a friendly "coming soon" panel shows.
+  popup               { enabled, delaySeconds, scrollPercent } - the consultation pop-up
+                      (opens once per visit after 30 seconds or 50% scroll).
+  audit               { endpoint, psiKey } - the free "Check my site" SEO audit.
+                      endpoint: your own backend. The page POSTs { "url": "https://..." } and expects JSON:
+                        { url, finalUrl, scope,
+                          scores:{ overall, performance, accessibility, seo, bestPractices },   (0-100 or null)
+                          mobile:[{label,status,detail}], speed:[["Label","value"]],
+                          onPage:[{label,status,detail}], technical:[{label,status,detail}],
+                          https:{label,status,detail}, recommendations:[{priority,title,detail}],
+                          notTested:["..."] }       status = "pass" | "warn" | "fail" | "na"
+                      (keep any Google API key on that backend)
+                      psiKey: a Google PageSpeed Insights API key (browser-callable) as the alternative.
+                      With neither set the tool says honestly that it is not switched on yet - it never
+                      shows made-up scores. Contact leads from the audit go to forms.endpoint.
+  Results/ROI figures, client names, testimonials and achievements are NEVER pre-filled - add only
+  verified ones.
 
 CHANGE THE HEADER, MENU OR FOOTER
   Edit assets/js/layout.js once - every page uses it.
@@ -85,6 +111,8 @@ FOLDER
   assets/css/palette.css      which colour palette is used (one line)
   assets/css/styles.css       layout and components (no brand colours inside)
   assets/css/studio.css       "Growth Studio" design layer: font, buttons, home page sections
+  assets/css/guideline.css    guideline v3 layer: home sections, pop-up, audit report, service backgrounds
+  assets/js/guideline.js      hero video, gallery, 90-day scroll section, pop-up, SEO audit
   assets/css/palettes/        the colour palettes
   assets/js/config.js         company settings
   assets/js/layout.js         shared header, footer, icons, assistant, pop-up
@@ -103,3 +131,12 @@ NOTES
     nothing is sent anywhere until a form endpoint is set in config.js.
   - All images are placeholder illustrations. Replace with approved assets.
   - Articles open in a reading pop-up on the Resources page.
+
+INTRODUCTION VIDEO (assets/video/intro.html)
+  A 75-second motion-graphic intro with on-screen captions (no voice-over): brand, the challenge,
+  who we help, what we do, search + AI, the 90-day process, reporting, call to action.
+  It plays in the pop-up from the home page hero ("Watch our story"). Play/pause, seek bar, replay and Space key work.
+  Edit the wording in the scenes and the CAPTIONS list at the bottom of the file.
+  To preview a moment: intro.html?t=40&pause=1   (seconds)
+  When you have a recorded video, put its link in introVideoUrl (config.js) and this page is no longer used.
+  The "Illustration only" report scene is not client data; do not replace it with figures unless verified.

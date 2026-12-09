@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home</title>
-<meta name="description" content="Growth marketing for SaaS and B2B software companies: search and AI visibility, paid ads, content and conversion, from a team that builds software itself.">
+<meta name="description" content="Digital marketing agency for SaaS and B2B businesses: SEO, Google Ads, social media, AI search visibility and creative content that turn interest into customers.">
 <meta name="robots" content="noindex,nofollow">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="assets/css/palette.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/studio.css">
+<link rel="stylesheet" href="assets/css/guideline.css">
 </head>
 <body data-nav="home">
 <script src="assets/js/layout.js"></script>
@@ -22,252 +23,225 @@
 <div class="subnav" aria-label="On this page">
   <div class="wrap" id="subnav">
     <a href="#who">Who We Help</a>
-    <a href="#work">Our Work</a>
-    <a href="#what">Services</a>
-    <a href="#why">Why Us</a>
+    <a href="#what">What We Do</a>
+    <a href="#why">Why We're Different</a>
     <a href="#search">Search &amp; AI</a>
-    <a href="#how">Process</a>
-    <a href="#pricing">Pricing</a>
+    <a href="#how">How We Work</a>
     <a href="#faq">FAQs</a>
   </div>
 </div>
 
 <main id="main" tabindex="-1">
 
-<!-- ===================== 01 HERO ===================== -->
-<section class="hero sx-hero" id="top">
-  <div class="sx-hero-bg" aria-hidden="true"></div>
-  <div class="wrap sx-hero-grid">
+<!-- ===================== 01 HERO =====================
+     Marketing animation plays first. After about 3 seconds a muted intro preview fades in (config.js: introVideoPreview).
+     The big play button opens the full intro video with sound (config.js: introVideoUrl). -->
+<section class="hero sx-hero g-hero" id="top" data-anim>
+  <div class="g-hero-bg" id="heroBg" aria-hidden="true">
+    <span class="gh-orb o1"></span><span class="gh-orb o2"></span><span class="gh-orb o3"></span>
+    <svg class="gh-ic i1"><use href="#lg-google"/></svg>
+    <svg class="gh-ic i2"><use href="#lg-fb"/></svg>
+    <svg class="gh-ic i3"><use href="#lg-ig"/></svg>
+    <svg class="gh-ic i4"><use href="#lg-in"/></svg>
+    <svg class="gh-ic i5"><use href="#lg-yt"/></svg>
+    <svg class="gh-ic i6"><use href="#lg-chatgpt"/></svg>
+    <span class="gh-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <video id="heroVideo" muted playsinline loop preload="none"></video>
+    <span class="gh-shade"></span>
+  </div>
+  <div class="wrap sx-hero-grid g-hero-grid">
     <div class="sx-hero-copy">
-      <p class="sx-eyebrow"><span class="dot" aria-hidden="true"></span>Growth marketing for software companies</p>
-      <h1>You built the software. <span class="grad">We'll build its market.</span></h1>
-      <p class="sx-lead">We help SaaS, ERP, HRMS, CRM, POS and QMS companies win qualified leads, demo requests and trial sign-ups, with marketing run by people who build software themselves.</p>
+      <p class="sx-eyebrow"><span class="dot" aria-hidden="true"></span>Digital Marketing Agency for SaaS &amp; B2B</p>
+      <h1>Smart Marketing. <span class="grad">Better Reach.</span> Real Growth.</h1>
+      <p class="sx-lead">We help your brand get noticed, reach the right audience and turn interest into customers through digital marketing.</p>
       <div class="actions">
         <button class="btn btn-accent btn-lg" data-open="consult">Book a Free Strategy Call <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <a class="btn btn-ghost-light btn-lg" href="our-work.html" data-page>Explore Our Work</a>
-      </div>
-      <ul class="sx-assure">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Free, no commitment</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Plan built around your budget</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Transparent pricing</li>
-      </ul>
-    </div>
-
-    <!-- Example dashboard (illustration, not client data) -->
-    <div class="sx-visual" role="img" aria-label="Example growth dashboard: qualified leads, demo requests and trial sign-ups rising over six months, with lead sources">
-      <div class="sx-dash" aria-hidden="true">
-        <div class="sx-dash-top">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="ttl">Growth overview</span>
-          <span class="sx-tag">Example data</span>
-        </div>
-        <div class="sx-dash-body">
-          <div class="sx-kpis">
-            <div>
-              <small>Qualified leads</small>
-              <span class="kv"><b>248</b><em>+32%</em></span>
-              <svg class="spark" viewBox="0 0 100 28"><path d="M0 24 C12 24 14 20 25 20 S38 22 50 16 S70 12 78 9 S92 4 100 3"/></svg>
-            </div>
-            <div>
-              <small>Demo requests</small>
-              <span class="kv"><b>61</b><em>+18%</em></span>
-              <svg class="spark" viewBox="0 0 100 28"><path d="M0 22 C12 22 14 23 25 20 S40 18 50 17 S68 12 78 12 S92 8 100 7"/></svg>
-            </div>
-            <div>
-              <small>Trial sign-ups</small>
-              <span class="kv"><b>137</b><em>+24%</em></span>
-              <svg class="spark" viewBox="0 0 100 28"><path d="M0 25 C12 25 16 21 25 22 S38 15 50 15 S66 13 75 9 S90 6 100 4"/></svg>
-            </div>
-          </div>
-
-          <div class="sx-panels">
-            <div class="sx-chart">
-              <div class="sx-ph"><b>Pipeline</b><span class="lg"><i class="l1"></i>Leads<i class="l2"></i>Demos</span></div>
-              <div class="sx-plot">
-                <svg viewBox="0 0 360 140">
-                  <defs><linearGradient id="sxArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
-                  <path class="g" d="M0 30H360M0 70H360M0 110H360"/>
-                  <path class="area" d="M0 112 C30 112 30 100 60 100 C90 100 90 104 120 104 C150 104 150 80 180 80 C210 80 210 66 240 66 C270 66 270 44 300 44 C330 44 330 22 360 22 L360 140 L0 140Z"/>
-                  <path class="line2" d="M0 128 C30 128 30 124 60 124 C90 124 90 122 120 122 C150 122 150 112 180 112 C210 112 210 106 240 106 C270 106 270 94 300 94 C330 94 330 84 360 84"/>
-                  <path class="line" d="M0 112 C30 112 30 100 60 100 C90 100 90 104 120 104 C150 104 150 80 180 80 C210 80 210 66 240 66 C270 66 270 44 300 44 C330 44 330 22 360 22"/>
-                  <circle class="end" cx="360" cy="22" r="5"/>
-                </svg>
-                <span class="tip">248 leads</span>
-              </div>
-              <div class="sx-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
-            </div>
-            <div class="sx-src">
-              <div class="sx-ph"><b>Lead sources</b></div>
-              <div class="donut"></div>
-              <ul>
-                <li><i class="d1"></i>Google Ads<b>42%</b></li>
-                <li><i class="d2"></i>SEO &amp; AI search<b>31%</b></li>
-                <li><i class="d3"></i>LinkedIn<b>17%</b></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="sx-dash-foot"><i></i>Updated just now</div>
-      </div>
-      <div class="sx-float sx-ai" aria-hidden="true">
-        <span class="who"><svg class="ic"><use href="#i-sparkle"/></svg>AI answer</span>
-        <p class="sx-ai-q">Best HRMS for a 200-person company?</p>
-        <p class="sx-ai-a"><b>YourHRMS</b> is a strong option for growing teams because&hellip;</p>
-      </div>
-      <div class="sx-float sx-toast" aria-hidden="true">
-        <span class="bell"><svg class="ic"><use href="#i-calendar"/></svg></span>
-        <span><b>New demo request</b><small>HR Director &middot; just now</small></span>
+        <a class="btn btn-ghost-light btn-lg" href="#work">See Our Work</a>
       </div>
     </div>
-  </div>
 
-  <!-- Software categories we market (moving strip; the second copy is for the loop) -->
-  <div class="sx-marquee" aria-label="Software we market">
-    <div class="sx-track">
-      <ul><li>SaaS platforms</li><li>ERP</li><li>HRMS</li><li>CRM</li><li>POS</li><li>QMS</li><li>Workforce &amp; KPI</li><li>B2B software</li></ul>
-      <ul aria-hidden="true"><li>SaaS platforms</li><li>ERP</li><li>HRMS</li><li>CRM</li><li>POS</li><li>QMS</li><li>Workforce &amp; KPI</li><li>B2B software</li></ul>
+    <!-- Intro video preview: click to watch the full video with sound -->
+    <div class="g-hero-media">
+      <button type="button" class="g-vid" data-open="video" data-video-key="intro" aria-label="Play the introduction video">
+        <span class="g-vid-art" aria-hidden="true">
+          <span class="gv-card c1"><svg class="ic"><use href="#lg-google"/></svg><i></i><i></i></span>
+          <span class="gv-card c2"><svg class="ic"><use href="#lg-ig"/></svg><i></i><i></i></span>
+          <span class="gv-card c3"><svg class="ic"><use href="#lg-yt"/></svg><i></i><i></i></span>
+          <span class="gv-line"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 105 C40 100 60 80 100 78 S170 60 205 40 S265 18 300 8"/></svg></span>
+        </span>
+        <span class="g-play" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span>
+        <span class="g-vid-cap"><b>Watch our story</b><small>See how we help brands grow</small></span>
+      </button>
     </div>
   </div>
 </section>
 
-<!-- ===================== 02 CREDENTIALS (genuine company facts only) ===================== -->
-<section class="sx-cred" aria-labelledby="credTitle">
-  <div class="wrap sx-cred-grid">
-    <p class="sx-cred-lead" id="credTitle"><b>Marketing built by a software company.</b> We understand your product before we market it.</p>
-    <a class="sx-cred-item" href="why-us.html" data-page>
-      <span class="mono" aria-hidden="true">PIT</span>
-      <span><b>Patricius IT</b><small>Our software company: business systems such as POS and QMS</small></span>
-    </a>
-    <a class="sx-cred-item" href="our-work.html" data-page>
-      <span class="mono" aria-hidden="true">FK</span>
-      <span><b>FactorKPI</b><small>Our own SaaS product for workforce and KPI management</small></span>
-    </a>
-    <a class="sx-cred-item" href="why-us.html" data-page>
-      <span class="mono ic-mono" aria-hidden="true"><svg class="ic"><use href="#i-code"/></svg></span>
-      <span><b>Software-first team</b><small>We speak product, workflows and B2B buyers</small></span>
-    </a>
+<!-- ===================== 02 BANNER ===================== -->
+<section class="g-banner" aria-label="Our marketing services" data-anim>
+  <div class="g-ticker">
+    <div class="g-track">
+      <ul>
+        <li><span style="--c:#2B5CFF"><svg class="ic"><use href="#i-search"/></svg></span>SEO</li>
+        <li><span class="logo"><svg class="ic"><use href="#lg-gads"/></svg></span>Google Ads</li>
+        <li><span style="--c:#E1458B"><svg class="ic"><use href="#i-users"/></svg></span>Social Media</li>
+        <li><span style="--c:#7C5CFF"><svg class="ic"><use href="#i-sparkle"/></svg></span>AI Search</li>
+        <li><span style="--c:#F59E0B"><svg class="ic"><use href="#i-palette"/></svg></span>Creative Content</li>
+        <li><span style="--c:#0E9F9A"><svg class="ic"><use href="#i-megaphone"/></svg></span>Branding</li>
+        <li><span class="logo"><svg class="ic"><use href="#lg-yt"/></svg></span>YouTube Marketing</li>
+        <li><span style="--c:#22A06B"><svg class="ic"><use href="#i-target"/></svg></span>Lead Generation</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li><span style="--c:#2B5CFF"><svg class="ic"><use href="#i-search"/></svg></span>SEO</li>
+        <li><span class="logo"><svg class="ic"><use href="#lg-gads"/></svg></span>Google Ads</li>
+        <li><span style="--c:#E1458B"><svg class="ic"><use href="#i-users"/></svg></span>Social Media</li>
+        <li><span style="--c:#7C5CFF"><svg class="ic"><use href="#i-sparkle"/></svg></span>AI Search</li>
+        <li><span style="--c:#F59E0B"><svg class="ic"><use href="#i-palette"/></svg></span>Creative Content</li>
+        <li><span style="--c:#0E9F9A"><svg class="ic"><use href="#i-megaphone"/></svg></span>Branding</li>
+        <li><span class="logo"><svg class="ic"><use href="#lg-yt"/></svg></span>YouTube Marketing</li>
+        <li><span style="--c:#22A06B"><svg class="ic"><use href="#i-target"/></svg></span>Lead Generation</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap g-banner-grid">
+    <div class="g-banner-lead rv">
+      <h2>Your Growth.<br><em>Our Focus.</em></h2>
+      <p>Marketing that connects your brand with the right audience.</p>
+    </div>
+    <article class="g-hl rv" style="--c:#2B5CFF"><span class="g-hl-ic"><svg class="ic"><use href="#i-target"/></svg></span><h3>Smart Strategy</h3><p>Built around your business goals.</p></article>
+    <article class="g-hl rv" style="--c:#E1458B"><span class="g-hl-ic"><svg class="ic"><use href="#i-palette"/></svg></span><h3>Creative Marketing</h3><p>Content that connects with people.</p></article>
+    <article class="g-hl rv" style="--c:#22A06B"><span class="g-hl-ic"><svg class="ic"><use href="#i-chart"/></svg></span><h3>Growth Focused</h3><p>Turning attention into opportunities.</p></article>
   </div>
 </section>
 
 <!-- ===================== 03 GROWTH STAGES =====================
-     Pick a stage -> goals, challenge, approach, services and the plan we'd start with.
+     Pick a stage -> goals, approach, services and the plan we'd start with.
      Plan names must match catalog.js (plans); the plan strip is filled in by assets/js/pages/home.js.
-     Without JavaScript all three stages are shown one under another. -->
-<section class="section sx-stages" id="who">
+     Each stage has its own looping animation (CSS only, plays while the stage is visible). -->
+<section class="section sx-stages g-stages" id="who" data-anim>
   <div class="wrap">
     <div class="sec-head">
       <div>
         <div class="label">Who we help</div>
-        <h2>Wherever your software is, we know the <em>next move.</em></h2>
+        <h2>Where are you in your <em>growth journey?</em></h2>
       </div>
-      <div class="sec-head-side"><p>Choose the stage closest to yours to see the goals, challenges and plan that fit.</p></div>
+      <div class="sec-head-side"><p>Pick your stage. We'll help you take the next step.</p></div>
     </div>
 
     <div class="gs" id="stagePicker">
       <div class="gs-nav" role="tablist" aria-label="Your growth stage">
         <button type="button" role="tab" id="gs-tab-launch" aria-controls="gs-launch" aria-selected="true" style="--st:var(--st-launch)">
-          <span class="gs-num">01</span><span class="gs-name">Just launched</span><span class="gs-sub">Finding your first customers</span>
+          <span class="gs-num">01</span><span class="gs-name">Just launched</span><span class="gs-sub">Get noticed</span>
         </button>
         <button type="button" role="tab" id="gs-tab-grow" aria-controls="gs-grow" aria-selected="false" tabindex="-1" style="--st:var(--st-grow)">
-          <span class="gs-num">02</span><span class="gs-name">Growing</span><span class="gs-sub">Steady sign-ups, need more</span>
+          <span class="gs-num">02</span><span class="gs-name">Growing</span><span class="gs-sub">Win more customers</span>
         </button>
         <button type="button" role="tab" id="gs-tab-scale" aria-controls="gs-scale" aria-selected="false" tabindex="-1" style="--st:var(--st-scale)">
-          <span class="gs-num">03</span><span class="gs-name">Established</span><span class="gs-sub">Ready to scale acquisition</span>
+          <span class="gs-num">03</span><span class="gs-name">Established</span><span class="gs-sub">Go bigger</span>
         </button>
         <span class="gs-rail" aria-hidden="true"><i></i></span>
       </div>
 
-      <!-- Stage 1: Just launched -->
+      <!-- Stage 1: Just launched. Rising path: search visibility, first inquiries, brand presence -->
       <div class="gs-panel" role="tabpanel" id="gs-launch" aria-labelledby="gs-tab-launch" tabindex="0" style="--st:var(--st-launch)">
-        <div class="gs-visual" aria-hidden="true">
-          <span class="gs-vtag">First signals</span>
-          <svg viewBox="0 0 320 220">
-            <path class="grid" d="M20 60H300M20 110H300M20 160H300"/>
-            <path class="base" d="M20 190 L80 186 L130 184 L180 176 L230 160 L280 134"/>
-            <circle class="pulse" cx="280" cy="134" r="10"/><circle class="pulse p2" cx="280" cy="134" r="10"/>
-            <circle class="pt" cx="130" cy="184" r="5"/><circle class="pt" cx="180" cy="176" r="5"/><circle class="pt" cx="230" cy="160" r="5"/><circle class="pt hot" cx="280" cy="134" r="7"/>
-          </svg>
-          <div class="gs-vstats"><span><b>First leads</b>from search &amp; social</span><span><b>Online presence</b>Google + AI answers</span></div>
+        <div class="gs-visual g-vis g-path" aria-hidden="true">
+          <span class="gs-vtag">Your first steps</span>
+          <div class="gp-scene">
+            <svg viewBox="0 0 320 220" preserveAspectRatio="none">
+              <defs><linearGradient id="gpGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B5CFF"/><stop offset=".5" stop-color="#7C5CFF"/><stop offset="1" stop-color="#22C79A"/></linearGradient></defs>
+              <path class="gp-glow" d="M10 205 C70 200 90 150 150 128 S250 80 312 18"/>
+              <path class="gp-line" d="M10 205 C70 200 90 150 150 128 S250 80 312 18"/>
+            </svg>
+            <span class="gp-node n1"><i><svg class="ic"><use href="#lg-google"/></svg></i><b>Search visibility</b></span>
+            <span class="gp-node n2"><i><svg class="ic"><use href="#i-mail"/></svg></i><b>First inquiries</b></span>
+            <span class="gp-node n3"><i><svg class="ic"><use href="#i-megaphone"/></svg></i><b>Brand presence</b></span>
+          </div>
         </div>
         <div class="gs-body">
-          <h3>Get your product seen and win your first customers.</h3>
+          <h3>Ready to get noticed?</h3>
           <ul class="gs-goals">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Validate the market</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Establish online presence</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Reach early adopters</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Generate initial leads</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>Build awareness</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Find customers</li>
           </ul>
-          <div class="gs-split">
-            <div><span class="gs-k">The challenge</span><p>Few people know your product exists, and every taka has to work hard.</p></div>
-            <div><span class="gs-k">How we approach it</span><ol class="gs-steps"><li>Sharpen who you sell to</li><li>Get found on Google and AI</li><li>Start steady social content</li></ol></div>
+          <div class="gs-split one">
+            <div><span class="gs-k">How we approach it</span><p class="gs-big">Get your brand out there.</p></div>
           </div>
           <div class="gs-svc"><span class="gs-k">Recommended services</span>
             <a href="services.html#search" data-page>SEO, AEO &amp; GEO</a><a href="services.html#social" data-page>Social Media</a><a href="services.html#content" data-page>Content &amp; Creative</a>
           </div>
+          <div class="g-stage-cta"><button class="btn btn-accent btn-lg" data-open="consult" data-interest="Just launched stage">Let's Get Started <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
         </div>
         <div class="gs-plan" data-stage-plan="Starter" data-stage-name="Just launched"></div>
       </div>
 
-      <!-- Stage 2: Growing -->
+      <!-- Stage 2: Growing. Funnel: Visitors, Inquiries, Conversations, Customers -->
       <div class="gs-panel" role="tabpanel" id="gs-grow" aria-labelledby="gs-tab-grow" tabindex="0" style="--st:var(--st-grow)">
-        <div class="gs-visual" aria-hidden="true">
-          <span class="gs-vtag">Conversion funnel</span>
-          <div class="gs-funnel">
-            <div style="--w:100%"><span>Visitors</span></div>
-            <div style="--w:72%"><span>Qualified leads</span></div>
-            <div style="--w:48%"><span>Demos</span></div>
-            <div style="--w:30%"><span>Trials</span></div>
+        <div class="gs-visual g-vis g-funnel" aria-hidden="true">
+          <span class="gs-vtag">From interest to customers</span>
+          <div class="gf-stack">
+            <div class="gf f1" style="--w:100%"><span>Visitors</span></div>
+            <div class="gf f2" style="--w:82%"><span>Inquiries</span></div>
+            <div class="gf f3" style="--w:66%"><span>Conversations</span></div>
+            <div class="gf f4" style="--w:50%"><span>New customers</span></div>
+            <span class="gf-arrow"><svg class="ic"><use href="#i-arrow"/></svg></span>
           </div>
-          <div class="gs-vstats"><span><b>More demos</b>from the same traffic</span><span><b>Clear tracking</b>click to customer</span></div>
         </div>
         <div class="gs-body">
-          <h3>Turn steady interest into more demos and trials.</h3>
+          <h3>Ready for more customers?</h3>
           <ul class="gs-goals">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Increase qualified leads</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Generate more product demos</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Improve conversion rates</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>Expand brand visibility</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Reach more people</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Generate more leads</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Turn interest into sales</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>Strengthen brand visibility</li>
           </ul>
           <div class="gs-split">
-            <div><span class="gs-k">The challenge</span><p>Leads come in, but too few become demos, and it's unclear which channel works.</p></div>
-            <div><span class="gs-k">How we approach it</span><ol class="gs-steps"><li>Capture demand with search ads</li><li>Track every lead to a demo</li><li>Fix pages where visitors drop</li></ol></div>
+            <div><span class="gs-k">The challenge</span><p>People know your brand. How do we turn that interest into customers?</p></div>
+            <div><span class="gs-k">How we approach it</span><ol class="gs-steps"><li>Reach the right audience</li><li>Make your marketing work harder</li><li>Track what works</li></ol></div>
           </div>
           <div class="gs-svc"><span class="gs-k">Recommended services</span>
-            <a href="services.html#google-ads" data-page>Google Ads</a><a href="services.html#website" data-page>Website &amp; CRO</a><a href="services.html#search" data-page>SEO, AEO &amp; GEO</a>
+            <a href="services.html#google-ads" data-page>Google Ads</a><a href="services.html#search" data-page>SEO, AEO &amp; GEO</a><a href="services.html#social" data-page>Social Media</a>
           </div>
+          <div class="g-stage-cta"><button class="btn btn-accent btn-lg" data-open="consult" data-interest="Growing stage">Let's Grow <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
         </div>
         <div class="gs-plan" data-stage-plan="Growth" data-stage-name="Growing"></div>
       </div>
 
-      <!-- Stage 3: Established -->
+      <!-- Stage 3: Established. Growth graph with Google, Meta, YouTube and Email appearing one by one -->
       <div class="gs-panel" role="tabpanel" id="gs-scale" aria-labelledby="gs-tab-scale" tabindex="0" style="--st:var(--st-scale)">
-        <div class="gs-visual" aria-hidden="true">
-          <span class="gs-vtag">Multi-channel growth</span>
-          <svg viewBox="0 0 320 220">
-            <path class="grid" d="M20 60H300M20 110H300M20 160H300"/>
-            <path class="layer l3" d="M20 190 L90 176 L160 160 L230 136 L300 104 L300 196 L20 196Z"/>
-            <path class="layer l2" d="M20 192 L90 182 L160 170 L230 152 L300 128 L300 196 L20 196Z"/>
-            <path class="layer l1" d="M20 194 L90 188 L160 180 L230 168 L300 154 L300 196 L20 196Z"/>
-            <path class="top" d="M20 190 L90 176 L160 160 L230 136 L300 104"/>
-          </svg>
-          <div class="gs-legend"><span><i class="c1"></i>Search</span><span><i class="c2"></i>Paid social</span><span><i class="c3"></i>Email</span></div>
-          <div class="gs-vstats"><span><b>New markets</b>more channels, one plan</span><span><b>Efficiency</b>budget follows results</span></div>
+        <div class="gs-visual g-vis g-multi" aria-hidden="true">
+          <span class="gs-vtag">More channels, one plan</span>
+          <div class="gm-scene">
+            <div class="gm-wipe"><svg viewBox="0 0 320 200" preserveAspectRatio="none">
+              <g>
+                <path class="a3" d="M0 150 L80 134 L160 112 L240 82 L320 44 L320 200 L0 200Z"/>
+                <path class="a2" d="M0 170 L80 160 L160 142 L240 118 L320 92 L320 200 L0 200Z"/>
+                <path class="a1" d="M0 184 L80 178 L160 168 L240 154 L320 138 L320 200 L0 200Z"/>
+                <path class="top" d="M0 150 L80 134 L160 112 L240 82 L320 44"/>
+              </g>
+            </svg></div>
+            <span class="gm-ic m1"><svg class="ic"><use href="#lg-google"/></svg></span>
+            <span class="gm-ic m2"><svg class="ic"><use href="#lg-meta"/></svg></span>
+            <span class="gm-ic m3"><svg class="ic"><use href="#lg-yt"/></svg></span>
+            <span class="gm-ic m4"><svg class="ic"><use href="#lg-mail"/></svg></span>
+          </div>
+          <div class="gs-legend"><span><i class="c1"></i>Search</span><span><i class="c2"></i>Paid Social</span><span><i class="c3"></i>Email</span></div>
+          <div class="gs-vstats"><span><b>New markets</b>reach new audiences</span><span><b>Efficiency</b>budget follows results</span></div>
         </div>
         <div class="gs-body">
-          <h3>Scale acquisition across channels and markets.</h3>
+          <h3>Ready to go bigger?</h3>
           <ul class="gs-goals">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Scale customer acquisition</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Expand into new markets</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Improve marketing efficiency</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Build sustainable growth</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Reach new markets</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Win more customers</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Make your budget work harder</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Build long-term growth</li>
           </ul>
           <div class="gs-split">
-            <div><span class="gs-k">The challenge</span><p>Your usual channels have plateaued and costs creep up as you grow.</p></div>
-            <div><span class="gs-k">How we approach it</span><ol class="gs-steps"><li>Add paid social and new channels</li><li>Nurture leads with email</li><li>Run it as one measured program</li></ol></div>
+            <div><span class="gs-k">The challenge</span><p>You've come this far. What's next for your brand?</p></div>
+            <div><span class="gs-k">How we approach it</span><ol class="gs-steps"><li>Explore new marketing channels</li><li>Reconnect with potential customers</li><li>Build a smarter growth strategy</li></ol></div>
           </div>
           <div class="gs-svc"><span class="gs-k">Recommended services</span>
             <a href="services.html#social" data-page>Paid Social</a><a href="services.html#automation" data-page>Marketing Automation</a><a href="services.html#youtube" data-page>YouTube</a>
           </div>
+          <div class="g-stage-cta"><button class="btn btn-accent btn-lg" data-open="consult" data-interest="Established stage">Let's Scale <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
         </div>
         <div class="gs-plan" data-stage-plan="Scale" data-stage-name="Established"></div>
       </div>
@@ -276,102 +250,58 @@
 </section>
 
 <!-- ===================== 04 OUR WORK =====================
-     Real projects only. Add verified client case studies here as they are approved.
-     "Result" lines only for facts that can be shown. -->
-<section class="section sx-work" id="work">
+     Marketing and creative work only. Items come from assets/js/data/portfolio.js (nothing is invented here).
+     The blurred background is the real team photo from config.js (teamPhoto). -->
+<section class="section g-work" id="work" data-anim>
+  <div class="g-work-bg" id="workBg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head">
       <div>
         <div class="label">Our work</div>
-        <h2>We build software. <em>Then we help it sell.</em></h2>
+        <h2>Creative work that <em>gets noticed.</em></h2>
       </div>
       <div class="sec-head-side">
-        <p>Our own products and projects, and the kind of work we create for software businesses.</p>
+        <p>Banners, posters, social posts and videos created for our own products and campaigns.</p>
         <a class="link" href="our-work.html" data-page>See all our work <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
-    <article class="case case-feature">
-      <div class="case-visual cv-kpi" aria-hidden="true">
-        <span class="cv-tag">Product mockup</span>
-        <div class="cv-app">
-          <div class="cv-bar"><b>FactorKPI</b><span>Site overview</span></div>
-          <div class="cv-cards">
-            <div><small>Output</small><b>94%</b><i style="--w:94%"></i></div>
-            <div><small>On time</small><b>88%</b><i style="--w:88%"></i></div>
-            <div><small>Quality</small><b>97%</b><i style="--w:97%"></i></div>
-            <div><small>Safety</small><b>100%</b><i style="--w:100%"></i></div>
-          </div>
-          <div class="cv-rows">
-            <div><span>Team A</span><i style="--w:86%"></i></div>
-            <div><span>Team B</span><i style="--w:72%"></i></div>
-            <div><span>Team C</span><i style="--w:91%"></i></div>
-            <div><span>Team D</span><i style="--w:64%"></i></div>
-          </div>
-        </div>
+    <div class="g-gallery" id="homeWork" data-limit="6" aria-live="polite"></div>
+    <div class="g-gallery-empty" id="homeWorkEmpty" hidden>
+      <div class="ge-tiles" aria-hidden="true">
+        <span><svg class="ic"><use href="#i-image"/></svg>Banners</span>
+        <span><svg class="ic"><use href="#i-slides"/></svg>Posters</span>
+        <span><svg class="ic"><use href="#i-users"/></svg>Social posts</span>
+        <span><svg class="ic"><use href="#i-clapper"/></svg>Videos</span>
       </div>
-      <div class="case-body">
-        <div class="case-tags"><span>Our SaaS product</span><span>Workforce &amp; KPI</span></div>
-        <h3>FactorKPI</h3>
-        <dl class="case-facts">
-          <div><dt>Industry</dt><dd>Industrial and project-based teams</dd></div>
-          <div><dt>Challenge</dt><dd>Teams needed a clearer way to track work output, time, quality and safety.</dd></div>
-          <div><dt>What we did</dt><dd>Built FactorKPI, a workforce performance and KPI product with reporting and dashboards.</dd></div>
-        </dl>
-        <div class="case-svc"><span>Software development</span><span>Dashboards &amp; reporting</span></div>
-        <p class="case-result"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg>A live SaaS product, used by industrial and project-based teams.</p>
-      </div>
-    </article>
-
-    <div class="case-grid">
-      <article class="case">
-        <div class="case-visual cv-pos" aria-hidden="true">
-          <span class="cv-tag">Product mockup</span>
-          <div class="cv-pos-screen">
-            <div class="cv-pos-items"><span>Item 01<b>&times;2</b></span><span>Item 02<b>&times;1</b></span><span>Item 03<b>&times;4</b></span></div>
-            <div class="cv-pos-total"><small>Total</small><b>Pay</b></div>
-          </div>
-          <div class="cv-qms"><span class="ok">Check passed</span><span class="ok">Check passed</span><span>Pending</span></div>
-        </div>
-        <div class="case-body">
-          <div class="case-tags"><span>Custom software</span><span>Retail &amp; quality</span></div>
-          <h3>Patricius IT: business systems</h3>
-          <dl class="case-facts">
-            <div><dt>Challenge</dt><dd>Businesses need dependable systems for everyday work, such as point of sale and quality management.</dd></div>
-            <div><dt>What we did</dt><dd>Designed and built custom B2B software, including POS and QMS systems.</dd></div>
-          </dl>
-          <div class="case-svc"><span>Custom software development</span></div>
-        </div>
-      </article>
-      <article class="case">
-        <div class="case-visual cv-creative" aria-hidden="true">
-          <span class="cv-tag">Concept work</span>
-          <div class="cv-video"><span class="pl"><svg class="ic"><use href="#i-play"/></svg></span><i></i></div>
-          <div class="cv-post"><b>See your KPIs in one place</b><span>Start free trial</span></div>
-          <div class="cv-ad"><small>Sponsored</small><b>Approve shifts in one click</b></div>
-        </div>
-        <div class="case-body">
-          <div class="case-tags"><span>Marketing &amp; creative</span><span>Software products</span></div>
-          <h3>Product storytelling</h3>
-          <dl class="case-facts">
-            <div><dt>Challenge</dt><dd>Software can be hard to explain, so good products are often overlooked.</dd></div>
-            <div><dt>What we offer</dt><dd>Product videos, explainers, social content and ad creatives that show how software solves real problems.</dd></div>
-          </dl>
-          <div class="case-svc"><span>Video</span><span>Social content</span><span>Ad creative</span></div>
-        </div>
-      </article>
+      <h3>New campaign work is on its way.</h3>
+      <p>We're adding our latest creative work here. Want to see examples now? Ask for them on a free strategy call.</p>
+      <button class="btn btn-accent" data-open="consult" data-interest="Portfolio examples">Book a Free Strategy Call</button>
     </div>
-    <p class="note sx-center">Client case studies with verified results will be added here as they are approved.</p>
+    <div class="g-more"><button type="button" class="btn btn-ghost-light" id="homeWorkMore" hidden>Show more work</button></div>
+
+    <div class="g-cred rv">
+      <p class="g-cred-h">The software experience behind our marketing</p>
+      <a class="g-cred-item" href="why-us.html" data-page>
+        <span class="mono" aria-hidden="true">FK</span>
+        <span><b>FactorKPI</b><small>Our own SaaS product for workforce and KPI management</small></span>
+      </a>
+      <a class="g-cred-item" href="why-us.html" data-page>
+        <span class="mono" aria-hidden="true">PIT</span>
+        <span><b>Patricius IT</b><small>Our software company: business systems such as POS and QMS</small></span>
+      </a>
+    </div>
   </div>
 </section>
 
 <!-- ===================== 05 SERVICES ===================== -->
-<section class="section sx-services" id="what">
+<section class="section sx-services g-services" id="what" data-anim>
+  <div class="g-svc-bg" id="svcBg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="label">Services</div>
-        <h2>Everything your software needs to reach the right market.</h2>
+        <div class="label">What we do</div>
+        <h2>Everything you need to market better and <em>grow faster.</em></h2>
       </div>
       <div class="sec-head-side">
         <p>Pick one service or combine several. Prices are proposed starting fees.</p>
@@ -385,13 +315,10 @@
     <!-- Cards link to services.html#<id>. "From" prices come from assets/js/data/catalog.js -->
     <div class="bento">
       <a class="bx bx-search" href="services.html#search" data-page>
-        <div class="bx-vis" aria-hidden="true">
-          <div class="bv-search"><svg class="ic"><use href="#i-search"/></svg>best hrms software for growing teams</div>
-          <div class="bv-results">
-            <div class="r hot"><small>yourhrms.com</small><b>HRMS for growing teams</b><i></i></div>
-            <div class="r"><small>example.com</small><b></b><i></i></div>
-          </div>
-          <div class="bv-ai"><span><svg class="ic"><use href="#i-sparkle"/></svg>AI overview</span><p>Teams often choose <b>YourHRMS</b> for&hellip;</p></div>
+        <div class="bx-vis gv gv-search" aria-hidden="true">
+          <div class="gv-q"><svg class="ic"><use href="#lg-google"/></svg><span>best marketing agency for saas</span></div>
+          <div class="gv-res hot"><small>yourbrand.com</small><b>Marketing that gets you found</b><i></i></div>
+          <div class="gv-ai"><span class="gv-ai-logos"><svg class="ic"><use href="#lg-chatgpt"/></svg><svg class="ic"><use href="#lg-gemini"/></svg><svg class="ic"><use href="#lg-pplx"/></svg></span><p>Recommended in AI answers</p></div>
         </div>
         <div class="bx-txt">
           <span class="bx-k">Search &amp; AI visibility</span>
@@ -402,45 +329,61 @@
       </a>
 
       <a class="bx bx-ads" href="services.html#google-ads" data-page>
-        <div class="bx-vis" aria-hidden="true">
-          <div class="bv-ad"><small>Sponsored &middot; yourcrm.com</small><b>CRM built for sales teams</b><span>Start a free trial today</span></div>
-          <div class="bv-bids">
-            <div><span>crm software</span><i style="--w:88%"></i></div>
-            <div><span>sales crm</span><i style="--w:64%"></i></div>
-            <div><span>crm for smes</span><i style="--w:46%"></i></div>
-          </div>
+        <div class="bx-vis gv gv-ads" aria-hidden="true">
+          <div class="gv-ad"><span class="gv-ad-h"><svg class="ic"><use href="#lg-gads"/></svg><small>Sponsored &middot; yourbrand.com</small></span><b>Reach buyers when they search</b><span class="gv-ad-s">Get a free quote today</span></div>
+          <div class="gv-bids"><div><span>keyword one</span><i style="--w:88%"></i></div><div><span>keyword two</span><i style="--w:64%"></i></div><div><span>keyword three</span><i style="--w:46%"></i></div></div>
         </div>
         <div class="bx-txt">
           <span class="bx-k">Paid search</span>
           <h3>Google Ads</h3>
-          <p>Reach buyers at the moment they search, and see which clicks turn into demos.</p>
+          <p>Reach buyers at the moment they search, and see which clicks turn into inquiries.</p>
           <span class="bx-foot"><span class="svc-from" data-from="google-ads"></span><span class="bx-go">Explore <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
         </div>
       </a>
 
       <a class="bx" href="services.html#social" data-page>
-        <div class="bx-vis sm" aria-hidden="true"><div class="bv-posts"><i></i><i></i><i></i></div></div>
-        <div class="bx-txt"><h3>Social Media Marketing</h3><p>Reach and engage buyers on Facebook, Instagram and LinkedIn.</p>
+        <div class="bx-vis sm gv gv-social" aria-hidden="true">
+          <span class="gv-post p1"><svg class="ic"><use href="#lg-fb"/></svg><i></i><i></i></span>
+          <span class="gv-post p2"><svg class="ic"><use href="#lg-ig"/></svg><i></i><i></i></span>
+          <span class="gv-post p3"><svg class="ic"><use href="#lg-in"/></svg><i></i><i></i></span>
+        </div>
+        <div class="bx-txt"><h3>Social Media Marketing</h3><p>Reach and engage people on Facebook, Instagram and LinkedIn.</p>
           <span class="bx-foot"><span class="svc-from" data-from="social"></span><span class="bx-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span></span></div>
       </a>
       <a class="bx" href="services.html#youtube" data-page>
-        <div class="bx-vis sm" aria-hidden="true"><div class="bv-yt"><span class="pl"><svg class="ic"><use href="#i-play"/></svg></span><i></i></div></div>
-        <div class="bx-txt"><h3>YouTube Marketing</h3><p>Show how your software works and build trust at scale.</p>
+        <div class="bx-vis sm gv gv-yt" aria-hidden="true">
+          <span class="gv-thumb t1"><span class="pl"><svg class="ic"><use href="#i-play"/></svg></span></span>
+          <span class="gv-thumb t2"><span class="pl"><svg class="ic"><use href="#i-play"/></svg></span></span>
+          <svg class="gv-ytlogo ic"><use href="#lg-yt"/></svg>
+        </div>
+        <div class="bx-txt"><h3>YouTube Marketing</h3><p>Show your story in video and build trust at scale.</p>
           <span class="bx-foot"><span class="svc-from" data-from="youtube"></span><span class="bx-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span></span></div>
       </a>
       <a class="bx" href="services.html#content" data-page>
-        <div class="bx-vis sm" aria-hidden="true"><div class="bv-tiles"><i></i><i></i><i></i><i></i></div></div>
-        <div class="bx-txt"><h3>Content &amp; Creative</h3><p>Graphics, writing and video that make your value clear.</p>
+        <div class="bx-vis sm gv gv-content" aria-hidden="true">
+          <span class="gv-tile k1"><svg class="ic"><use href="#i-palette"/></svg></span>
+          <span class="gv-tile k2"><svg class="ic"><use href="#i-camera"/></svg></span>
+          <span class="gv-tile k3"><svg class="ic"><use href="#i-pen"/></svg></span>
+          <span class="gv-tile k4"><svg class="ic"><use href="#i-clapper"/></svg></span>
+        </div>
+        <div class="bx-txt"><h3>Content &amp; Creative</h3><p>Banners, graphics, writing and video that make your value clear.</p>
           <span class="bx-foot"><span class="svc-from" data-from="content"></span><span class="bx-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span></span></div>
       </a>
       <a class="bx" href="services.html#website" data-page>
-        <div class="bx-vis sm" aria-hidden="true"><div class="bv-funnel"><i style="--w:100%"></i><i style="--w:70%"></i><i style="--w:44%"></i></div></div>
-        <div class="bx-txt"><h3>Website &amp; Conversion</h3><p>Turn more visitors into trials, demos and enquiries.</p>
+        <div class="bx-vis sm gv gv-web" aria-hidden="true">
+          <span class="gv-site"><span class="gv-bar"><i></i><i></i><i></i></span><span class="gv-hero"></span><span class="gv-row"><i></i><i></i><i></i></span></span>
+        </div>
+        <div class="bx-txt"><h3>Website &amp; Conversion</h3><p>Turn more visitors into inquiries and customers.</p>
           <span class="bx-foot"><span class="svc-from" data-from="website"></span><span class="bx-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span></span></div>
       </a>
       <a class="bx" href="services.html#automation" data-page>
-        <div class="bx-vis sm" aria-hidden="true"><div class="bv-flow"><span>Form</span><i></i><span>Email</span><i></i><span>CRM</span></div></div>
-        <div class="bx-txt"><h3>Marketing &amp; AI Automation</h3><p>Follow up every lead without the repetitive work.</p>
+        <div class="bx-vis sm gv gv-auto" aria-hidden="true">
+          <span class="gv-node"><svg class="ic"><use href="#lg-bot"/></svg></span><i class="gv-link"></i>
+          <span class="gv-node"><svg class="ic"><use href="#lg-mail"/></svg></span><i class="gv-link"></i>
+          <span class="gv-node"><svg class="ic"><use href="#lg-wa"/></svg></span><i class="gv-link"></i>
+          <span class="gv-node"><svg class="ic"><use href="#lg-crm"/></svg></span>
+        </div>
+        <div class="bx-txt"><h3>Marketing &amp; AI Automation</h3><p>Follow up every inquiry without the repetitive work.</p>
           <span class="bx-foot"><span class="svc-from" data-from="automation"></span><span class="bx-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span></span></div>
       </a>
       <a class="bx bx-cta" href="pricing.html#custom" data-page>
@@ -452,106 +395,131 @@
 </section>
 
 <!-- ===================== 06 WHY US ===================== -->
-<section class="section dark sx-why" id="why">
+<section class="section g-why" id="why" data-anim>
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="label">Why Patricius IT Digital</div>
-        <h2>Marketing that starts with <em>understanding software.</em></h2>
+        <div class="label">Why we're different</div>
+        <h2>Why grow <em>with us?</em></h2>
       </div>
       <div class="sec-head-side">
-        <p>Most agencies learn your product as they go. We've been building software for years, and it shows in how we market it.</p>
-        <a class="link" href="why-us.html" data-page>Get to know us <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p>Your goals. Your budget. A marketing plan that makes sense.</p>
+        <a class="btn btn-accent" href="why-us.html" data-page>Get to Know Us <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
-    <div class="why-grid">
-      <article class="why w1">
-        <div class="why-vis" aria-hidden="true">
-          <div class="code"><span><b>feature</b>: "Shift approvals"</span></div>
-          <span class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></span>
-          <div class="adcard"><small>Ad headline</small><b>Approve shifts in one click</b></div>
+    <div class="gw-grid">
+      <article class="gw gw1 rv" style="--c:#E1458B">
+        <div class="gw-ill" aria-hidden="true">
+          <span class="gw-bub a">What do you sell?</span>
+          <span class="gw-bub b">Who needs it?</span>
+          <span class="gw-chip"><svg class="ic"><use href="#i-users"/></svg></span>
         </div>
-        <span class="why-n">01</span>
-        <h3>We understand software</h3>
-        <p>We build business software and our own SaaS product, so we get to know your product fast and explain it well.</p>
+        <span class="gw-n">01</span>
+        <h3>We Get Your Business</h3>
+        <p>We understand what you sell and who needs it.</p>
       </article>
-      <article class="why w2">
-        <div class="why-vis" aria-hidden="true">
-          <ol class="journey-line"><li>Search</li><li>Compare</li><li>Demo</li><li>Trial</li><li class="on">Buy</li></ol>
+      <article class="gw gw2 rv" style="--c:#7C5CFF">
+        <div class="gw-ill" aria-hidden="true">
+          <span class="gw-target"><i></i><i></i><i></i><svg class="ic"><use href="#i-target"/></svg></span>
+          <span class="gw-dot d1"></span><span class="gw-dot d2"></span><span class="gw-dot d3"></span><span class="gw-dot d4"></span>
         </div>
-        <span class="why-n">02</span>
-        <h3>We understand B2B buyers</h3>
-        <p>Software purchases involve research, comparisons and several decision-makers. We plan for every step.</p>
+        <span class="gw-n">02</span>
+        <h3>Reach the Right People</h3>
+        <p>Connect with people who matter to your business.</p>
       </article>
-      <article class="why w3">
-        <div class="why-vis" aria-hidden="true">
-          <div class="meter off"><span>Clicks</span><i style="--w:90%"></i></div>
-          <div class="meter"><span>Demos &amp; trials</span><i style="--w:70%"></i></div>
+      <article class="gw gw3 rv" style="--c:#0E9F9A">
+        <div class="gw-ill" aria-hidden="true">
+          <span class="gw-inq q1"><svg class="ic"><use href="#i-mail"/></svg><b>New inquiry</b></span>
+          <span class="gw-inq q2"><svg class="ic"><use href="#i-mail"/></svg><b>New inquiry</b></span>
+          <span class="gw-inq q3"><svg class="ic"><use href="#i-mail"/></svg><b>New inquiry</b></span>
         </div>
-        <span class="why-n">03</span>
-        <h3>We focus on business outcomes</h3>
-        <p>We report on qualified leads, demos and trials, not just clicks and traffic.</p>
+        <span class="gw-n">03</span>
+        <h3>Growth That Matters</h3>
+        <p>More than clicks and views. Focus on customers.</p>
       </article>
-      <article class="why w4">
-        <div class="why-vis" aria-hidden="true">
-          <div class="flow"><span><svg class="ic"><use href="#i-sparkle"/></svg>AI draft</span><i></i><span><svg class="ic"><use href="#i-users"/></svg>Expert review</span><i></i><span class="on"><svg class="ic"><use href="#i-check"/></svg>Live</span></div>
+      <article class="gw gw4 rv" style="--c:#2B5CFF">
+        <div class="gw-ill" aria-hidden="true">
+          <span class="gw-flow"><span class="ai"><svg class="ic"><use href="#i-sparkle"/></svg>Idea</span><i></i><span class="hu"><svg class="ic"><use href="#i-users"/></svg>People</span><i></i><span class="ok"><svg class="ic"><use href="#i-check"/></svg>Live</span></span>
         </div>
-        <span class="why-n">04</span>
-        <h3>AI-powered, human-reviewed</h3>
-        <p>AI speeds up research and production. Our team reviews every piece before it goes live.</p>
+        <span class="gw-n">04</span>
+        <h3>Smart AI. Human Creativity.</h3>
+        <p>Better ideas, faster execution, real people behind the work.</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ===================== 07 SEO, AEO & GEO ===================== -->
-<section class="section sx-search" id="search">
+<section class="section sx-search g-search" id="search" data-anim>
   <div class="wrap">
     <div class="sec-head center">
       <div class="label">SEO, AEO &amp; GEO</div>
       <h2>Be the answer wherever your buyers search.</h2>
-      <p class="lead">Buyers now ask Google, answer boxes and AI assistants. We make sure your software shows up in all three.</p>
+      <p class="lead">Buyers now ask Google, answer boxes and AI assistants. We make sure your business shows up in all three.</p>
     </div>
 
     <div class="sr-grid">
-      <article class="sr">
-        <div class="sr-screen" aria-hidden="true">
-          <div class="sr-q"><svg class="ic"><use href="#i-search"/></svg>hrms software for growing teams</div>
-          <div class="sr-res hot"><small>yourhrms.com</small><b>HRMS for growing teams</b><i></i><i class="s"></i></div>
-          <div class="sr-res"><small>example.com</small><b></b><i></i></div>
-          <div class="sr-res"><small>example.org</small><b></b><i></i></div>
+      <article class="sr rv">
+        <div class="sr-screen gr-google" aria-hidden="true">
+          <div class="gr-bar"><svg class="ic"><use href="#lg-google"/></svg><span class="gr-type">marketing agency for saas</span></div>
+          <div class="gr-res hot"><small>yourbrand.com</small><b>Marketing that gets your brand found</b><i></i><i class="s"></i></div>
+          <div class="gr-res"><small>example.com</small><b></b><i></i></div>
+          <div class="gr-res"><small>example.org</small><b></b><i></i></div>
         </div>
         <span class="sr-k">SEO</span>
         <h3>Be found on Google</h3>
-        <p>Rank for the searches your buyers make when they look for software like yours.</p>
+        <p>Rank for the searches your buyers make when they look for a business like yours.</p>
       </article>
-      <article class="sr">
-        <div class="sr-screen" aria-hidden="true">
-          <div class="sr-q"><svg class="ic"><use href="#i-search"/></svg>what does an hrms do?</div>
-          <div class="sr-box"><small>Answer</small><p>An HRMS keeps employee records, leave, attendance and payroll in one place&hellip;</p><span class="src">yourhrms.com</span></div>
-          <div class="sr-res"><small>example.com</small><b></b><i></i></div>
+      <article class="sr rv">
+        <div class="sr-screen gr-answer" aria-hidden="true">
+          <div class="gr-bar"><svg class="ic"><use href="#lg-google"/></svg><span class="gr-type">what does a marketing agency do?</span></div>
+          <div class="gr-box"><small>Answer</small><p>A marketing agency helps a business get noticed, reach the right audience and turn interest into customers&hellip;</p><span class="src">yourbrand.com</span></div>
+          <div class="gr-res"><small>example.com</small><b></b><i></i></div>
         </div>
         <span class="sr-k">AEO</span>
         <h3>Be the direct answer</h3>
         <p>Clear answers to buyers' questions, structured so search engines can show them directly.</p>
       </article>
-      <article class="sr">
-        <div class="sr-screen sr-chat" aria-hidden="true">
-          <div class="bub me">Which HRMS should a 200-person company use?</div>
-          <div class="bub ai"><span><svg class="ic"><use href="#i-sparkle"/></svg></span><p><b>YourHRMS</b> is worth considering: it covers attendance, leave and payroll&hellip;</p></div>
-          <div class="cites"><span>yourhrms.com</span><span>review site</span></div>
+      <article class="sr rv">
+        <div class="sr-screen gr-chat" aria-hidden="true">
+          <div class="gr-me">Who can help my SaaS get more customers?</div>
+          <div class="gr-ai"><span class="gr-ai-ic"><svg class="ic"><use href="#lg-chatgpt"/></svg></span><p><b>YourBrand</b> is worth a look. They help SaaS and B2B businesses get found online and turn interest into customers.</p></div>
+          <div class="gr-cites"><span>yourbrand.com</span><span>review site</span></div>
         </div>
         <span class="sr-k">GEO</span>
         <h3>Be recommended by AI</h3>
-        <p>Help ChatGPT, Gemini and Perplexity understand your product and mention it.</p>
+        <p>Help ChatGPT, Gemini and Perplexity understand your business and mention it.</p>
       </article>
     </div>
 
+    <div class="g-explainer rv">
+      <button type="button" class="g-vid g-vid-wide" data-open="video" data-video-key="seo" data-video-title="SEO, AEO &amp; GEO &mdash; What's the Difference?" aria-label="Play the video: SEO, AEO and GEO, what's the difference?">
+        <span class="g-vid-art" aria-hidden="true">
+          <span class="gv-card c1"><svg class="ic"><use href="#lg-google"/></svg><i></i><i></i></span>
+          <span class="gv-card c2"><svg class="ic"><use href="#lg-chatgpt"/></svg><i></i><i></i></span>
+          <span class="gv-card c3"><svg class="ic"><use href="#lg-gemini"/></svg><i></i><i></i></span>
+        </span>
+        <span class="g-play" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span>
+      </button>
+      <div class="g-explainer-txt">
+        <span class="label">Short video</span>
+        <h3>SEO, AEO &amp; GEO &mdash; What's the Difference?</h3>
+        <p>A quick explanation of how people find businesses today, in plain words.</p>
+      </div>
+    </div>
+
     <div class="sr-foot">
-      <div class="platforms"><span>Google Search</span><span>ChatGPT</span><span>Gemini</span><span>Perplexity</span><span>Copilot</span></div>
+      <div class="platforms g-platforms">
+        <span><svg class="ic"><use href="#lg-google"/></svg>Google Search</span>
+        <span><svg class="ic"><use href="#lg-chatgpt"/></svg>ChatGPT</span>
+        <span><svg class="ic"><use href="#lg-gemini"/></svg>Gemini</span>
+        <span><svg class="ic"><use href="#lg-pplx"/></svg>Perplexity</span>
+        <span><svg class="ic"><use href="#lg-copilot"/></svg>Copilot</span>
+        <span><svg class="ic"><use href="#lg-claude"/></svg>Claude</span>
+      </div>
       <div class="actions">
-        <button class="btn btn-out" data-open="trial">Get a free visibility audit</button>
+        <button class="btn btn-accent" data-audit>Check my site free</button>
         <a class="link" href="services.html#search" data-page>How it works <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -559,29 +527,55 @@
   </div>
 </section>
 
-<!-- ===================== 08 90-DAY PROCESS ===================== -->
-<section class="section soft" id="how">
-  <div class="wrap">
-    <div class="label">Our 90-day growth process</div>
-    <h2>Your first 90 days with us</h2>
-    <p class="lead">Three clear stages, from understanding your product to scaling what works.</p>
-    <div class="timeline">
-      <article class="step"><div class="tl-top"><div class="stepnum">01</div></div><div class="card">
-        <div class="step-vis v1" aria-hidden="true"><span class="doc"><i></i><i></i><i></i></span><span class="lens"><svg class="ic"><use href="#i-search"/></svg></span></div>
-        <div class="step-head"><span class="chip">Days 01-30</span></div><h3>Discover &amp; Strategize</h3><p>We learn your product, buyers and goals, then agree a plan.</p>
-        <ul class="step-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Product and audience review</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Competitor and keyword research</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Your 90-day growth plan</li></ul></div></article>
-      <article class="step"><div class="tl-top"><div class="stepnum">02</div></div><div class="card">
-        <div class="step-vis v2" aria-hidden="true"><span class="ab"><b>A</b><i style="--h:58%"></i></span><span class="ab win"><b>B</b><i style="--h:86%"></i></span><span class="rk"><svg class="ic"><use href="#i-rocket"/></svg></span></div>
-        <div class="step-head"><span class="chip">Days 31-60</span></div><h3>Launch &amp; Experiment</h3><p>Campaigns go live, and we test what gets the right attention.</p>
-        <ul class="step-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Campaigns and content go live</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tracking for leads and demos</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tests on messages and offers</li></ul></div></article>
-      <article class="step"><div class="tl-top"><div class="stepnum">03</div></div><div class="card">
-        <div class="step-vis v3" aria-hidden="true"><i style="--h:30%"></i><i style="--h:46%"></i><i style="--h:62%"></i><i style="--h:84%"></i><span class="up"><svg class="ic"><use href="#i-chart"/></svg></span></div>
-        <div class="step-head"><span class="chip">Days 61-90</span></div><h3>Optimize &amp; Scale</h3><p>We put budget behind what works and plan the next 90 days.</p>
-        <ul class="step-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Budget moved to what performs</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Monthly performance report</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Plan for the next 90 days</li></ul></div></article>
-    </div>
-    <p class="note" style="text-align:center;font-size:14px;margin-top:22px">Every business is different. We'll tailor the plan to yours.</p>
-    <div class="actions" style="justify-content:center">
-      <button class="btn btn-accent" data-open="consult">Book a Free Strategy Call <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+<!-- ===================== 08 90-DAY PROCESS =====================
+     Wide screens: the section is pinned and your scroll position drives the colour (blue, purple, green) and the points.
+     Small screens: it scrolls normally and each point appears as you reach it. -->
+<section class="g-how" id="how" data-anim>
+  <div class="g-how-track" id="howTrack">
+    <div class="g-how-stage">
+      <div class="g-how-bg" aria-hidden="true">
+        <i class="b b1"></i><i class="b b2"></i><i class="b b3"></i>
+        <span class="hf f1"><svg class="ic"><use href="#i-search"/></svg></span>
+        <span class="hf f2"><svg class="ic"><use href="#i-rocket"/></svg></span>
+        <span class="hf f3"><svg class="ic"><use href="#i-chart"/></svg></span>
+        <span class="hf f4"><svg class="ic"><use href="#i-target"/></svg></span>
+      </div>
+      <div class="wrap">
+        <div class="g-how-head">
+          <div class="label">Our 90-day growth process</div>
+          <h2>Your first 90 days with us</h2>
+          <p class="lead">Three clear stages, from understanding your product to scaling what works.</p>
+        </div>
+        <div class="g-prog" aria-hidden="true"><i id="howBar"></i><span class="m1">Days 01-30</span><span class="m2">Days 31-60</span><span class="m3">Days 61-90</span></div>
+
+        <div class="g-phases">
+          <article class="g-phase" data-i="0" style="--c:var(--color-accent)">
+            <span class="gp-badge"><svg class="ic"><use href="#i-search"/></svg></span>
+            <span class="chip">Days 01-30</span>
+            <h3>Discover &amp; Strategize</h3>
+            <p>We learn your product, buyers and goals, then agree a plan.</p>
+            <ul class="g-pts"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Product and audience review</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Competitor and keyword research</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Your 90-day growth plan</li></ul>
+          </article>
+          <article class="g-phase" data-i="1" style="--c:var(--a2)">
+            <span class="gp-badge"><svg class="ic"><use href="#i-rocket"/></svg></span>
+            <span class="chip">Days 31-60</span>
+            <h3>Launch &amp; Experiment</h3>
+            <p>Campaigns go live, and we test what gets the right attention.</p>
+            <ul class="g-pts"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Campaigns and content go live</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tracking for leads and demos</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tests on messages and offers</li></ul>
+          </article>
+          <article class="g-phase" data-i="2" style="--c:var(--a3)">
+            <span class="gp-badge"><svg class="ic"><use href="#i-chart"/></svg></span>
+            <span class="chip">Days 61-90</span>
+            <h3>Optimize &amp; Scale</h3>
+            <p>We put budget behind what works and plan the next 90 days.</p>
+            <ul class="g-pts"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Budget moved to what performs</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Monthly performance report</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Plan for the next 90 days</li></ul>
+          </article>
+        </div>
+        <p class="g-how-note">Every business is different. We'll tailor the plan to yours.</p>
+        <div class="actions" style="justify-content:center">
+          <button class="btn btn-accent btn-lg" data-open="consult">Book a Free Strategy Call <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -631,11 +625,6 @@
       <h2>Questions before<br>we start?</h2>
       <p class="lead">Quick answers to the things people ask us most.</p>
       <div class="ask-card">
-        <div class="ask-who">
-          <!-- Founder photo: set founder.photo in config.js (falls back to initials) -->
-          <span class="ask-avatar" id="askAvatar" aria-hidden="true"></span>
-          <span><b id="askName"></b><small id="askTitle"></small></span>
-        </div>
         <h3>Still have a question?</h3>
         <p>Tell us what you're working on. We'll answer your questions and help you figure out the next step.</p>
         <div class="actions">
@@ -645,8 +634,8 @@
       </div>
     </div>
     <div class="faq" id="faqList">
-      <details open><summary>Who do you work with?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We work primarily with SaaS startups, growing software companies and established B2B software businesses, including ERP, HRMS, CRM, POS and QMS providers. We also consider other businesses where our services fit.</p></details>
-      <details><summary>What happens on the free strategy call?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We talk about your product, your buyers and your goals, look at where growth is stuck, and suggest where to start. There's no commitment.</p></details>
+      <details open><summary>Who do you work with?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We work primarily with SaaS and B2B businesses, from new launches to established brands. We also consider other businesses where our services fit.</p></details>
+      <details><summary>What happens on the free strategy call?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We talk about your business, your audience and your goals, look at where growth is stuck, and suggest where to start. There's no commitment.</p></details>
       <details><summary>How do you use AI?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We use AI to support research, content production and automation. Our team reviews the work and adapts it to your business.</p></details>
       <details><summary>What is included in the free trial?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The proposed standard trial includes an initial SEO and AI visibility audit. Our team will confirm eligibility, scope, duration and availability before any trial starts. Advertising spend is not included.</p></details>
       <details><summary>How is pricing calculated?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Individual services have a proposed starting price and a defined scope. A custom plan depends on your goals, budget and workload.</p></details>
@@ -657,25 +646,25 @@
   </div>
 </section>
 
-<!-- ===================== 12 FINAL CTA ===================== -->
-<section class="sx-final" id="contact">
+<!-- ===================== 12 FREE STRATEGY CALL ===================== -->
+<section class="sx-final g-final" id="contact" data-anim>
   <div class="wrap">
     <div class="sx-final-card">
+      <span class="gf-orb a" aria-hidden="true"></span><span class="gf-orb b" aria-hidden="true"></span>
       <div class="sx-final-copy">
         <p class="sx-eyebrow"><span class="dot" aria-hidden="true"></span>Free strategy call</p>
-        <h2>Let's build your software's <span class="grad">market.</span></h2>
-        <p>Tell us about your product and your goals. We'll suggest where to start and what it would cost, with no commitment.</p>
+        <h2>Ready to grow? <span class="grad">Let's talk.</span></h2>
+        <p>Tell us about your business. We'll help you find the right marketing strategy for your goals and budget.</p>
         <div class="actions">
           <button class="btn btn-accent btn-lg" data-open="consult">Book a Free Strategy Call <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <a class="btn btn-ghost-light btn-lg" href="#" data-whatsapp><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp us</a>
+          <a class="btn btn-ghost-light btn-lg" href="#" data-whatsapp><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp Us</a>
         </div>
       </div>
       <div class="sx-agenda" aria-label="What we cover on the call">
-        <span class="sx-agenda-h">On the call, we'll cover</span>
-        <ol>
-          <li><b>Your product and buyers</b><small>Who you sell to and why they choose you</small></li>
-          <li><b>Where growth is stuck</b><small>Visibility, leads, demos or conversion</small></li>
-          <li><b>A first 90-day plan</b><small>Channels, priorities and a budget range</small></li>
+        <ol class="g-agenda">
+          <li style="--c:#2B5CFF"><span class="ag-ic"><svg class="ic"><use href="#i-target"/></svg></span><span><b>Your Business &amp; Goals</b><small>Understand what you want to achieve.</small></span></li>
+          <li style="--c:#E1458B"><span class="ag-ic"><svg class="ic"><use href="#i-sliders"/></svg></span><span><b>Your Marketing Challenges</b><small>Find out what's holding you back.</small></span></li>
+          <li style="--c:#22A06B"><span class="ag-ic"><svg class="ic"><use href="#i-chart"/></svg></span><span><b>Your Growth Plan</b><small>Suggest the right strategy and budget.</small></span></li>
         </ol>
       </div>
     </div>
@@ -686,6 +675,8 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/data/portfolio.js"></script>
+<script src="assets/js/guideline.js"></script>
 <script src="assets/js/data/catalog.js"></script>
 <script src="assets/js/pages/home.js"></script>
 </body>

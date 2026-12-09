@@ -14,11 +14,11 @@
   var ARTICLES = {
     'saas-marketing': {
       topic: 'Strategy', date: '',
-      title: 'How to Market a SaaS Product',
-      desc: 'A clear, step-by-step guide to reach the right users, generate leads and grow your software.',
+      title: 'Ready to get your brand noticed?',
+      desc: 'A simple guide to reaching the right people and winning more customers.',
       cta: ['consult', 'Book a Free Strategy Call', 'SaaS marketing plan'],
       sections: [
-        ['Start with the right customers', 'Define the type of business that needs your software, the person who makes buying decisions, and the problem your product solves.'],
+        ['Start with the right customers', 'Define the type of business that needs what you sell, the person who makes buying decisions, and the problem you solve.'],
         ['Make your value clear', 'Show the benefits in language your buyers understand. Use a landing page, product demo and answers to common questions.'],
         ['Choose channels that fit', 'Search ads can reach people actively looking for a solution. Social and LinkedIn can help you introduce your product. SEO and useful content build longer-term visibility.'],
         ['Measure and improve', 'Track inquiries, demos, signups and customer conversions. Review which channels bring relevant prospects, not just clicks.']
@@ -26,8 +26,8 @@
     },
     'seo-aeo-geo': {
       topic: 'Search & AI', date: '',
-      title: 'SEO, AEO & GEO. What’s the difference?',
-      desc: 'Your buyers search on Google, ask questions and use AI. Here’s how to make your software easier to find.',
+      title: 'SEO, AEO, GEO — What’s the difference?',
+      desc: 'Discover how customers find your business today.',
       cta: ['trial', 'Request a visibility audit', 'SEO and AI visibility audit'],
       sections: [
         ['SEO: Search Engine Optimization', 'Help people find your website in search results. Improve page titles, useful content, technical health and relevant links.'],
@@ -38,11 +38,11 @@
     },
     'google-vs-linkedin': {
       topic: 'Advertising', date: '',
-      title: 'Google Ads vs LinkedIn Ads for SaaS',
-      desc: 'A simple comparison to help you choose the right platform.',
+      title: 'Google Ads or LinkedIn Ads?',
+      desc: 'Find out where your marketing budget could work better.',
       cta: ['consult', 'Book a Free Strategy Call', 'Google Ads or LinkedIn Ads advice'],
       sections: [
-        ['Google Ads: capture demand', 'Reach people who are actively searching for your type of software. This is useful when buyers already know what problem they need to solve.'],
+        ['Google Ads: capture demand', 'Reach people who are actively searching for what you offer. This is useful when buyers already know what problem they need to solve.'],
         ['LinkedIn Ads: reach specific buyers', 'Reach business audiences based on relevant professional characteristics where platform targeting permits. This is useful for B2B products and decision-makers.'],
         ['Choose based on your goal', 'Use search to capture existing demand. Consider LinkedIn when you need to introduce your product to a defined business audience. Test with a realistic budget.'],
         ['Measure the right outcome', 'Look beyond clicks. Measure relevant inquiries, demos and customer acquisition costs wherever reliable tracking is available.']
@@ -102,7 +102,7 @@
   function num(id) { var el = document.getElementById(id); return el.value === '' ? NaN : Number(el.value); }
   function valid(ids) { return ids.every(function (id) { var el = document.getElementById(id); return el.value !== '' && el.validity.valid && isFinite(num(id)); }); }
   function moneyFmt(n) { return (P.currency() === 'BDT' ? '৳' : '$') + P.fmt(n); }
-  function row(label, value, hl) { return '<div class="result' + (hl ? ' hl' : '') + '"><span>' + label + '</span><strong>' + value + '</strong></div>'; }
+  function row(label, value, hl, ic, col) { return '<div class="result' + (hl ? ' hl' : '') + '"><span class="res-lbl">' + (ic ? '<i class="res-ic" style="--c:' + col + '">' + I(ic) + '</i>' : '') + label + '</span><strong>' + value + '</strong></div>'; }
 
   function calc() {
     if (valid(['visits', 'leadRate', 'customerRate', 'revenue', 'seoCost']) && num('seoCost') > 0) {
@@ -110,14 +110,14 @@
       var customers = leads * num('customerRate') / 100;
       var revenue = customers * num('revenue');
       var roi = (revenue - num('seoCost')) / num('seoCost') * 100;
-      $('#seoResult').innerHTML = row('Estimated leads', P.fmt(leads)) + row('Estimated customers', P.fmt(customers)) +
-        row('Estimated revenue', moneyFmt(revenue)) + row('Revenue-based ROI', P.fmt(roi) + '%', true);
+      $('#seoResult').innerHTML = row('Potential inquiries', P.fmt(leads), false, 'mail', '#2B5CFF') + row('Potential new customers', P.fmt(customers), false, 'users', '#7C5CFF') +
+        row('Potential revenue', moneyFmt(revenue), false, 'chart', '#22A06B') + row('Estimated return on investment', P.fmt(roi) + '%', true, 'rocket', '#F59E0B');
     } else {
-      $('#seoResult').innerHTML = '<div class="notice" style="margin:0">Enter non-negative values, rates from 0 to 100%, and an SEO cost above zero.</div>';
+      $('#seoResult').innerHTML = '<div class="notice" style="margin:0">Enter numbers of zero or more, percentages from 0 to 100, and a monthly SEO budget above zero.</div>';
     }
     $('#adResult').innerHTML = valid(['targetLeads', 'cpl'])
-      ? row('Estimated media budget', moneyFmt(num('targetLeads') * num('cpl')), true)
-      : '<div class="notice" style="margin:0">Enter a valid lead target and cost per lead.</div>';
+      ? row('Suggested advertising budget', moneyFmt(num('targetLeads') * num('cpl')), true, 'megaphone', '#E1458B')
+      : '<div class="notice" style="margin:0">Enter how many inquiries you want and the cost per inquiry.</div>';
   }
   setMoneyDefaults();
   calc();
