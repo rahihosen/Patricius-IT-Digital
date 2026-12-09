@@ -159,7 +159,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 @keyframes gpN3{0%,58%{opacity:.18;transform:translate(-50%,-50%) scale(.86)}66%,92%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:.18;transform:translate(-50%,-50%) scale(.86)}}
 /* Growing: funnel */
 .gf-stack{position:relative;display:grid;gap:12px;margin:auto 0;padding:6px 0}
-.gf{width:var(--w);margin:0 auto;height:60px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--gc);opacity:.38;animation:gfOn 8s ease-in-out infinite}
+.gf{width:var(--w);min-width:max-content;padding:0 24px;margin:0 auto;height:60px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--gc);opacity:.38;animation:gfOn 8s ease-in-out infinite}
 .gf span{font-size:19px;font-weight:800;white-space:nowrap}
 .gf.f1{--gc:linear-gradient(90deg,#2B5CFF,#4d7bff)}.gf.f2{--gc:linear-gradient(90deg,#6a4dff,#9a7bff);animation-delay:2s}
 .gf.f3{--gc:linear-gradient(90deg,#0E9F9A,#27cdc0);animation-delay:4s}.gf.f4{--gc:linear-gradient(90deg,#F59E0B,#ffc24d);animation-delay:6s}
