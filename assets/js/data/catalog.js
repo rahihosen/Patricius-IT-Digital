@@ -11,7 +11,7 @@ window.CATALOG = {
     "id": "social",
     "name": "Social Media Marketing",
     "icon": "megaphone",
-    "short": "Reach and engage the right buyers for your software.",
+    "short": "Reach and engage the right buyers for your business.",
     "desc": "Reach the right buyers and turn interest into inquiries.",
     "groups": [
       {
@@ -438,8 +438,8 @@ window.CATALOG = {
     "id": "youtube",
     "name": "YouTube Marketing",
     "icon": "play",
-    "short": "Show how your software works and build trust at scale.",
-    "desc": "Explain software and reach buyers through video.",
+    "short": "Show your story in video and build trust at scale.",
+    "desc": "Explain your offer and reach buyers through video.",
     "groups": [
       {
         "name": "Channel & search",
@@ -1052,7 +1052,7 @@ window.CATALOG = {
     "id": "website",
     "name": "Website & Conversion Optimization",
     "icon": "code",
-    "short": "Turn more visitors into product trials and paying customers.",
+    "short": "Turn more visitors into inquiries and paying customers.",
     "desc": "Build and improve websites without restricting the technology.",
     "groups": [
       {
