@@ -54,9 +54,11 @@
       }).join('');
   }
 
+  // coloured platform logos for each service row (one main logo, or up to three small ones)
+  var LOGOS = { 'social': ['lg-fb', 'lg-ig', 'lg-in'], 'google-ads': ['lg-gads'], 'youtube': ['lg-yt'], 'search': ['lg-google', 'lg-chatgpt', 'lg-gemini'], 'content': ['lg-palette'], 'website': ['lg-browser'], 'automation': ['lg-wa', 'lg-mail', 'lg-bot'] };
   $('#planServices').innerHTML = C.categories.map(function (c, i) {
     return '<label class="choice"><input type="checkbox" name="service" value="' + esc(c.name) + '">' +
-      '<span class="ic-box">' + I(c.icon) + '</span><span><strong>' + esc(c.name) + '</strong><small>' + esc(c.short) + '</small></span></label>';
+      '<span class="lgs n' + (LOGOS[c.id] || []).length + '" aria-hidden="true">' + (LOGOS[c.id] ? LOGOS[c.id].map(function (l) { return '<svg class="ic"><use href="#' + l + '"/></svg>'; }).join('') : I(c.icon)) + '</span><span><strong>' + esc(c.name) + '</strong><small>' + esc(c.short) + '</small></span></label>';
   }).join('');
 
   function renderBudget() {

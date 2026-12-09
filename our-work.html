@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Work</title>
-<meta name="description" content="From building software to creating content that helps it get noticed. See what we've been working on.">
+<meta name="description" content="Creative marketing work for SaaS and B2B brands, backed by real software experience. See what we've been working on.">
 <meta name="robots" content="noindex,nofollow">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/css/palette.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/studio.css">
+<link rel="stylesheet" href="assets/css/guideline.css">
 </head>
 <body data-nav="our-work" data-title="Our Work">
 <script src="assets/js/layout.js"></script>
@@ -25,7 +26,25 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a><span class="sep">/</span><span aria-current="page">Our Work</span></nav>
     <div class="label">Our work</div>
     <h1>See what we've been <em>working on.</em></h1>
-    <p class="lead">From building software to creating content that helps it get noticed.</p>
+    <p class="lead">Creative marketing work, backed by real software experience.</p>
+
+    <!-- Creative work: banners, posters, social posts and videos. Add items in assets/js/data/portfolio.js -->
+    <div class="g-pagework">
+      <div class="g-gallery" id="pageWork" aria-live="polite"></div>
+      <div class="g-gallery-empty" id="pageWorkEmpty" hidden>
+        <div class="ge-tiles" aria-hidden="true">
+          <span><svg class="ic"><use href="#i-image"/></svg>Banners</span>
+          <span><svg class="ic"><use href="#i-slides"/></svg>Posters</span>
+          <span><svg class="ic"><use href="#i-users"/></svg>Social posts</span>
+          <span><svg class="ic"><use href="#i-clapper"/></svg>Videos</span>
+        </div>
+        <h3>New campaign work is on its way.</h3>
+        <p>We're adding our latest creative work here. Want to see examples now? Ask for them on a free strategy call.</p>
+        <button class="btn btn-accent" data-open="consult" data-interest="Portfolio examples">Book a Free Strategy Call</button>
+      </div>
+      <div class="g-more"><button type="button" class="btn btn-out" id="pageWorkMore" hidden>Show more work</button></div>
+    </div>
+    <h2 class="g-subh">The software experience behind our marketing</h2>
 
     <div class="filters" role="group" aria-label="Filter work">
       <button type="button" data-filter="all" aria-pressed="true">All Work</button>
@@ -35,10 +54,20 @@
     </div>
 
     <div class="work-grid" id="workGrid">
+      <article class="panel work-card" data-type="marketing">
+        <div class="art" role="img" aria-label="Product video and brochure concept"><svg viewBox="0 0 520 340"><use href="#art-creative"/></svg></div>
+        <div class="body">
+          <span class="kicker">Marketing &amp; creative</span>
+          <h3>Good brands deserve good storytelling.</h3>
+          <p>Explore our approach to videos, social content and campaign design.</p>
+          <button class="link link-btn" data-work="creative">Explore our creative work <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <!-- Illustration: replace with an approved project screenshot -->
+        </div>
+      </article>
       <article class="panel work-card" data-type="software">
         <div class="art" role="img" aria-label="FactorKPI dashboard concept"><svg viewBox="0 0 520 340"><use href="#art-dashboard"/></svg></div>
         <div class="body">
-          <span class="kicker">Software development</span>
+          <span class="kicker">Our own SaaS product</span>
           <h3>FactorKPI</h3>
           <p>Making workforce performance easier to track, understand and manage.</p>
           <button class="link link-btn" data-work="factorkpi">Explore FactorKPI <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -55,16 +84,6 @@
           <!-- Illustration: replace with an approved project screenshot -->
         </div>
       </article>
-      <article class="panel work-card" data-type="marketing">
-        <div class="art" role="img" aria-label="Product video and brochure concept"><svg viewBox="0 0 520 340"><use href="#art-creative"/></svg></div>
-        <div class="body">
-          <span class="kicker">Marketing &amp; creative</span>
-          <h3>Good software deserves good storytelling.</h3>
-          <p>Explore our approach to product videos, social content and campaign design.</p>
-          <button class="link link-btn" data-work="creative">Explore our creative work <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <!-- Illustration: replace with an approved project screenshot -->
-        </div>
-      </article>
     </div>
     <div class="empty hidden" id="workEmpty">
       <h3>Case studies are on the way.</h3>
@@ -77,8 +96,8 @@
 <section class="cta-band">
   <div class="wrap">
     <div class="cta-text">
-      <h2>Want results like these for your software?</h2>
-      <p>Tell us about your product and goals. We'll suggest where to start.</p>
+      <h2>Want marketing like this for your business?</h2>
+      <p>Tell us about your business and goals. We'll suggest where to start.</p>
     </div>
     <div class="actions">
       <button class="btn" data-open="consult">Book a Free Strategy Call</button>
@@ -107,10 +126,10 @@
         did: 'Through Patricius IT we design and build custom B2B software, including POS and QMS systems. We bring that product understanding to every marketing project.',
         result: '',
         note: 'Detailed customer stories and approved project assets are still to be added.' },
-      'creative': { tag: 'Marketing & creative', title: 'Good software deserves good storytelling.',
-        challenge: 'Software can be hard to explain, so good products are often overlooked.',
+      'creative': { tag: 'Marketing & creative', title: 'Good brands deserve good storytelling.',
+        challenge: 'Great products and services are often overlooked because they are hard to explain.',
         didLabel: 'What we offer',
-        did: 'Product videos, explainers, social media content and advertising creatives that show how software solves real problems.',
+        did: 'Videos, explainers, social media content and advertising creatives that show how a business solves real problems.',
         result: '',
         note: 'These concept illustrations show the types of work we offer; they are not verified client results.' }
     };
@@ -147,5 +166,7 @@
     });
   })();
 </script>
+<script src="assets/js/data/portfolio.js"></script>
+<script src="assets/js/guideline.js"></script>
 </body>
 </html>

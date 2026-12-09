@@ -85,6 +85,8 @@
   window.PDWork = { render: renderWork, items: items };
   var wb = $('#workBg');
   if (wb && S.teamPhoto) { wb.style.backgroundImage = 'url("' + S.teamPhoto + '")'; }
+  var pw = $('#pageWork');
+  if (pw) renderWork(pw, { limit: 9, empty: $('#pageWorkEmpty'), more: $('#pageWorkMore') });
   var hw = $('#homeWork');
   if (hw) renderWork(hw, { limit: Number(hw.getAttribute('data-limit')) || 6, empty: $('#homeWorkEmpty'), more: $('#homeWorkMore') });
 

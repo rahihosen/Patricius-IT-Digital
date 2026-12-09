@@ -56,12 +56,15 @@ window.SITE = {
   /* ---- Prices ---- */
   defaultCurrency: "BDT",       // "BDT" or "USD" - visitors can switch on the Services / Pricing pages
 
-  /* ---- Founder (Why Us page) - leave name "" to hide the name line ---- */
+  /* ---- Founder message (Why Us page) ----
+     The section stays HIDDEN until BOTH name and quote are filled in. Use the owner's own words and a real, professional photo.
+     (The guideline names Mr. Himel as the owner - confirm the exact name, title and wording with him before adding.) */
   founder: {
-    name: "Ayman Rahman",       // from the client's design file - confirm before launch
-    title: "Founder",
-    photo: "",                  // optional, e.g. "assets/img/founder.jpg" (square). Empty = initials. Home page FAQ card + Why Us
-    signature: ""               // optional, e.g. "assets/img/signature.png" (transparent). Empty = the name is shown. Why Us
+    name: "",                   // e.g. "Full Name"
+    title: "",                  // e.g. "Founder"
+    quote: "",                  // the owner's own quote, in their words
+    photo: "",                  // e.g. "assets/img/founder.jpg" (square, professional photo)
+    signature: ""               // optional, e.g. "assets/img/signature.png" (transparent)
   },
 
   /* ---- Team photo (Why Us page, top right) - empty shows the "our journey" card instead ---- */
