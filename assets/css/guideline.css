@@ -222,6 +222,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 .g-services{position:relative;isolation:isolate;overflow:hidden}
 /* Team photo: a refined brand-tinted banner behind the section heading. Desaturated, softly vignetted and faded on every edge so it reads as a premium backdrop and the small source photo never looks pixelated. */
 .g-svc-bg{position:absolute;left:0;right:0;top:0;height:min(600px,74vh);z-index:-1;background-size:cover;background-position:center 88%;opacity:0;transition:opacity .6s;filter:grayscale(1) contrast(1.12) brightness(1.04) blur(1.2px);-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 58%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+/* Wide screens: fit the photo to the full width and keep the group in frame, so heads are never cut off at any screen size */
+@media (min-width:900px){.g-svc-bg{height:max(520px,45vw);background-size:100% auto;background-position:center bottom}}
 .g-svc-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 82% 18%,color-mix(in srgb,var(--color-accent) 26%,transparent),transparent 70%),linear-gradient(90deg,rgba(255,252,248,.88) 0,rgba(255,252,248,.7) 45%,rgba(255,252,248,.58) 100%)}
 .g-svc-bg.on{opacity:1}
 .g-services .bx h3{font-size:22px}.g-services .bx p{font-size:17px}.g-services .bx-search h3{font-size:clamp(26px,2.4vw,34px)}
