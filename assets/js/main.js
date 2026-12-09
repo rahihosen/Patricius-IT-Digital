@@ -132,71 +132,7 @@
   });
   })();
 
-  /* ---------- 4b. How we work: steps come one after another as you scroll ----------
-     Wide screens: the section is pinned and your scroll position decides which step is shown (scrub, works up and down).
-     Small / short screens: steps are stacked, so each one is revealed as it scrolls into view. */
-  var howSec = $('#how');
-  if (howSec && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var steps = $$('#how .step'), howWrap = $('#how .wrap'), howLabel = $('#how .label');
-    var spacer = document.createElement('div'); spacer.setAttribute('aria-hidden', 'true'); howSec.appendChild(spacer);
-    var pinMQ = window.matchMedia('(min-width: 991px) and (min-height: 650px)');
-    var PIN_AT = [0.04, 0.34, 0.64];          // scroll progress at which step 1, 2, 3 appear
-    var pinned = false, shown = 0, lastReveal = 0, howTimer, howTick = false, GAP = 650;
-    howSec.classList.add('anim');
-
-    var setStep = function (i, on) {            // used in pinned mode (steps are always side by side)
-      steps[i].classList.toggle('shown', on);
-      if (i > 0) steps[i - 1].classList.toggle('line-on', on);
-    };
-    var resetSteps = function () {
-      shown = 0;
-      steps.forEach(function (s) { s.classList.remove('shown', 'line-on'); });
-      howSec.classList.remove('done');
-    };
-    var applyMode = function () {
-      pinned = pinMQ.matches;
-      howSec.classList.toggle('pin', pinned);
-      spacer.style.height = pinned ? '170vh' : '0';
-      resetSteps();
-      howCheck();
-    };
-
-    var showNext = function () {                // stacked mode
-      var s = steps[shown];
-      s.classList.add('line-on', 'shown');
-      shown++; lastReveal = Date.now();
-      if (shown === steps.length) howSec.classList.add('done');
-      clearTimeout(howTimer); howTimer = setTimeout(howCheck, GAP + 10);
-    };
-
-    var howCheck = function () {
-      howTick = false;
-      var vh = window.innerHeight;
-      if (howLabel.getBoundingClientRect().top < vh * 0.92) howSec.classList.add('in');
-
-      if (pinned) {
-        var stickyTop = parseFloat(getComputedStyle(howWrap).top) || 0;
-        var padTop = parseFloat(getComputedStyle(howSec).paddingTop) || 0;
-        var travel = spacer.offsetHeight || 1;
-        var p = (stickyTop - (howSec.getBoundingClientRect().top + padTop)) / travel;
-        p = Math.max(0, Math.min(1, p));
-        steps.forEach(function (s, i) { setStep(i, p >= PIN_AT[i]); });
-        howSec.classList.toggle('done', p >= PIN_AT[steps.length - 1]);
-        return;
-      }
-
-      if (shown >= steps.length) return;
-      if (steps[shown].getBoundingClientRect().top < vh * 0.88) {
-        var wait = lastReveal + GAP - Date.now();
-        if (wait <= 0) showNext(); else { clearTimeout(howTimer); howTimer = setTimeout(howCheck, wait); }
-      }
-    };
-
-    window.addEventListener('scroll', function () { if (!howTick) { howTick = true; requestAnimationFrame(howCheck); } }, { passive: true });
-    window.addEventListener('resize', howCheck);
-    if (pinMQ.addEventListener) pinMQ.addEventListener('change', applyMode); else pinMQ.addListener(applyMode);
-    applyMode();
-  }
+  /* 4b. "How we work" scroll experience lives in guideline.js */
 
   /* ---------- 5. FAQ: one open at a time (any .faq list on any page) ---------- */
   $$('.faq').forEach(function (list) {
@@ -220,6 +156,7 @@
   }
   $('#dlgClose').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { if (!dlg.open) dlgBody.innerHTML = ''; });   // stops any playing video
 
   /* ---- Book a Free Strategy Call / Free Trial request form ---- */
   var GOALS = ['Generate more leads', 'Get more demos or signups', 'Improve search visibility', 'Build brand awareness',
@@ -232,15 +169,15 @@
   var COPY = {
     consult: {
       label: 'Free strategy call',
-      title: 'Let’s talk about <em>your software.</em>',
-      lead: 'Tell us what you’re building and where you want to grow. We’ll review your goals and suggest the next step.',
+      title: 'Let’s talk about <em>your growth.</em>',
+      lead: 'Tell us about your business and where you want to grow. We’ll review your goals and suggest the next step.',
       expect: ['A quick review of your goals', 'A tailored recommendation', 'No commitment'],
       button: 'Book My Free Strategy Call'
     },
     trial: {
       label: 'Free trial',
-      title: 'Test our approach <em>on your software.</em>',
-      lead: 'Get an initial SEO and AI visibility audit to see where your software could improve.',
+      title: 'Test our approach <em>on your business.</em>',
+      lead: 'Get an initial SEO and AI visibility audit to see where your business could improve.',
       expect: ['Initial search and AI visibility review', 'Practical opportunities to improve', 'Scope and eligibility confirmed by our team'],
       button: 'Request Free Trial',
       notice: '<strong>Standard Free Trial</strong><br>Proposed initial SEO and AI visibility audit. Final deliverables, duration and eligibility will be confirmed before work starts. No free advertising spend.'
@@ -268,7 +205,7 @@
         (carry.interest ? '<div class="notice"><strong>Your request:</strong> ' + esc(carry.interest) + '</div><input type="hidden" name="interest">' : '') +
         '<label for="' + px + 'name">Your name *</label><input class="field" id="' + px + 'name" name="name" required autocomplete="name" placeholder="Your full name">' +
         '<label for="' + px + 'email">Work email *</label><input class="field" id="' + px + 'email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">' +
-        '<label for="' + px + 'site">Company / software website *</label><input class="field" id="' + px + 'site" name="website" required inputmode="url" placeholder="e.g. yourcompany.com">' +
+        '<label for="' + px + 'site">Company website *</label><input class="field" id="' + px + 'site" name="website" required inputmode="url" placeholder="e.g. yourcompany.com">' +
         '<label for="' + px + 'goal">Primary goal *</label><select class="field" id="' + px + 'goal" name="goal" required>' + opts(GOALS, 'Select your primary goal') + '</select>' +
         '<div class="two"><div><label for="' + px + 'budget">Estimated budget (optional)</label><select class="field" id="' + px + 'budget" name="budget">' + opts(BUDGETS, 'Select budget range') + '</select></div>' +
         '<div><label for="' + px + 'phone">Phone / WhatsApp (optional)</label><input class="field" id="' + px + 'phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone or WhatsApp"></div></div>' +
@@ -331,17 +268,22 @@
       '<a class="btn btn-out" href="services.html" data-page>Explore Services</a></div></div>');
   }
 
-  function videoDialog(title) {
-    var html = '<span class="label">Video</span><h2 id="dlgTitle">' + esc(title || 'How we help software businesses grow') + '</h2>';
-    if (S.introVideoUrl && !title) {
-      html += '<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden"><iframe src="' + esc(S.introVideoUrl) +
-        '" title="Introduction video" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+  /* key: "intro" (config.js introVideoUrl) or "seo" (config.js seoVideoUrl). Accepts a YouTube/Vimeo embed link or a direct .mp4 link. */
+  function videoDialog(title, key) {
+    key = key || 'intro';
+    var url = key === 'seo' ? S.seoVideoUrl : S.introVideoUrl;
+    var heading = title || (key === 'seo' ? 'SEO, AEO & GEO: what’s the difference?' : 'How we help brands grow');
+    var html = '<span class="label">Video</span><h2 id="dlgTitle">' + esc(heading) + '</h2>';
+    if (url && /\.(mp4|webm|ogg)(\?|$)/i.test(url)) {
+      html += '<div class="vid-frame"><video src="' + esc(url) + '" controls autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video></div>';
+    } else if (url) {
+      html += '<div class="vid-frame"><iframe src="' + esc(url + (url.indexOf('?') === -1 ? '?' : '&') + 'autoplay=1') + '" title="' + esc(heading) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
     } else {
-      html += '<p>The approved video has not been added yet. This is a placeholder.</p>' +
-        '<p>To add the introduction video, paste its embed link into <code>introVideoUrl</code> in <code>config.js</code>.</p>' +
+      html += '<p>This video is being finished and will be available here soon.</p>' +
+        '<p class="note">For the team: add the video link to <code>' + (key === 'seo' ? 'seoVideoUrl' : 'introVideoUrl') + '</code> in <code>config.js</code> and this button will play it with sound and controls.</p>' +
         '<div class="actions"><button class="btn" data-close>Back to website</button></div>';
     }
-    openDialog(html);
+    openDialog(html, true);
   }
 
   function whatsapp() {
@@ -367,7 +309,7 @@
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.querySelector('use').setAttribute('href', '#i-menu');
     if (what === 'consult' || what === 'trial') requestForm(what, t.getAttribute('data-interest') ? { interest: t.getAttribute('data-interest') } : null);
-    if (what === 'video') videoDialog(t.getAttribute('data-video-title'));
+    if (what === 'video') videoDialog(t.getAttribute('data-video-title'), t.getAttribute('data-video-key'));
   });
 
   /* ---------- 7. Free SEO audit box (footer) ---------- */
@@ -381,9 +323,7 @@
       return;
     }
     err.hidden = true;
-    openDialog('<span class="label">Free SEO audit</span><h2 id="dlgTitle">We will review ' + esc(v) + '</h2>' +
-      '<p>Preview mode: the audit tool is not connected yet, so nothing was sent. Request a free trial and our team will follow up with an initial SEO and AI visibility review.</p>' +
-      '<div class="actions"><button class="btn" data-open="trial">Request Free Trial</button><button class="btn btn-out" data-close>Close</button></div>');
+    if (window.PDAudit) window.PDAudit.start(v);
   });
 
   /* ---------- 8. AI Growth Assistant (preview chat) ---------- */
@@ -395,11 +335,11 @@
       hint: 'Preview: not connected to a live AI yet.',
       placeholder: 'Type your message...',
       quick: [['Explore services', 'services', 'layers'], ['Get a custom plan', 'plan', 'doc'], ['Free trial', 'trial', 'play'], ['Talk to our team', 'team', 'chat']],
-      services: 'We help software businesses with social media, Google Ads, YouTube, SEO, AEO and GEO, content, website optimization and marketing automation.',
+      services: 'We help SaaS and B2B businesses with social media, Google Ads, YouTube, SEO, AEO and GEO, content, website optimization and marketing automation.',
       plan: 'You can explore our monthly packages or request a tailored plan based on your budget. Tell us your goals and we will recommend what fits.',
       trial: 'You can request our standard free trial. An initial SEO and AI visibility audit is proposed; our team will confirm the scope and eligibility. Ad spend is not included.',
       demos: 'Google Search and LinkedIn may help you reach relevant buyers for your SaaS product. These channels can bring more targeted traffic, sign-ups and demo requests. Would you like to share your budget, or request a trial to get started?',
-      seo: 'SEO, AEO and GEO help people discover your software through search and AI. Google Ads can also reach people actively searching for solutions.',
+      seo: 'SEO, AEO and GEO help people discover your business through search and AI. Google Ads can also reach people actively searching for solutions.',
       team: 'Our team will be happy to talk. Choose how you would like to reach us.',
       free: 'This is a guided preview, not live AI. I can help you find services, pricing or a free strategy call.',
       consult: 'Book a Free Strategy Call', trialBtn: 'Request Free Trial', wa: 'WhatsApp our team'
@@ -612,14 +552,5 @@
     document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !fab.contains(e.target)) open(false); });
   })();
 
-  /* ---------- 9. Optional pop-up (set popup.enabled in config.js) ---------- */
-  if (S.popup && S.popup.enabled && !sessionStorage.getItem('popupSeen')) {
-    setTimeout(function () {
-      if (dlg.open) return;
-      sessionStorage.setItem('popupSeen', '1');
-      openDialog('<h2 id="dlgTitle">Thousands of SaaS products. Why should <em>customers choose yours?</em></h2>' +
-        '<p>Let us help you reach the right buyers.</p>' +
-        '<div class="actions"><button class="btn" data-open="consult">Book a Free Strategy Call</button><button class="btn btn-out" data-open="trial">Request Free Trial</button></div>');
-    }, (S.popup.delaySeconds || 30) * 1000);
-  }
+  /* 9. Pop-up lives in guideline.js (config.js: popup) */
 })();

@@ -7,8 +7,8 @@ window.SITE = {
 
   /* ---- Company ---- */
   name: "Patricius Digital",                       // shown in header, footer, chat, browser tab
-  tagline: "AI-powered SaaS marketing agency",      // small label above the hero headline
-  description: "Marketing for software businesses that want to grow with SEO, content, ads and AI.",
+  tagline: "Digital marketing agency for SaaS & B2B",      // small label above the hero headline
+  description: "Smart marketing for SaaS and B2B brands: SEO, Google Ads, social media, AI search and creative content that turn interest into customers.",
 
   /* ---- Contact (leave empty until the client approves real details) ---- */
   email: "",                    // e.g. "hello@yourdomain.com"
@@ -16,7 +16,7 @@ window.SITE = {
   address: "",                  // office address shown in the footer, e.g. "House 12, Road 5, Dhaka"
   hours: "",                    // e.g. "Sun-Thu, 10am-7pm"
   whatsappNumber: "",           // digits only with country code, e.g. "8801XXXXXXXXX"
-  whatsappMessage: "Hi, I'd like to talk about marketing for my software business.",
+  whatsappMessage: "Hi, I'd like to talk about marketing for my business.",
 
   /* ---- Social links (leave "" to hide an icon) ---- */
   socials: {
@@ -27,11 +27,23 @@ window.SITE = {
   },
 
   /* ---- Media ---- */
-  introVideoUrl: "",            // YouTube/Vimeo EMBED link, e.g. "https://www.youtube.com/embed/XXXX"
+  introVideoUrl: "",            // FULL intro video (plays with sound in a pop-up). YouTube/Vimeo EMBED link or a .mp4 file, e.g. "https://www.youtube.com/embed/XXXX"
+  introVideoPreview: "",        // short muted loop that fades in behind the home page hero after 3 seconds. A .mp4 file, e.g. "assets/video/hero-preview.mp4"
+  seoVideoUrl: "",              // "SEO, AEO & GEO - What's the Difference?" (60-90 seconds). Same formats as introVideoUrl. Used on Home and the SEO service
 
   /* ---- Forms ---- */
   forms: {
     endpoint: ""                // URL that receives the form (JSON POST). Empty = preview mode, nothing is sent.
+  },
+
+  /* ---- Free SEO audit (footer box + "Check my site" buttons) ----
+     endpoint: your backend. It receives { url } (POST, JSON) and returns the report JSON described in README.txt.
+               Keep the Google PageSpeed key on that backend.
+     psiKey:   OPTIONAL. A Google PageSpeed Insights API key restricted to this website's address. Lets the browser run the
+               Lighthouse checks directly when there is no backend. Leave both empty = the tool asks for the visitor's details instead. */
+  audit: {
+    endpoint: "",
+    psiKey: ""
   },
 
   /* ---- Pages ----
@@ -71,7 +83,8 @@ window.SITE = {
 
   /* ---- Pop-up (customer acquisition) ---- */
   popup: {
-    enabled: false,             // set true to show it
-    delaySeconds: 30
+    enabled: true,              // false hides it
+    delaySeconds: 30,           // shows after this many seconds ...
+    scrollPercent: 50           // ... or after scrolling this far down the page, whichever comes first (once per visit)
   }
 };

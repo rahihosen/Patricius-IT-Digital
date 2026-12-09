@@ -240,6 +240,44 @@
       <text x="340" y="210" text-anchor="middle" style="fill:#fff;font:700 64px Georgia,serif" transform="rotate(5 340 190)">in</text>
       <text x="340" y="250" text-anchor="middle" style="fill:var(--color-accent);font:700 18px 'Segoe UI',Arial,sans-serif" transform="rotate(5 340 190)">B2B ads</text>
     </symbol>
+    <!-- ===== Platform marks (simplified, full colour). Swap for the official brand files when the client supplies them. ===== -->
+    <linearGradient id="lgIg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient>
+    <linearGradient id="lgGem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285F4"/><stop offset=".55" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient>
+    <linearGradient id="lgCop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22B5F0"/><stop offset=".5" stop-color="#8E6CF5"/><stop offset="1" stop-color="#F26B4E"/></linearGradient>
+    <symbol id="lg-google" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
+    <symbol id="lg-gads" viewBox="0 0 48 48"><path fill="#FBBC04" d="M17.2 5.6L3.5 29.4a6.4 6.4 0 0 0 11.1 6.4L28.3 12z"/><path fill="#4285F4" d="M30.8 5.6a6.4 6.4 0 0 0-5.5 3.2L37.1 29.4a6.4 6.4 0 1 0 11-6.3L36.3 8.8a6.4 6.4 0 0 0-5.5-3.2z" transform="translate(-4 0)"/><circle fill="#34A853" cx="9.8" cy="38.6" r="6.4"/></symbol>
+    <symbol id="lg-fb" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#1877F2"/><path fill="#fff" d="M26.7 48V30h5.1l.9-6.4h-6v-4c0-1.9.6-3.2 3.2-3.2h3.2V10.8c-.6-.1-2.5-.3-4.7-.3-4.7 0-7.9 2.9-7.9 8.1v5H15v6.4h5.5V48z"/></symbol>
+    <symbol id="lg-ig" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="url(#lgIg)"/><rect x="11.5" y="11.5" width="25" height="25" rx="7.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="5.8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31.4" cy="16.6" r="1.9" fill="#fff"/></symbol>
+    <symbol id="lg-in" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#0A66C2"/><circle cx="15.2" cy="15.4" r="3.2" fill="#fff"/><rect x="12.4" y="20.6" width="5.6" height="16.2" fill="#fff"/><path fill="#fff" d="M21.6 20.6H27v2.3c.9-1.6 2.8-2.8 5.5-2.8 5.5 0 6.5 3.5 6.5 8.1v8.6h-5.6v-7.6c0-1.9 0-4.1-2.6-4.1s-3 2-3 4v7.7h-5.6z"/></symbol>
+    <symbol id="lg-yt" viewBox="0 0 48 48"><rect x="1.5" y="8.5" width="45" height="31" rx="9" fill="#FF0000"/><path fill="#fff" d="M19.5 16.8v14.4L32 24z"/></symbol>
+    <symbol id="lg-tt" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#0B0B12"/><path fill="#25F4EE" d="M27.2 11.5c.6 3.3 2.6 5.3 5.8 5.6v4.2c-2-.1-3.7-.7-5.4-1.7v8.8a8.3 8.3 0 1 1-8.3-8.3c.4 0 .8 0 1.2.1v4.4a4 4 0 1 0 2.8 3.8V11.5z" transform="translate(-1.4 -1.2)"/><path fill="#FE2C55" d="M27.2 11.5c.6 3.3 2.6 5.3 5.8 5.6v4.2c-2-.1-3.7-.7-5.4-1.7v8.8a8.3 8.3 0 1 1-8.3-8.3c.4 0 .8 0 1.2.1v4.4a4 4 0 1 0 2.8 3.8V11.5z" transform="translate(1.4 1.2)"/><path fill="#fff" d="M27.2 11.5c.6 3.3 2.6 5.3 5.8 5.6v4.2c-2-.1-3.7-.7-5.4-1.7v8.8a8.3 8.3 0 1 1-8.3-8.3c.4 0 .8 0 1.2.1v4.4a4 4 0 1 0 2.8 3.8V11.5z"/></symbol>
+    <symbol id="lg-x" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#0B0B12"/><path d="M13.5 13.5l21 21M34.5 13.5l-21 21" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></symbol>
+    <symbol id="lg-wa" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#25D366"/><path d="M12.5 36l1.9-6.9A11.6 11.6 0 1 1 18.9 33.8z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path fill="#fff" d="M20 17.8c-.4 0-.9.2-1.2.7-.6.9-.8 2.2.4 4.1 1.4 2.3 3.2 3.9 5.3 4.6 1.3.4 2.5.1 3-.9.2-.4.2-.9-.1-1.1l-2.4-1.3c-.3-.1-.6 0-.8.2l-.8.9c-1-.4-2.3-1.6-2.8-2.6l.7-.9c.2-.3.2-.6.1-.9l-1-2.2c-.1-.4-.3-.6-.6-.6z"/></symbol>
+    <symbol id="lg-chatgpt" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#10A37F"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"><rect x="15" y="11" width="18" height="26" rx="9"/><rect x="15" y="11" width="18" height="26" rx="9" transform="rotate(60 24 24)"/><rect x="15" y="11" width="18" height="26" rx="9" transform="rotate(120 24 24)"/></g></symbol>
+    <symbol id="lg-gemini" viewBox="0 0 48 48"><path fill="url(#lgGem)" d="M24 2c1.5 12.6 9.4 20.5 22 22-12.6 1.5-20.5 9.4-22 22-1.5-12.6-9.4-20.5-22-22C14.6 22.5 22.5 14.6 24 2z"/></symbol>
+    <symbol id="lg-claude" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#D97757"/><g stroke="#fff" stroke-width="3.6" stroke-linecap="round"><path d="M24 24V9M24 24v15M24 24L11 16.5M24 24l13 7.5M24 24L11 31.5M24 24l13-7.5M24 24L15.5 11.5M24 24l8.5 12.5"/></g></symbol>
+    <symbol id="lg-pplx" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1B2B30"/><g fill="none" stroke="#5FD3E6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 9v30M13 15l11 9 11-9M13 33l11-9 11 9M13 15v18M35 15v18M13 15l11-6 11 6"/></g></symbol>
+    <symbol id="lg-copilot" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff"/><path fill="url(#lgCop)" d="M24 8c-5 0-8.5 3.2-10 8.2l-3 10.3c-1 3.4.6 6.3 4 6.3 2.6 0 4.4-1.4 5.3-4.3l2-6.8c.6-2 1.6-3.1 3.2-3.1 2.2 0 3.3 2 2.7 4.3l-1 3.5c-.5 1.8.4 3 2 3h.4c1.5 0 2.8-1 3.3-2.9l1-3.6c1.8-6.3-1.8-14.9-9.9-14.9z"/></symbol>
+    <symbol id="lg-mail" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#7C5CFF"/><rect x="10" y="14" width="28" height="20" rx="3.5" fill="none" stroke="#fff" stroke-width="2.8"/><path d="M11 17l13 9.5L37 17" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/></symbol>
+    <symbol id="lg-bot" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#2B5CFF"/><rect x="11" y="15" width="26" height="19" rx="6" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="19" cy="24.5" r="2.6" fill="#fff"/><circle cx="29" cy="24.5" r="2.6" fill="#fff"/><path d="M24 15v-5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="24" cy="9" r="2" fill="#fff"/></symbol>
+    <symbol id="lg-crm" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0E9F9A"/><circle cx="24" cy="18" r="5.5" fill="none" stroke="#fff" stroke-width="2.8"/><path d="M12.5 36c1-6 5.5-9 11.5-9s10.5 3 11.5 9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></symbol>
+    <symbol id="lg-meta" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff"/><path fill="none" stroke="#0866FF" stroke-width="4.6" stroke-linecap="round" d="M24 24c-3-4.6-5.4-8.4-8.6-8.4-4 0-6.6 5.4-6.6 9.2 0 3 1.4 5.6 4 5.6 3.6 0 5.6-3.4 11.2-12.4 5.6 9 7.6 12.4 11.2 12.4 2.6 0 4-2.6 4-5.6 0-3.8-2.6-9.2-6.6-9.2-3.2 0-5.6 3.8-8.6 8.4z"/></symbol>
+    <!-- colourful generic tiles use the stroke icons below -->
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.4-1.2.3-2.3 1.6-2.3H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7.2" r="1.1"/><circle cx="14.5" cy="7.2" r="1.1"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l1.5-2.5h7L17 8h4v11H3z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+    <symbol id="i-clapper" viewBox="0 0 24 24"><path d="M3 9h18v11H3zM3 9l2-5 4 1-2 4M10 5l4 1-2 4M17 6l3 1-1.5 3"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+    <symbol id="i-slides" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2.5 2 3-4"/></symbol>
+    <symbol id="i-browser" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></symbol>
+    <symbol id="i-captions" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 10.3a2.2 2.2 0 1 0 0 3.4M17 10.3a2.2 2.2 0 1 0 0 3.4"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5L6.2 16M12 11.5l5.8 4.5"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M2 12l5-4 4 2 3-2 4 3 4-1v5l-6 5-4-3-3 2-7-6z"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3.5" width="6.5" height="5.5" rx="1.4"/><rect x="14.5" y="3.5" width="6.5" height="5.5" rx="1.4"/><rect x="8.7" y="15" width="6.5" height="5.5" rx="1.4"/><path d="M9.5 6.2h5M6 9v3.5h6V15M18 9v3.5h-6"/></symbol>
   </defs>
 </svg>
 `;
@@ -261,16 +299,16 @@
           <h4>Explore our services</h4>
           <div class="mega-grid">
             <a href="services.html#social" data-page><strong>Social Media Marketing</strong><span>Reach the right people where they already spend time.</span></a>
-            <a href="services.html#search" data-page><strong>SEO, AEO &amp; GEO</strong><span>Help people and AI tools discover your software.</span></a>
-            <a href="services.html#google-ads" data-page><strong>Google Ads</strong><span>Capture demand from people already searching for solutions.</span></a>
+            <a href="services.html#search" data-page><strong>SEO, AEO &amp; GEO</strong><span>Help people and AI tools discover your business.</span></a>
+            <a href="services.html#google-ads" data-page><strong>Google Ads</strong><span>Reach people who are already searching for what you offer.</span></a>
             <a href="services.html#content" data-page><strong>Content &amp; Creative Production</strong><span>Explain your value with clear content and strong visuals.</span></a>
-            <a href="services.html#youtube" data-page><strong>YouTube Marketing</strong><span>Show what your software does and build trust.</span></a>
-            <a href="services.html#website" data-page><strong>Website &amp; Conversion Optimization</strong><span>Turn traffic into demos, trials and enquiries.</span></a>
+            <a href="services.html#youtube" data-page><strong>YouTube Marketing</strong><span>Show your story in video and build trust.</span></a>
+            <a href="services.html#website" data-page><strong>Website &amp; Conversion Optimization</strong><span>Turn visitors into inquiries and customers.</span></a>
             <a href="services.html#automation" data-page><strong>Marketing &amp; AI Automation</strong><span>Save time and keep follow-up moving.</span></a>
           </div>
           <div class="mega-foot">
             <a class="link" href="services.html" data-page>View All Services <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <span class="btn-pair"><button class="btn btn-sm" data-open="consult">Book a Strategy Call</button></span>
+            <span class="btn-pair"><button class="btn btn-sm" data-open="consult">Book a Free Strategy Call</button></span>
           </div>
         </div>
       </div>
@@ -280,11 +318,10 @@
       <a href="resources.html" data-page data-nav="resources">Resources</a>
       <div class="mobile-actions">
         <button class="btn" data-open="consult">Book a Free Strategy Call</button>
-        <button class="btn btn-out" data-open="trial">Request Free Trial</button>
       </div>
     </nav>
     <div class="head-actions">
-      <button class="btn btn-accent" data-open="consult">Book a Strategy Call <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="btn btn-accent" data-open="consult">Book a Free Strategy Call <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
   </div>
 </header>
@@ -294,10 +331,10 @@
 <footer class="footer">
   <div class="wrap">
     <div class="audit">
-      <div><h3><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Free SEO audit</h3><p>See where your website could improve. Enter your address and we'll take a look.</p></div>
+      <div><h3><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Free SEO audit</h3><p>See where your website could improve. Enter your address and we'll scan it.</p></div>
       <form id="auditForm" novalidate>
         <input type="text" id="auditUrl" placeholder="yourwebsite.com" aria-label="Your website address" inputmode="url" autocomplete="url">
-        <button class="btn btn-light" type="submit">Check my site</button>
+        <button class="btn btn-light" type="submit">Check My Site</button>
       </form>
       <p class="err" id="auditErr" role="alert" hidden></p>
     </div>
@@ -354,7 +391,7 @@
 <aside class="chat" id="chat" aria-label="AI Growth Assistant">
   <div class="chat-head">
     <svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>
-    <div><strong>AI Growth Assistant</strong><small>Your marketing guide for software businesses</small></div>
+    <div><strong>AI Growth Assistant</strong><small>Your marketing guide</small></div>
     <button id="chatClose" aria-label="Close assistant"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <div class="lang" role="group" aria-label="Language">
