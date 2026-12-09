@@ -607,3 +607,11 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 
 iframe#heroVideo.on{opacity:.28}   /* demo web-page preview: keep the headline readable */
+
+/* hero card: live, auto-playing preview of the introduction video */
+.g-vid .gv-live{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;opacity:0;transition:opacity .8s ease;pointer-events:none;z-index:1;background:#0B1020}
+.g-vid.live .gv-live{opacity:1}
+.g-vid.live .g-vid-art .gv-card,.g-vid.live .g-vid-art .gv-line{opacity:0}
+.g-vid.live .g-play{z-index:3;left:auto;top:auto;right:18px;bottom:16px;margin:0;width:58px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.g-vid.live .g-play:before,.g-vid.live .g-play:after{display:none}
+.g-vid.live .g-vid-cap{z-index:3;left:0;right:0;bottom:0;padding:34px 92px 16px 22px;background:linear-gradient(transparent,rgba(5,7,15,.82))}

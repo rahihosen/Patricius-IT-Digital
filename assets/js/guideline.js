@@ -33,6 +33,28 @@
     $$('[data-anim]').forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  /* ---------- 2a. Hero card: the introduction video starts by itself (muted, looping, no controls) ---------- */
+  (function () {
+    var card = $('.g-vid[data-video-key="intro"]'), u = S.introVideoUrl || '';
+    if (!card || !u || reduced) return;
+    var art = card.querySelector('.g-vid-art'), el;
+    if (/\.(mp4|webm|ogg)(\?|$)/i.test(u)) {
+      el = document.createElement('video'); el.muted = true; el.loop = true; el.playsInline = true; el.setAttribute('muted', ''); el.src = u;
+      el.addEventListener('playing', function () { show(); }, { once: true });
+      var p = el.play(); if (p && p.catch) p.catch(function () {});
+    } else if (/\.html?(\?|$)/i.test(u)) {      // the built-in animated introduction
+      el = document.createElement('iframe'); el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); el.title = '';
+      el.src = u + (u.indexOf('?') === -1 ? '?' : '&') + 'ui=0';
+      el.addEventListener('load', function () { show(); });
+    } else return;                                // YouTube/Vimeo links: keep the poster, a click plays it with sound
+    el.className = 'gv-live';
+    function show() { card.classList.add('live'); }
+    art.appendChild(el);
+    // pause the small preview while the full video is open
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-open="video"]') && el.pause) el.pause(); });
+    if (dlg) dlg.addEventListener('close', function () { if (el.play) { var p2 = el.play(); if (p2 && p2.catch) p2.catch(function () {}); } });
+  })();
+
   /* ---------- 2. Hero preview video ---------- */
   var hv = $('#heroVideo');
   if (hv && S.introVideoPreview && !reduced) {
