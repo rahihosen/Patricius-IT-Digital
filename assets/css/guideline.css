@@ -604,3 +604,5 @@ a,button{-webkit-tap-highlight-color:transparent}
   .g-stages .gs-name{font-size:21px}
   .g-stages .gs-goals{grid-template-columns:1fr}
 }
+
+iframe#heroVideo.on{opacity:.28}   /* demo web-page preview: keep the headline readable */

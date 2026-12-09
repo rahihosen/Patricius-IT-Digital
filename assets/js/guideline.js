@@ -37,13 +37,17 @@
   var hv = $('#heroVideo');
   if (hv && S.introVideoPreview && !reduced) {
     setTimeout(function () {
+      if (/\.html?(\?|$)/i.test(S.introVideoPreview)) {   // a web-page preview (e.g. the demo) instead of an .mp4
+        var fr = document.createElement('iframe'); fr.id = 'heroVideo'; fr.tabIndex = -1; fr.setAttribute('aria-hidden', 'true'); fr.style.border = '0'; fr.style.pointerEvents = 'none';
+        fr.src = S.introVideoPreview; fr.addEventListener('load', function () { fr.classList.add('on'); }); hv.replaceWith(fr); hv = fr; return;
+      }
       hv.src = S.introVideoPreview;
       hv.addEventListener('playing', function () { hv.classList.add('on'); }, { once: true });
       var p = hv.play(); if (p && p.catch) p.catch(function () {});
     }, 3000);
     // pause the background while the full video is open
-    document.addEventListener('click', function (e) { if (e.target.closest('[data-open="video"]')) hv.pause(); });
-    if (dlg) dlg.addEventListener('close', function () { if (hv.classList.contains('on')) { var p = hv.play(); if (p && p.catch) p.catch(function () {}); } });
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-open="video"]') && hv.pause) hv.pause(); });
+    if (dlg) dlg.addEventListener('close', function () { if (hv.play && hv.classList.contains('on')) { var p = hv.play(); if (p && p.catch) p.catch(function () {}); } });
   }
 
   /* ---------- 3. Portfolio gallery ---------- */

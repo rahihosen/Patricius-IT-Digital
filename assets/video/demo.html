@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo video</title>
+<!-- DEMO ONLY: an animated placeholder so the video pop-up and hero preview can be seen.
+     Replace by setting introVideoUrl / seoVideoUrl / introVideoPreview in assets/js/config.js. -->
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,Segoe UI,Arial,sans-serif;background:#0B1020;color:#fff}
+.stage{position:relative;width:100%;height:100%;background:radial-gradient(120% 120% at 20% 10%,#2B5CFF 0%,#4C2FD6 45%,#0B1020 100%);overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5;animation:fl 9s ease-in-out infinite}
+.o1{width:38%;aspect-ratio:1;left:-8%;top:-10%;background:#22D3EE}.o2{width:34%;aspect-ratio:1;right:-6%;bottom:-12%;background:#F472B6;animation-delay:-3s}
+@keyframes fl{50%{transform:translate(6%,8%) scale(1.1)}}
+.scene{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:6%;opacity:0;animation:sc 20s infinite}
+.scene:nth-of-type(1){animation-delay:0s}.scene:nth-of-type(2){animation-delay:5s}.scene:nth-of-type(3){animation-delay:10s}.scene:nth-of-type(4){animation-delay:15s}
+@keyframes sc{0%{opacity:0;transform:translateY(4%) scale(.97)}4%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-3%) scale(1.02)}}
+.tag{font-size:clamp(9px,1.5vw,15px);letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#A5F3FC;margin-bottom:2.2%}
+h1{font-size:clamp(17px,4.4vw,48px);line-height:1.1;font-weight:800;max-width:16em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#67E8F9,#F9A8D4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{display:flex;gap:3%;margin-top:4%}
+.chip{display:grid;place-items:center;width:clamp(34px,8vw,84px);aspect-ratio:1;border-radius:22%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:clamp(15px,3.6vw,38px);animation:bob 3s ease-in-out infinite;backdrop-filter:blur(6px)}
+.chip:nth-child(2){animation-delay:.3s}.chip:nth-child(3){animation-delay:.6s}.chip:nth-child(4){animation-delay:.9s}
+@keyframes bob{50%{transform:translateY(-8%)}}
+.bars{display:flex;align-items:flex-end;gap:2.4%;height:clamp(40px,14vw,150px);margin-top:4%}
+.bars i{display:block;width:clamp(12px,3.4vw,38px);border-radius:8px 8px 0 0;background:linear-gradient(#67E8F9,#818CF8);transform-origin:bottom;animation:gr 5s ease-out infinite}
+.bars i:nth-child(1){height:30%}.bars i:nth-child(2){height:48%}.bars i:nth-child(3){height:40%}.bars i:nth-child(4){height:68%}.bars i:nth-child(5){height:88%}.bars i:nth-child(6){height:100%}
+@keyframes gr{0%{transform:scaleY(0)}40%,100%{transform:scaleY(1)}}
+.badge{position:absolute;left:3%;top:4%;font-size:clamp(8px,1.3vw,13px);font-weight:800;letter-spacing:.12em;padding:.5em .9em;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);z-index:3}
+.bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18);z-index:3}
+.bar b{display:block;height:100%;background:#67E8F9;animation:pg 20s linear infinite}
+@keyframes pg{from{width:0}to{width:100%}}
+.hide-ui .badge,.hide-ui .bar{display:none}
+@media (prefers-reduced-motion:reduce){.orb,.chip,.bars i{animation:none}}
+</style></head>
+<body>
+<div class="stage" id="st">
+  <span class="orb o1"></span><span class="orb o2"></span>
+  <span class="badge">DEMO VIDEO · PLACEHOLDER</span>
+  <section class="scene"><div class="tag">Patricius Digital</div><h1>Smart Marketing. Better Reach. <em>Real Growth.</em></h1></section>
+  <section class="scene"><div class="tag" id="t2">Step 1 · Understand</div><h1 id="h2">We learn your business, your audience and your goals.</h1><div class="row"><span class="chip">🎯</span><span class="chip">👥</span><span class="chip">💡</span></div></section>
+  <section class="scene"><div class="tag" id="t3">Step 2 · Reach</div><h1 id="h3">The right channels, the right message, the right people.</h1><div class="row"><span class="chip">🔎</span><span class="chip">📣</span><span class="chip">▶️</span><span class="chip">✉️</span></div></section>
+  <section class="scene"><div class="tag" id="t4">Step 3 · Grow</div><h1 id="h4">Clear reports. Steady progress. <em>More customers.</em></h1><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+  <div class="bar"><b></b></div>
+</div>
+<script>
+var q=new URLSearchParams(location.search),v=q.get('v')||'intro';
+if(q.get('ui')==='0')document.getElementById('st').classList.add('hide-ui');
+if(v==='seo'){
+  var s=document.querySelectorAll('.scene');
+  s[0].innerHTML='<div class="tag">SEO · AEO · GEO</div><h1>What’s the <em>difference?</em></h1>';
+  document.getElementById('t2').textContent='SEO';document.getElementById('h2').textContent='Helps people find you in Google search results.';
+  document.getElementById('t3').textContent='AEO';document.getElementById('h3').textContent='Gives clear answers to the questions customers ask.';
+  document.getElementById('t4').textContent='GEO';document.getElementById('h4').innerHTML='Helps AI tools like ChatGPT and Gemini <em>discover you.</em>';
+}
+</script>
+</body></html>
