@@ -111,6 +111,8 @@
   window.PDWork = { render: renderWork, items: items };
   var wb = $('#workBg');
   if (wb && S.teamPhoto) { wb.style.backgroundImage = 'url("' + S.teamPhoto + '")'; }
+  var sb = $('#svcBg');
+  if (sb && S.teamPhoto) { sb.style.backgroundImage = 'url("' + S.teamPhoto + '")'; sb.classList.add('on'); }
   var pw = $('#pageWork');
   if (pw) renderWork(pw, { limit: 9, empty: $('#pageWorkEmpty'), more: $('#pageWorkMore') });
   var hw = $('#homeWork');

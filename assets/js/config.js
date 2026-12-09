@@ -69,7 +69,7 @@ window.SITE = {
   },
 
   /* ---- Team photo (Why Us page, top right) - empty shows the "our journey" card instead ---- */
-  teamPhoto: "",                // e.g. "assets/img/team.jpg" (landscape, about 4:3)
+  teamPhoto: "assets/img/team.jpg", // landscape team photo (about 4:3)
 
   /* ---- Home page testimonials - the section stays hidden while this list is empty.
      Only real, approved quotes from real clients. Example:
