@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/studio.css">
 <link rel="stylesheet" href="assets/css/guideline.css">
+<link rel="stylesheet" href="assets/css/phase2.css">
 </head>
 <body data-nav="our-work" data-title="Our Work">
 <script src="assets/js/layout.js"></script>
@@ -30,6 +31,7 @@
 
     <!-- Creative work: banners, posters, social posts and videos. Add items in assets/js/data/portfolio.js -->
     <div class="g-pagework">
+      <div id="featuredProject" class="fp-page"></div>
       <div class="g-gallery" id="pageWork" aria-live="polite"></div>
       <div class="g-gallery-empty" id="pageWorkEmpty" hidden>
         <div class="ge-tiles" aria-hidden="true">
@@ -40,7 +42,7 @@
         </div>
         <h3>New campaign work is on its way.</h3>
         <p>We're adding our latest creative work here. Want to see examples now? Ask for them on a free strategy call.</p>
-        <button class="btn btn-accent" data-open="consult" data-interest="Portfolio examples">Book a Free Strategy Call</button>
+        <button class="btn btn-accent" data-open="consult" data-interest="Portfolio examples">Book a Call</button>
       </div>
       <div class="g-more"><button type="button" class="btn btn-out" id="pageWorkMore" hidden>Show more work</button></div>
     </div>
@@ -100,7 +102,7 @@
       <p>Tell us about your business and goals. We'll suggest where to start.</p>
     </div>
     <div class="actions">
-      <button class="btn" data-open="consult">Book a Free Strategy Call</button>
+      <button class="btn" data-open="consult">Book a Call</button>
       <button class="btn btn-out" data-open="trial">Request Free Trial</button>
     </div>
   </div>
@@ -160,7 +162,7 @@
           '<ol class="cs-steps">' + parts.map(function (p, i) {
             return '<li><span class="cs-n">' + (i + 1) + '</span><div><h3>' + PD.esc(p[0]) + '</h3><p>' + PD.esc(p[1]) + '</p></div></li>';
           }).join('') + '</ol>' +
-          '<p class="note">' + PD.esc(d.note) + '</p><div class="actions"><button class="btn" data-open="consult" data-interest="' + PD.esc(d.title) + '">Book a Free Strategy Call</button>' +
+          '<p class="note">' + PD.esc(d.note) + '</p><div class="actions"><button class="btn" data-open="consult" data-interest="' + PD.esc(d.title) + '">Book a Call</button>' +
           '<button class="btn btn-out" data-close>Back to our work</button></div>');
       }
     });
@@ -168,5 +170,6 @@
 </script>
 <script src="assets/js/data/portfolio.js"></script>
 <script src="assets/js/guideline.js"></script>
+<script src="assets/js/phase2.js"></script>
 </body>
 </html>

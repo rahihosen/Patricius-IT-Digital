@@ -29,7 +29,7 @@ window.SITE = {
   /* ---- Media ----
      The introduction video is assets/video/intro.html (72-second motion graphic with captions); the SEO video is still a demo placeholder (assets/video/demo.html). Replace each with the real video link / .mp4, or empty "" to remove. */
   introVideoUrl: "assets/video/intro.html",            // FULL intro video (plays with sound in a pop-up). YouTube/Vimeo EMBED link or a .mp4 file, e.g. "https://www.youtube.com/embed/XXXX"
-  introVideoPreview: "",        // short muted loop that fades in behind the home page hero after 3 seconds. A .mp4 file, e.g. "assets/video/hero-preview.mp4"
+  introVideoPreview: "assets/video/intro.html?bg=1",   // muted background behind the home page hero. The built-in animation, or a .mp4 file, e.g. "assets/video/hero-preview.mp4"
   seoVideoUrl: "assets/video/demo.html?v=seo",              // "SEO, AEO & GEO - What's the Difference?" (60-90 seconds). Same formats as introVideoUrl. Used on Home and the SEO service
 
   /* ---- Forms ---- */
@@ -37,21 +37,18 @@ window.SITE = {
     endpoint: ""                // URL that receives the form (JSON POST). Empty = preview mode, nothing is sent.
   },
 
-  /* ---- Free SEO audit (footer box + "Check my site" buttons) ----
-     endpoint: your backend. It receives { url } (POST, JSON) and returns the report JSON described in README.txt.
-               Keep the Google PageSpeed key on that backend.
-     psiKey:   OPTIONAL. A Google PageSpeed Insights API key restricted to this website's address. Lets the browser run the
-               Lighthouse checks directly when there is no backend. Leave both empty = the tool asks for the visitor's details instead. */
-  audit: {
-    endpoint: "",
-    psiKey: ""
-  },
+  /* ---- Free SEO audit ----
+     A manual request: the visitor leaves an email or WhatsApp number and a website / Facebook page link.
+     It is sent to forms.endpoint above as { type: "audit-request", contact, contactType, link, page }.
+     The team reviews the link by hand. Until forms.endpoint is set the form says it could not send. */
 
   /* ---- Pages ----
      Pages that exist. Links to any page not listed here show a
      "coming soon" message instead of a broken page.
      Add each page name here as we build it. */
-  pagesBuilt: ["index.html", "services.html", "why-us.html", "our-work.html", "pricing.html",
+  pagesBuilt: ["index.html", "services.html", "social-media-marketing.html", "google-ads.html", "youtube-marketing.html",
+               "seo-aeo-geo.html", "content-creative-production.html", "website-conversion-optimization.html",
+               "marketing-ai-automation.html", "factorkpi.html", "why-us.html", "our-work.html", "pricing.html",
                "resources.html", "contact.html", "privacy.html", "terms.html"],
 
   /* ---- Prices ---- */
@@ -70,6 +67,11 @@ window.SITE = {
 
   /* ---- Team photo (Why Us page, top right) - empty shows the "our journey" card instead ---- */
   teamPhoto: "assets/img/team.jpg", // landscape team photo (about 4:3)
+
+  /* ---- Home page "Be seen. Be found. Be chosen." cards: pick any four service ids ----
+     social, google-ads, youtube, search, content, website, automation.
+     A design selection, not a ranking of customer demand. */
+  featuredServices: ["search", "social", "google-ads", "content"],
 
   /* ---- Home page testimonials - the section stays hidden while this list is empty.
      Only real, approved quotes from real clients. Example:

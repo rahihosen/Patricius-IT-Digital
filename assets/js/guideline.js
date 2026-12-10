@@ -5,7 +5,7 @@
    3. Portfolio gallery (Home "Our work", Our Work page)
    4. 90-day process: scroll-driven colour change and points
    5. Pop-up (30 seconds or 50% scroll, once per visit)
-   6. Free SEO audit (validation, scan, report, lead capture)
+   6. Free SEO audit (manual request: two fields, then a thank-you)
    ============================================================ */
 (function () {
   'use strict';
@@ -66,7 +66,7 @@
       hv.src = S.introVideoPreview;
       hv.addEventListener('playing', function () { hv.classList.add('on'); }, { once: true });
       var p = hv.play(); if (p && p.catch) p.catch(function () {});
-    }, 3000);
+    }, 700);
     // pause the background while the full video is open
     document.addEventListener('click', function (e) { if (e.target.closest('[data-open="video"]') && hv.pause) hv.pause(); });
     if (dlg) dlg.addEventListener('close', function () { if (hv.play && hv.classList.contains('on')) { var p = hv.play(); if (p && p.catch) p.catch(function () {}); } });
@@ -108,7 +108,7 @@
       open(list[Number(b.getAttribute('data-i'))]);
     };
   }
-  window.PDWork = { render: renderWork, items: items };
+  window.PDWork = { render: renderWork, items: items, open: open };
   var wb = $('#workBg');
   if (wb && S.teamPhoto) { wb.style.backgroundImage = 'url("' + S.teamPhoto + '")'; }
   var sb = $('#svcBg');
@@ -218,164 +218,48 @@
     }, { passive: true });
   })();
 
-  /* ---------- 6. Free SEO audit ---------- */
-  var A = S.audit || {};
-  function normalise(raw) {
-    var v = String(raw || '').trim();
-    if (!v) return { err: 'Enter your website address, like yourwebsite.com' };
-    if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
-    var u;
-    try { u = new URL(v); } catch (e) { return { err: 'That does not look like a website address. Try yourwebsite.com' }; }
-    var h = u.hostname.toLowerCase();
-    var priv = h === 'localhost' || /\.(local|internal|localhost|test|example|invalid)$/.test(h) || !/\./.test(h) ||
-      /^(\d{1,3}\.){3}\d{1,3}$/.test(h) || h.indexOf(':') !== -1 || h.charAt(0) === '[';
-    if (priv) return { err: 'Please enter a public website address (not localhost or an IP address).' };
-    if (u.username || u.password) return { err: 'Please enter the address without a username or password.' };
-    return { url: u.origin + (u.pathname === '/' ? '/' : u.pathname) + u.search };
-  }
-  function scoreRing(label, val) {
-    var n = (val === null || val === undefined) ? null : Math.round(val);
-    var cls = n === null ? 'na' : n >= 90 ? 'good' : n >= 50 ? 'mid' : 'bad';
-    return '<div class="au-score ' + cls + '" style="--v:' + (n === null ? 0 : n) + '"><span class="au-ring"><b>' + (n === null ? '–' : n) + '</b></span><small>' + esc(label) + '</small></div>';
-  }
-  function rows(list) {
-    if (!list || !list.length) return '<p class="au-none">Not tested.</p>';
-    return '<ul class="au-rows">' + list.map(function (r) {
-      var s = r.status || 'na';
-      var ic = s === 'pass' ? 'check' : s === 'na' ? 'info' : 'ban';
-      return '<li class="' + esc(s) + '"><span class="au-dot">' + I(ic) + '</span><span><b>' + esc(r.label) + '</b>' + (r.detail ? '<small>' + esc(r.detail) + '</small>' : '') + '</span></li>';
-    }).join('') + '</ul>';
-  }
-  function plain(t) { return String(t || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, ''); }
-
-  /* Google PageSpeed Insights (Lighthouse) response -> the report shape used below */
-  function fromPSI(j, url) {
-    var lr = j.lighthouseResult || {}, cat = lr.categories || {}, au = lr.audits || {};
-    function sc(k) { return cat[k] && cat[k].score !== null && cat[k].score !== undefined ? cat[k].score * 100 : null; }
-    function st(id) { var a = au[id]; if (!a) return 'na'; if (a.scoreDisplayMode === 'notApplicable' || a.scoreDisplayMode === 'manual' || a.score === null || a.score === undefined) return 'na'; return a.score >= 0.9 ? 'pass' : a.score >= 0.5 ? 'warn' : 'fail'; }
-    function row(label, id, passText) { var a = au[id]; if (!a) return null; var s = st(id); return { label: label, status: s, detail: s === 'pass' ? passText : plain(a.displayValue || a.title || '') }; }
-    function num(id) { return au[id] && au[id].displayValue ? au[id].displayValue : null; }
-    var rec = [];
-    ['seo', 'performance', 'accessibility', 'best-practices'].forEach(function (c) {
-      ((cat[c] || {}).auditRefs || []).forEach(function (ref) {
-        var a = au[ref.id];
-        if (!a || a.scoreDisplayMode === 'notApplicable' || a.scoreDisplayMode === 'informative' || a.scoreDisplayMode === 'manual' || a.score === null || a.score >= 0.9) return;
-        rec.push({ w: (ref.weight || 0) + (c === 'seo' ? 2 : 0) + (a.score < 0.5 ? 1 : 0), priority: a.score < 0.5 ? 'High' : 'Medium', title: a.title, detail: plain(a.description).split('. ')[0].slice(0, 220) });
-      });
-    });
-    rec.sort(function (x, y) { return y.w - x.w; });
-    return {
-      url: url, finalUrl: lr.finalDisplayedUrl || lr.finalUrl || url, scope: 'This page only, tested for mobile on a simulated mid-range phone connection.',
-      scores: { overall: null, performance: sc('performance'), accessibility: sc('accessibility'), seo: sc('seo'), bestPractices: sc('best-practices') },
-      mobile: [row('Has a mobile viewport', 'viewport', 'The page is set up for mobile screens.'), row('Text is readable on mobile', 'font-size', 'Text sizes are readable.'), row('Tap targets are big enough', 'tap-targets', 'Buttons and links are easy to tap.')].filter(Boolean),
-      speed: [['Largest content shown', num('largest-contentful-paint')], ['First content shown', num('first-contentful-paint')], ['Speed Index', num('speed-index')], ['Total blocking time', num('total-blocking-time')], ['Layout shift', num('cumulative-layout-shift')]].filter(function (x) { return x[1]; }),
-      onPage: [row('Page title', 'document-title', 'The page has a title.'), row('Meta description', 'meta-description', 'The page has a meta description.'), row('Headings are in order', 'heading-order', 'Headings follow a clear order.'), row('Links have descriptive text', 'link-text', 'Link text is descriptive.'), row('Images have alt text', 'image-alt', 'Images have alt text.')].filter(Boolean),
-      technical: [row('Search engines can index the page', 'is-crawlable', 'The page can be indexed.'), row('Page loads successfully', 'http-status-code', 'The page returns a success status.'), row('robots.txt is valid', 'robots-txt', 'robots.txt looks fine.'), row('Canonical link', 'canonical', 'A valid canonical link is set.'), row('Links can be followed', 'crawlable-anchors', 'Links are crawlable.')].filter(Boolean),
-      https: row('Uses HTTPS', 'is-on-https', 'The page is served securely over HTTPS.'),
-      recommendations: rec.slice(0, 6),
-      notTested: ['Broken links across the site (only this page was scanned)', 'Sitemap check', 'Keyword rankings and backlinks', 'Visibility in AI answers (ChatGPT, Gemini, Perplexity)']
-    };
-  }
-  function reportHTML(r) {
-    var sc = r.scores || {};
-    var vals = [sc.performance, sc.accessibility, sc.seo, sc.bestPractices].filter(function (x) { return typeof x === 'number'; });
-    var overall = typeof sc.overall === 'number' ? sc.overall : (vals.length === 4 ? vals.reduce(function (a, b) { return a + b; }, 0) / 4 : null);
-    var h = '<span class="label">Free SEO audit</span><h2 id="dlgTitle">Results for <em>' + esc((r.finalUrl || r.url || '').replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</em></h2>';
-    h += '<p class="au-scope">' + esc(r.scope || 'Page-level results for the address you entered.') + ' Scores are Google Lighthouse scores out of 100; Overall is the average of the four. They are estimates, not guarantees.</p>';
-    h += '<div class="au-scores">' + scoreRing('Overall', overall) + scoreRing('Performance', sc.performance) + scoreRing('SEO', sc.seo) + scoreRing('Accessibility', sc.accessibility) + scoreRing('Best practices', sc.bestPractices) + '</div>';
-    h += '<div class="au-grid">';
-    h += '<section><h3>' + I('mobile') + 'Mobile friendliness</h3>' + rows(r.mobile) + '</section>';
-    h += '<section><h3>' + I('bolt') + 'Load speed</h3>' + ((r.speed && r.speed.length) ? '<ul class="au-kv">' + r.speed.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></li>'; }).join('') + '</ul>' : '<p class="au-none">Not tested.</p>') + '</section>';
-    h += '<section><h3>' + I('search') + 'On-page SEO</h3>' + rows(r.onPage) + '</section>';
-    h += '<section><h3>' + I('gear') + 'Technical SEO</h3>' + rows(r.technical.concat(r.https ? [r.https] : [])) + '</section>';
-    h += '</div>';
-    if (r.recommendations && r.recommendations.length) {
-      h += '<h3 class="au-h">What to fix first</h3><ol class="au-rec">' + r.recommendations.map(function (x) { return '<li><span class="au-pri ' + esc((x.priority || '').toLowerCase()) + '">' + esc(x.priority || '') + '</span><span><b>' + esc(x.title) + '</b>' + (x.detail ? '<small>' + esc(x.detail) + '</small>' : '') + '</span></li>'; }).join('') + '</ol>';
-    }
-    if (r.notTested && r.notTested.length) h += '<div class="au-nt"><b>Not tested in this scan</b><ul>' + r.notTested.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
-    h += leadForm('audit-report', r.url || r.finalUrl, 'Want the detailed report?', 'Leave your details and we’ll send a detailed report with the next steps. You can also book a free strategy call.', 'Send me the detailed report');
-    return h;
-  }
-  function leadForm(kind, url, title, text, button) {
-    return '<form class="au-lead" novalidate data-kind="' + esc(kind) + '" data-url="' + esc(url || '') + '">' +
-      '<h3>' + esc(title) + '</h3><p>' + esc(text) + '</p>' +
-      '<div class="two"><div><label for="au-n">Your name *</label><input class="field" id="au-n" name="name" autocomplete="name" required></div>' +
-      '<div><label for="au-e">Work email *</label><input class="field" id="au-e" name="email" type="email" autocomplete="email" required></div></div>' +
-      (url ? '' : '<label for="au-u">Your website *</label><input class="field" id="au-u" name="website" inputmode="url" placeholder="yourwebsite.com" required>') +
-      '<label class="check"><input type="checkbox" name="consent"><span>I agree to be contacted about this request. See our <a href="privacy.html" data-page>Privacy Policy</a>.</span></label>' +
-      '<p class="err" role="alert" hidden></p>' +
-      '<div class="actions"><button class="btn btn-accent" type="submit">' + esc(button) + '</button><button class="btn btn-out" type="button" data-open="consult" data-interest="Free SEO audit follow-up">Book a Free Strategy Call</button></div></form>';
-  }
-  function bindLead(root) {
-    var f = $('.au-lead', root); if (!f) return;
+  /* ---------- 6. Free SEO audit: a request that the team reviews by hand ----------
+     Two fields only. Sent to config.js forms.endpoint (your lead inbox / notification).
+     The thank-you pop-up appears only after that address accepts the request. */
+  var isEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+  var isPhone = function (v) { return /^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 8 && v.replace(/\D/g, '').length <= 15; };
+  var isLink = function (v) { return /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}([\/?#]\S*)?$/i.test(v); };
+  function askAudit() {
+    P.openDialog(
+      '<span class="label">Free SEO audit</span><h2 id="dlgTitle">How visible is your business <em>online?</em></h2>' +
+      '<p>Let our team find out for you.</p>' +
+      '<form class="form au-form" novalidate>' +
+        '<label for="au-contact">Email or WhatsApp number</label><input class="field" id="au-contact" name="contact" autocomplete="email" placeholder="How can we reach you?" required>' +
+        '<label for="au-link">Website or Facebook page link</label><input class="field" id="au-link" name="link" inputmode="url" autocomplete="url" placeholder="Paste your link here" required>' +
+        '<p class="err" role="alert" hidden></p>' +
+        '<button class="btn btn-accent btn-lg" type="submit">Request My Free Audit</button>' +
+        '<p class="note">We use these details only to send your audit. See our <a href="privacy.html" data-page>Privacy Policy</a>.</p>' +
+      '</form>');
+    var f = $('.au-form', dlg), btn = $('button[type="submit"]', f), err = $('.err', f), busy = false;
+    function fail(msg) { busy = false; btn.disabled = false; btn.textContent = 'Request My Free Audit'; err.hidden = false; err.textContent = msg; }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var err = $('.err', f), d = {};
-      new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
-      if (!d.name || !/^\S+@\S+\.\S+$/.test(d.email || '')) { err.hidden = false; err.textContent = 'Please enter your name and a valid email.'; return; }
-      var site = f.getAttribute('data-url') || d.website;
-      var chk = normalise(site);
-      if (chk.err) { err.hidden = false; err.textContent = chk.err; return; }
-      if (!f.elements.consent.checked) { err.hidden = false; err.textContent = 'Please tick the box to agree to be contacted.'; return; }
-      err.hidden = true;
-      var payload = { type: f.getAttribute('data-kind'), name: d.name, email: d.email, website: chk.url, page: location.pathname.split('/').pop() || 'index.html' };
-      var done = function (sent) {
-        P.openDialog('<div class="thanks"><div class="tick">' + I('check') + '</div><h2 id="dlgTitle">Thank <em>you!</em></h2><p>We’ve got your request. Our team will review your website and get back to you.</p>' +
-          (sent ? '' : '<p class="note">Preview mode: the form is not connected yet, so nothing was sent. Set the form address in <code>config.js</code>.</p>') +
-          '<div class="actions" style="justify-content:center"><button class="btn" data-close>Close</button></div></div>');
-      };
+      if (busy) return;
+      var contact = f.elements.contact.value.trim(), link = f.elements.link.value.trim();
+      var byEmail = isEmail(contact);
+      if (!byEmail && !isPhone(contact)) { fail('Enter a valid email address or WhatsApp number.'); f.elements.contact.focus(); return; }
+      if (!isLink(link)) { fail('Paste your website or Facebook page link, like yourbusiness.com or facebook.com/yourpage.'); f.elements.link.focus(); return; }
       var ep = S.forms && S.forms.endpoint;
-      if (!ep) { done(false); return; }
-      fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-        .then(function (r) { if (!r.ok) throw new Error(); done(true); })
-        .catch(function () { err.hidden = false; err.textContent = 'Sorry, something went wrong. Please try again or message us on WhatsApp.'; });
+      if (!ep) { fail('Sorry, we couldn’t send your request: this form is not connected yet. Please try again later.'); return; }
+      busy = true; err.hidden = true; btn.disabled = true; btn.textContent = 'Sending…';
+      var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 20000);
+      fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
+        body: JSON.stringify({ type: 'audit-request', contact: contact, contactType: byEmail ? 'email' : 'whatsapp', link: link, page: location.pathname.split('/').pop() || 'index.html' }) })
+        .then(function (r) {
+          clearTimeout(to);
+          if (!r.ok) throw new Error();
+          P.openDialog('<div class="thanks"><div class="tick">' + I('check') + '</div><h2 id="dlgTitle">Thank <em>you!</em></h2>' +
+            '<p>We’ve received your request. Our team will review your online presence and reach out to you shortly with your audit results.</p>' +
+            '<div class="actions" style="justify-content:center"><button class="btn btn-accent" data-close>Continue Exploring</button></div></div>');
+        })
+        .catch(function () { clearTimeout(to); fail('Sorry, something went wrong. Your details are still here, so please try again.'); });
     });
   }
-  function loading(url) {
-    return '<span class="label">Free SEO audit</span><h2 id="dlgTitle">Checking <em>' + esc(url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</em></h2>' +
-      '<div class="au-load" role="status" aria-live="polite"><span class="au-spin" aria-hidden="true"></span><p id="auStep">Loading your page…</p><small>This usually takes 20 to 40 seconds. Please keep this window open.</small></div>';
-  }
-  function failure(msg, url) {
-    return '<span class="label">Free SEO audit</span><h2 id="dlgTitle">We couldn’t finish <em>the scan.</em></h2><p>' + esc(msg) + '</p>' +
-      '<div class="actions"><button class="btn btn-accent" type="button" id="auRetry">Try again</button><button class="btn btn-out" data-close>Close</button></div>' +
-      leadForm('audit-request', url, 'Prefer a manual review?', 'Leave your details and our team will review your website by hand.', 'Request a manual review');
-  }
-  function run(url) {
-    P.openDialog(loading(url), true);
-    var steps = ['Loading your page…', 'Checking mobile friendliness…', 'Measuring load speed…', 'Reviewing titles, descriptions and headings…', 'Checking technical SEO…'], n = 0;
-    var timer = setInterval(function () { var el = $('#auStep'); if (!el) { clearInterval(timer); return; } n = Math.min(n + 1, steps.length - 1); el.textContent = steps[n]; }, 6500);
-    function end() { clearInterval(timer); }
-    function show(html) { end(); P.openDialog(html, true); bindLead(dlg); }
-    function fail(msg) { show(failure(msg, url)); var b = $('#auRetry'); if (b) b.onclick = function () { run(url); }; }
-    var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 90000);
-    var req;
-    if (A.endpoint) req = fetch(A.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: url }), signal: ctl.signal }).then(function (r) { if (!r.ok) throw new Error('backend'); return r.json(); });
-    else if (A.psiKey) req = fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&category=accessibility&category=seo&category=best-practices&url=' + encodeURIComponent(url) + '&key=' + encodeURIComponent(A.psiKey), { signal: ctl.signal })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.error) { var e = new Error((j.error && j.error.message) || 'psi'); e.psi = true; throw e; } return fromPSI(j, url); }); });
-    else {
-      end(); clearTimeout(to);
-      P.openDialog('<span class="label">Free SEO audit</span><h2 id="dlgTitle">Let’s review <em>' + esc(url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</em></h2>' +
-        '<p>The instant scan is not switched on yet. Leave your details and our team will review your website and send you the results.</p>' + leadForm('audit-request', url, 'Request your free review', 'No commitment. We’ll check your search visibility and suggest where to improve.', 'Request my free review'), true);
-      bindLead(dlg); return;
-    }
-    req.then(function (r) { clearTimeout(to); if (!r || !r.scores) throw new Error('shape'); show(reportHTML(r)); })
-      .catch(function (e) {
-        clearTimeout(to);
-        fail(e && e.name === 'AbortError' ? 'The scan took too long. The website may be slow or blocking automated checks.' :
-          e && e.psi ? 'Google could not test that address. Check that the website is public and online, then try again.' : 'Something went wrong while scanning. Please try again in a moment.');
-      });
-  }
-  function ask(prefill, msg) {
-    P.openDialog('<span class="label">Free SEO audit</span><h2 id="dlgTitle">Check your <em>website.</em></h2><p>Enter your website address and we’ll scan the page for search, speed and mobile issues.</p>' +
-      '<form class="au-ask" novalidate><label for="au-site" class="sr-label">Website address</label><input class="field" id="au-site" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" value="' + esc(prefill || '') + '">' +
-      '<p class="err" role="alert"' + (msg ? '' : ' hidden') + '>' + esc(msg || '') + '</p><button class="btn btn-accent" type="submit">Check My Site</button></form>');
-    $('.au-ask', dlg).addEventListener('submit', function (e) { e.preventDefault(); start($('#au-site').value); });
-  }
-  function start(raw) {
-    var r = normalise(raw);
-    if (r.err) { ask(raw, r.err); return; }
-    run(r.url);
-  }
-  window.PDAudit = { start: start, open: function () { ask(''); }, _fromPSI: fromPSI, _normalise: normalise, _report: reportHTML };
-  document.addEventListener('click', function (e) { if (e.target.closest('[data-audit]')) { e.preventDefault(); ask(''); } });
+  window.PDAudit = { open: askAudit };
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-audit]')) { e.preventDefault(); askAudit(); } });
 })();

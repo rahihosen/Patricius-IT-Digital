@@ -301,17 +301,17 @@
         <div class="mega" id="mega">
           <h4>Explore our services</h4>
           <div class="mega-grid">
-            <a href="services.html#social" data-page><strong>Social Media Marketing</strong><span>Reach the right people where they already spend time.</span></a>
-            <a href="services.html#search" data-page><strong>SEO, AEO &amp; GEO</strong><span>Help people and AI tools discover your business.</span></a>
-            <a href="services.html#google-ads" data-page><strong>Google Ads</strong><span>Reach people who are already searching for what you offer.</span></a>
-            <a href="services.html#content" data-page><strong>Content &amp; Creative Production</strong><span>Explain your value with clear content and strong visuals.</span></a>
-            <a href="services.html#youtube" data-page><strong>YouTube Marketing</strong><span>Show your story in video and build trust.</span></a>
-            <a href="services.html#website" data-page><strong>Website &amp; Conversion Optimization</strong><span>Turn visitors into inquiries and customers.</span></a>
-            <a href="services.html#automation" data-page><strong>Marketing &amp; AI Automation</strong><span>Save time and keep follow-up moving.</span></a>
+            <a href="social-media-marketing.html" data-page><strong>Social Media Marketing</strong><span>Reach the right people where they already spend time.</span></a>
+            <a href="seo-aeo-geo.html" data-page><strong>SEO, AEO &amp; GEO</strong><span>Help people and AI tools discover your business.</span></a>
+            <a href="google-ads.html" data-page><strong>Google Ads</strong><span>Reach people who are already searching for what you offer.</span></a>
+            <a href="content-creative-production.html" data-page><strong>Content &amp; Creative Production</strong><span>Explain your value with clear content and strong visuals.</span></a>
+            <a href="youtube-marketing.html" data-page><strong>YouTube Marketing</strong><span>Show your story in video and build trust.</span></a>
+            <a href="website-conversion-optimization.html" data-page><strong>Website &amp; Conversion Optimization</strong><span>Turn visitors into inquiries and customers.</span></a>
+            <a href="marketing-ai-automation.html" data-page><strong>Marketing &amp; AI Automation</strong><span>Save time and keep follow-up moving.</span></a>
           </div>
           <div class="mega-foot">
             <a class="link" href="services.html" data-page>View All Services <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <span class="btn-pair"><button class="btn btn-sm" data-open="consult">Book a Free Strategy Call</button></span>
+            <span class="btn-pair"><button class="btn btn-sm" data-open="consult">Book a Call</button></span>
           </div>
         </div>
       </div>
@@ -320,11 +320,11 @@
       <a href="pricing.html" data-page data-nav="pricing">Pricing</a>
       <a href="resources.html" data-page data-nav="resources">Resources</a>
       <div class="mobile-actions">
-        <button class="btn" data-open="consult">Book a Free Strategy Call</button>
+        <button class="btn" data-open="consult"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Let’s Talk</button>
       </div>
     </nav>
     <div class="head-actions">
-      <button class="btn btn-accent" data-open="consult">Book a Free Strategy Call <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="btn btn-accent btn-talk" data-open="consult"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Let’s Talk</button>
     </div>
   </div>
 </header>
@@ -333,13 +333,9 @@
   var FOOTER = `<!-- ===================== FOOTER ===================== -->
 <footer class="footer">
   <div class="wrap">
-    <div class="audit">
-      <div><h3><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Free SEO audit</h3><p>See where your website could improve. Enter your address and we'll scan it.</p></div>
-      <form id="auditForm" novalidate>
-        <input type="text" id="auditUrl" placeholder="yourwebsite.com" aria-label="Your website address" inputmode="url" autocomplete="url">
-        <button class="btn btn-light" type="submit">Check My Site</button>
-      </form>
-      <p class="err" id="auditErr" role="alert" hidden></p>
+    <div class="audit audit-hook">
+      <div><h3><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>How visible is your business online?</h3><p>Let our team find out for you.</p></div>
+      <button class="btn btn-light" type="button" data-audit>Get My Free Audit <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
     <div class="footergrid">
       <div>
@@ -350,13 +346,13 @@
       <div>
         <h4>Services</h4>
         <ul>
-          <li><a href="services.html#social" data-page>Social Media Marketing</a></li>
-          <li><a href="services.html#google-ads" data-page>Google Ads</a></li>
-          <li><a href="services.html#youtube" data-page>YouTube Marketing</a></li>
-          <li><a href="services.html#search" data-page>SEO, AEO &amp; GEO</a></li>
-          <li><a href="services.html#content" data-page>Content &amp; Creative Production</a></li>
-          <li><a href="services.html#website" data-page>Website &amp; Conversion Optimization</a></li>
-          <li><a href="services.html#automation" data-page>Marketing &amp; AI Automation</a></li>
+          <li><a href="social-media-marketing.html" data-page>Social Media Marketing</a></li>
+          <li><a href="google-ads.html" data-page>Google Ads</a></li>
+          <li><a href="youtube-marketing.html" data-page>YouTube Marketing</a></li>
+          <li><a href="seo-aeo-geo.html" data-page>SEO, AEO &amp; GEO</a></li>
+          <li><a href="content-creative-production.html" data-page>Content &amp; Creative Production</a></li>
+          <li><a href="website-conversion-optimization.html" data-page>Website &amp; Conversion Optimization</a></li>
+          <li><a href="marketing-ai-automation.html" data-page>Marketing &amp; AI Automation</a></li>
         </ul>
       </div>
       <div>
@@ -374,7 +370,7 @@
         <ul class="contact-lines" id="contactLines">
           <li><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg><a href="#" data-whatsapp>Talk to our team on WhatsApp</a></li>
         </ul>
-        <div class="foot-cta"><button class="btn btn-sm" data-open="consult">Book a free strategy call</button></div>
+        <div class="foot-cta"><button class="btn btn-sm" data-open="consult">Book a Call</button></div>
       </div>
     </div>
     <div class="footbottom">
