@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why Us</title>
-<meta name="description" content="Great products need great marketing. Why SaaS and B2B brands grow with Patricius Digital.">
+<meta name="description" content="Good marketing starts with understanding your business. See the technology businesses and industries Patricius Digital has worked with.">
 <meta name="robots" content="noindex,nofollow">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,135 +16,286 @@
 <link rel="stylesheet" href="assets/css/studio.css">
 <link rel="stylesheet" href="assets/css/guideline.css">
 <link rel="stylesheet" href="assets/css/phase2.css">
+<link rel="stylesheet" href="assets/css/work.css">
 </head>
 <body data-nav="why-us" data-title="Why Us">
 <script src="assets/js/layout.js"></script>
 
 <main id="main" tabindex="-1">
 
-<!-- ===================== OUR STORY ===================== -->
-<section class="page-hero" id="top">
+<!-- Wording: "Why Us page full website wording" (client document). Parts that still need a confirmed
+     fact are left out; logos, quotes and screenshots appear once added in assets/js/data/experience.js -->
+
+<!-- ===================== 01 HERO ===================== -->
+<section class="page-hero wu-hero" id="top">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a><span class="sep">/</span><span aria-current="page">Why Us</span></nav>
-    <div class="split">
+    <div class="wu-hero-grid">
       <div>
-        <div class="label">Our story</div>
-        <h1>Great products need <em>great marketing.</em></h1>
-        <p>Getting noticed, reaching the right audience and turning interest into customers is still a challenge for every business.</p>
-        <p>Our team brings real software experience through Patricius IT and our own product FactorKPI. That helps us understand products, buyers and what makes a message clear.</p>
-        <p>That's why we created <span data-site="name"></span>: to help SaaS and B2B brands get visibility, attract the right customers and grow steadily.</p>
-        <p class="pullquote">You've built something great.<br>Let's make sure people know about it.</p>
-        <div class="actions">
-          <button class="btn" data-open="consult">Book a Call</button>
-          <a class="link" href="our-work.html">See our work <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="label">Why work with us</div>
+        <h1>Good marketing starts with <em class="wu-grad">understanding your business.</em></h1>
+        <p class="lead">From factory performance software and enterprise e-invoicing in Malaysia to quality management systems and online travel booking, we've worked closely with technology businesses across seven countries. So when we market yours, we already speak your language.</p>
+        <ul class="wu-checks">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>We understand what you build</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>We know who you build it for</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>We bring the right experts to the table</li>
+        </ul>
+      </div>
+      <div class="wu-panel" data-tabs>
+        <h2>What does your business do?</h2>
+        <div class="wu-chips" role="tablist" aria-label="What does your business do?">
+          <button type="button" role="tab" id="wt-mfg" aria-controls="wp-mfg" aria-selected="true">Manufacturing</button>
+          <button type="button" role="tab" id="wt-fin" aria-controls="wp-fin" aria-selected="false" tabindex="-1">Fintech</button>
+          <button type="button" role="tab" id="wt-qms" aria-controls="wp-qms" aria-selected="false" tabindex="-1">Quality &amp; compliance</button>
+          <button type="button" role="tab" id="wt-trv" aria-controls="wp-trv" aria-selected="false" tabindex="-1">Travel</button>
+          <button type="button" role="tab" id="wt-else" aria-controls="wp-else" aria-selected="false" tabindex="-1">Something else</button>
+        </div>
+        <div class="wu-view" role="tabpanel" id="wp-mfg" aria-labelledby="wt-mfg">
+          <div class="wu-stack" data-stack="mfg"><span class="s1"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Product banners</span><span class="s2"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Social posts</span><span class="s3"><svg class="ic" aria-hidden="true"><use href="#i-clapper"/></svg>Promo video</span></div>
+          <p class="wu-kicker">We've been here before</p>
+          <p class="wu-head">FactorKPI · workforce performance software</p>
+          <p>We created its product banners, social posts and promotional video content.</p>
+          <a href="#projects" data-project-tab="factorkpi">See this project <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="wu-view" role="tabpanel" id="wp-fin" aria-labelledby="wt-fin" hidden>
+          <div class="wu-stack" data-stack="fin"><span class="s1"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>E-invoicing</span><span class="s2"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Compliance</span><span class="s3"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Tax rules</span></div>
+          <p class="wu-kicker">We've been here before</p>
+          <p class="wu-head">E-Invoicing · Malaysia</p>
+          <p>Enterprise e-invoicing for businesses in Malaysia, built around tax rules and compliance.</p>
+          <a href="#projects" data-project-tab="einvoicing">See this project <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="wu-view" role="tabpanel" id="wp-qms" aria-labelledby="wt-qms" hidden>
+          <div class="wu-stack" data-stack="qms"><span class="s1"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg>Workflows</span><span class="s2"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg>Audits</span><span class="s3"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Reporting</span></div>
+          <p class="wu-kicker">We've been here before</p>
+          <p class="wu-head">Quality Management System</p>
+          <p>Software for enterprise quality workflows, audits and reporting.</p>
+          <a href="#projects" data-project-tab="qms">See this project <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="wu-view" role="tabpanel" id="wp-trv" aria-labelledby="wt-trv" hidden>
+          <div class="wu-stack" data-stack="trv"><span class="s1"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Search</span><span class="s2"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Booking</span><span class="s3"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Ticketing</span></div>
+          <p class="wu-kicker">We've been here before</p>
+          <p class="wu-head">Travelion</p>
+          <p>An online travel booking and ticketing platform.</p>
+          <a href="#projects" data-project-tab="travelion">See this project <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="wu-view" role="tabpanel" id="wp-else" aria-labelledby="wt-else" hidden>
+          <div class="wu-stack" data-stack="else"><span class="s1"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>Healthcare</span><span class="s2"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Restaurants &amp; retail</span><span class="s3"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Enterprise</span></div>
+          <p class="wu-kicker">We've worked across many industries</p>
+          <p class="wu-head">Many industries</p>
+          <p>Healthcare, restaurants, retail, enterprise systems and more.</p>
+          <a href="#industries">See where we've worked <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <!-- Our journey. To show a team photo here instead, set teamPhoto in config.js -->
-      <div class="journey" id="journey">
-        <div class="journey-h">The foundation behind our work</div>
-        <ol>
-          <li>
-            <span class="j-ic"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span>
-            <div><small>Where we started</small><h3>Patricius IT</h3><p>Our IT company, delivering custom software across industries, including business systems such as POS and QMS.</p></div>
-          </li>
-          <li>
-            <span class="j-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>
-            <div><small>Our own product</small><h3>FactorKPI</h3><p>Our SaaS product for workforce and KPI management, used by industrial and project-based teams.</p></div>
-          </li>
-          <li class="now">
-            <span class="j-ic"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg></span>
-            <div><small>Today</small><h3 data-site="name"></h3><p>Marketing for SaaS and B2B brands, supported by the software experience of Patricius IT and FactorKPI.</p></div>
-          </li>
-        </ol>
-      </div>
     </div>
+    <div class="wu-strip" id="logoStrip" hidden><p>Some of the businesses we've worked with</p><ul></ul></div>
+    <a class="wu-prompt" href="#help"><b>So what does that mean for your business?</b><small>Scroll to find out</small><span aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></span></a>
   </div>
 </section>
 
-<!-- ===================== APPROACH ===================== -->
-<section class="section alt" id="foundation">
+<!-- ===================== 02 HOW WE HELP ===================== -->
+<section class="section alt" id="help">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="label">Our approach</div>
-        <h2>Marketing-first thinking.</h2>
+        <div class="label">How we help</div>
+        <h2>Sound familiar?<br><em class="wu-grad">We've seen this before.</em></h2>
       </div>
-      <div class="sec-head-side"><p>How we work with every business, whatever its size or stage.</p></div>
+      <div class="sec-head-side"><p>These are the problems software and B2B businesses bring to us. We've seen them up close, so we know exactly where to start.</p></div>
     </div>
-    <div class="approach">
-      <article><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><h3>Marketing-first mindset</h3><p>We start with your goals, audience and budget.</p></article>
-      <article><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Growth-focused execution</h3><p>Marketing that drives real customers, not just reach.</p></article>
-      <article><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></span><h3>AI-enabled efficiency</h3><p>The right tools and automation, with human review, to do more, faster.</p></article>
-      <article><span class="ic-box"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><h3>A plan for your business</h3><p>Strategies tailored to your stage, goals and budget.</p></article>
+    <div class="wu-flips">
+      <button type="button" class="wu-flip" aria-pressed="false">
+        <span class="wu-flip-in">
+          <span class="face front"><small>Your challenge</small><q>Our product is hard to explain.</q><i>See how we help <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
+          <span class="face back"><small>Your challenge</small><q>Our product is hard to explain.</q><em><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> How we help</em><span>We turn complex features into simple messages your buyers get in seconds.</span></span>
+        </span>
+      </button>
+      <button type="button" class="wu-flip" aria-pressed="false">
+        <span class="wu-flip-in">
+          <span class="face front"><small>Your challenge</small><q>We get clicks, but not the right people.</q><i>See how we help <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
+          <span class="face back"><small>Your challenge</small><q>We get clicks, but not the right people.</q><em><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> How we help</em><span>We focus on the people who actually decide to buy, not just anyone who scrolls past.</span></span>
+        </span>
+      </button>
+      <button type="button" class="wu-flip" aria-pressed="false">
+        <span class="wu-flip-in">
+          <span class="face front"><small>Your challenge</small><q>Agencies don't get how B2B sells.</q><i>See how we help <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
+          <span class="face back"><small>Your challenge</small><q>Agencies don't get how B2B sells.</q><em><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> How we help</em><span>We plan for longer decisions and more people in the room. We've worked with businesses that sell this way.</span></span>
+        </span>
+      </button>
+      <button type="button" class="wu-flip" aria-pressed="false">
+        <span class="wu-flip-in">
+          <span class="face front"><small>Your challenge</small><q>We need more than a designer.</q><i>See how we help <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
+          <span class="face back"><small>Your challenge</small><q>We need more than a designer.</q><em><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> How we help</em><span>Strategy, creative and technology people working on one plan for your business.</span></span>
+        </span>
+      </button>
     </div>
-    <div class="actions">
-      <button class="btn" data-open="consult">Book a Call</button>
-      <a class="link" href="our-work.html">Explore our work <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
+    <a class="wu-prompt" href="#numbers"><b>Don't just take our word for it.</b><small>See where our experience comes from</small><span aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></span></a>
   </div>
 </section>
 
-<!-- ===================== FOUNDER'S MESSAGE ===================== -->
-<section class="section soft" id="founder" hidden>
+<!-- ===================== 03 NUMBERS ===================== -->
+<section class="section wu-dark" id="numbers">
+  <div class="wrap wu-center">
+    <div class="label">Our experience so far</div>
+    <h2>The numbers behind <em class="wu-grad">our experience.</em></h2>
+    <p class="lead">Every number here is a business we've learned from.</p>
+    <ul class="wu-nums">
+      <li><span class="wu-num-ic"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><span><b data-count="35" data-suffix="+">35+</b><small>Projects &amp; Clients</small></span></li>
+      <li><span class="wu-num-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span><b data-count="25" data-suffix="+">25+</b><small>Team &amp; Expert Network</small></span></li>
+      <li><span class="wu-num-ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b data-count="7" data-suffix="">7</b><small>Countries</small></span></li>
+      <li><span class="wu-num-ic"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></span><span><b data-count="19" data-suffix="">19</b><small>Business Collaborations</small></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 04 PROJECT HIGHLIGHTS ===================== -->
+<section class="section" id="projects">
   <div class="wrap">
-    <div class="founder">
-      <!-- Founder photo: set founder.photo in config.js (falls back to initials) -->
-      <div class="avatar" aria-hidden="true" id="founderInitial"></div>
+    <div class="label">Project highlights</div>
+    <h2>Different businesses. Different challenges.<br><em class="wu-grad">Real experience.</em></h2>
+    <p class="lead">A few of the technology businesses we've worked with closely, and what each one taught us about marketing products like yours.</p>
+    <div data-tabs>
+      <div class="wu-ptabs" role="tablist" aria-label="Projects">
+        <button type="button" role="tab" id="pt-factorkpi" aria-controls="pp-factorkpi" aria-selected="true"><b>FactorKPI</b><small>Manufacturing · SaaS</small></button>
+        <button type="button" role="tab" id="pt-einvoicing" aria-controls="pp-einvoicing" aria-selected="false" tabindex="-1"><b>E-Invoicing</b><small>Fintech · Malaysia</small></button>
+        <button type="button" role="tab" id="pt-qms" aria-controls="pp-qms" aria-selected="false" tabindex="-1"><b>Quality Management System</b><small>Enterprise · Quality &amp; compliance</small></button>
+        <button type="button" role="tab" id="pt-travelion" aria-controls="pp-travelion" aria-selected="false" tabindex="-1"><b>Travelion</b><small>Travel tech</small></button>
+      </div>
+      <article class="wu-proj" role="tabpanel" id="pp-factorkpi" aria-labelledby="pt-factorkpi">
+        <div class="wu-proj-text">
+          <h3>FactorKPI</h3>
+          <p>Shift, site and workforce performance software for factories, contractors and industrial businesses.</p>
+          <h4>Our role</h4>
+          <p>Product marketing creatives, campaign banners, social posts and promotional video content, including its AI and WhatsApp assistant features.</p>
+          <h4>What it taught us</h4>
+          <p>How to make operational software feel simple to busy factory managers, and how to sell new features like AI in plain words.</p>
+          <a class="link" href="our-work.html#factorkpi">See the full campaign on Our Work <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="wu-shots" data-shots="factorkpi"></div>
+      </article>
+      <article class="wu-proj" role="tabpanel" id="pp-einvoicing" aria-labelledby="pt-einvoicing" hidden>
+        <div class="wu-proj-text">
+          <h3>E-Invoicing</h3>
+          <p>Enterprise e-invoicing for businesses meeting Malaysia's e-invoicing requirements.</p>
+          <h4>What it taught us</h4>
+          <p>How regulation drives buying decisions, and how to explain compliance software to finance teams without jargon.</p>
+        </div>
+        <div class="wu-shots" data-shots="einvoicing"></div>
+      </article>
+      <article class="wu-proj" role="tabpanel" id="pp-qms" aria-labelledby="pt-qms" hidden>
+        <div class="wu-proj-text">
+          <h3>Quality Management System</h3>
+          <p>Software for quality workflows, process automation, audits, performance monitoring and reporting.</p>
+          <h4>What it taught us</h4>
+          <p>How enterprise buyers judge software: process fit, reporting and trust.</p>
+        </div>
+        <div class="wu-shots" data-shots="qms"></div>
+      </article>
+      <article class="wu-proj" role="tabpanel" id="pp-travelion" aria-labelledby="pt-travelion" hidden>
+        <div class="wu-proj-text">
+          <h3>Travelion</h3>
+          <p>Online travel booking and ticketing platform.</p>
+          <h4>What it taught us</h4>
+          <p>How people search, compare and pay online, and what makes them trust a booking.</p>
+        </div>
+        <div class="wu-shots" data-shots="travelion"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 INDUSTRIES AND MARKETS ===================== -->
+<section class="section wu-tint" id="industries">
+  <div class="wrap">
+    <div class="label">Where we've worked</div>
+    <h2>Many industries. <em class="wu-grad">Seven countries.</em></h2>
+    <div class="wu-two wu-top">
       <div>
-        <div class="label">A word from our founder</div>
-        <blockquote id="founderQuote"></blockquote>
-        <!-- Signature: set founder.signature in config.js to an image (transparent PNG/SVG); otherwise the name is shown -->
-        <div class="founder-sign"><span class="sign" id="founderSign"></span><cite id="founderCite"></cite></div>
+        <p class="lead">Every industry sells differently. We've worked across enough of them to know that what works for a factory won't work for a travel brand.</p>
+        <ul class="wu-tags">
+          <li><a href="#projects" data-project-tab="factorkpi">Manufacturing</a></li>
+          <li><a href="#projects" data-project-tab="einvoicing">Fintech &amp; invoicing</a></li>
+          <li><a href="#projects" data-project-tab="qms">Quality &amp; compliance</a></li>
+          <li><a href="#projects" data-project-tab="travelion">Travel</a></li>
+          <li><span>Healthcare</span></li><li><span>Restaurants &amp; retail</span></li><li><span>Enterprise software</span></li>
+        </ul>
+      </div>
+      <div class="wu-map">
+        <div class="wu-map-plot">
+          <button type="button" class="wu-dot on left" style="left:79.6%;top:55.5%" aria-label="Malaysia: Enterprise finance software"><span><b>Malaysia</b><small>Enterprise finance software</small></span></button>
+          <button type="button" class="wu-dot left" style="left:75.4%;top:37.3%" aria-label="Bangladesh"><span><b>Bangladesh</b></span></button>
+          <button type="button" class="wu-dot left" style="left:62.8%;top:37.3%" aria-label="UAE"><span><b>UAE</b></span></button>
+          <button type="button" class="wu-dot left" style="left:90.9%;top:81.8%" aria-label="Australia"><span><b>Australia</b></span></button>
+          <button type="button" class="wu-dot" style="left:9.5%;top:23.6%" aria-label="USA"><span><b>USA</b></span></button>
+          <button type="button" class="wu-dot" style="left:43.2%;top:10%" aria-label="UK"><span><b>UK</b></span></button>
+          <button type="button" class="wu-dot" style="left:47.4%;top:12.7%" aria-label="Germany"><span><b>Germany</b></span></button>
+        </div>
+        <p>Countries we have worked in. Tap a dot to see the name. No offices implied.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== WHY WE'RE DIFFERENT ===================== -->
-<section class="section" id="different">
-  <div class="wrap split top">
-    <div>
-      <div class="label">Why we're different</div>
-      <h2>Not just another<br><em>marketing agency.</em></h2>
-      <p class="lead">You need someone who understands your business as well as your market.</p>
-      <div class="actions">
-        <button class="btn" data-open="consult">Book a Call</button>
-        <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+<!-- ===================== 06 COLLABORATIONS (shows once logos are added) ===================== -->
+<section class="section wu-dark" id="collaborations" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="label">Collaborations</div>
+        <h2>Businesses we've <em class="wu-grad">worked with.</em></h2>
       </div>
+      <div class="sec-head-side"><p>Technology companies, partners and collaborators across industries and borders. Every one of them shaped how we work today.</p></div>
+    </div>
+    <ul class="wu-logos"></ul>
+  </div>
+</section>
+
+<!-- ===================== 07 TEAM AND NETWORK ===================== -->
+<section class="section alt" id="team">
+  <div class="wrap wu-two">
+    <div>
+      <div class="label">Our team &amp; network</div>
+      <h2>The right people <em class="wu-grad">for every job.</em></h2>
+      <p class="lead">A core team of marketers and creatives, backed by a network of software, AI and industry specialists we bring in when your project needs them.</p>
+      <ul class="wu-skills">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><span>Marketing strategy</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>Social media</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg><span>Advertising</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span>Creative design</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-clapper"/></svg><span>Video production</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg><span>Content writing</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-browser"/></svg><span>Websites</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span>Software &amp; technology</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg><span>AI &amp; automation</span></li>
+      </ul>
     </div>
     <div>
-      <div class="compare2">
-        <div class="h">A general approach</div><div class="h us">Our approach</div>
-        <div class="c"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>Marketing for many industries</span></div>
-        <div class="c us"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Focused on SaaS and B2B brands</strong></span></div>
-        <div class="c"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span>Understanding your brand</span></div>
-        <div class="c us"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Understanding what you actually sell</strong></span></div>
-        <div class="c"><svg class="ic" aria-hidden="true"><use href="#i-cursor"/></svg><span>More traffic and clicks</span></div>
-        <div class="c us"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Focus on inquiries and customers</strong></span></div>
-        <div class="c"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Traditional search</span></div>
-        <div class="c us"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Search and AI visibility</strong></span></div>
-        <div class="c"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>Ready-made packages</span></div>
-        <div class="c us"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>A plan for your goals and budget</strong></span></div>
-        <div class="c"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Content production</span></div>
-        <div class="c us"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>AI-assisted, human-reviewed content</strong></span></div>
-        <div class="c"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Performance reports</span></div>
-        <div class="c us"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>Clear insights and next steps</strong></span></div>
-      </div>
-      <p class="note">This compares general approaches with how we work. It is not a claim about any specific company.</p>
+      <figure class="wu-team" id="teamPhoto" hidden></figure>
+      <div class="wu-moments" data-shots="moments"></div>
+      <blockquote class="wu-founder" id="founder" hidden></blockquote>
     </div>
   </div>
 </section>
 
-<!-- ===================== FINAL CTA ===================== -->
+<!-- ===================== 08 TESTIMONIALS (shows once partners confirm their quotes) ===================== -->
+<section class="section" id="partners" hidden>
+  <div class="wrap">
+    <div class="label">Testimonials</div>
+    <h2>What our partners <em class="wu-grad">say about working with us.</em></h2>
+    <p class="lead">Words from technology businesses we've worked with closely.</p>
+    <div class="wu-quotes"></div>
+  </div>
+</section>
+
+<!-- ===================== 09 SOFT CLOSE ===================== -->
 <section class="cta-band">
   <div class="wrap">
     <div class="cta-text">
-      <h2>Let's grow your business.</h2>
-      <p>Tell us what you're working on. We'll suggest the next best step.</p>
+      <h2>Let's see what we can do for your business.</h2>
+      <p>Tell us what you're building. We'll show you where we'd start.</p>
     </div>
     <div class="actions">
-      <button class="btn" data-open="consult">Book a Call</button>
-      <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+      <button class="btn" data-open="consult">Book a Call <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <a class="btn btn-out" href="our-work.html">See Our Work</a>
     </div>
   </div>
 </section>
@@ -153,30 +304,10 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
-<script>
-  /* Founder name, title, photo and signature + optional team photo come from config.js */
-  (function () {
-    var S = window.SITE || {}, f = S.founder || {}, name = f.name || '';
-    var sec = document.getElementById('founder');
-    if (f.name && f.quote) { sec.hidden = false; document.getElementById('founderQuote').textContent = f.quote; }
-    var av = document.getElementById('founderInitial');
-    if (f.photo) { av.innerHTML = '<img src="' + PD.esc(f.photo) + '" alt="">'; av.classList.add('has-photo'); }
-    else av.textContent = (name || S.name || '').split(' ').filter(Boolean).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
-    var sign = document.getElementById('founderSign');
-    if (f.signature) sign.innerHTML = '<img src="' + PD.esc(f.signature) + '" alt="' + PD.esc(name ? name + ' signature' : '') + '">';
-    else if (name) sign.textContent = name;
-    else sign.hidden = true;
-    if (sec.hidden) return;
-    document.getElementById('founderCite').innerHTML = (f.signature && name ? PD.esc(name) : '') +
-      '<span>' + PD.esc((f.title || 'Founder') + ', ' + S.name) + '</span>';
-    // team photo replaces the journey card in the hero
-    if (S.teamPhoto) {
-      document.getElementById('journey').outerHTML = '<figure class="team-photo"><img src="' + PD.esc(S.teamPhoto) + '" alt="The ' + PD.esc(S.name) + ' team"></figure>';
-    }
-  })();
-</script>
 <script src="assets/js/data/portfolio.js"></script>
+<script src="assets/js/data/experience.js"></script>
 <script src="assets/js/guideline.js"></script>
 <script src="assets/js/phase2.js"></script>
+<script src="assets/js/work.js"></script>
 </body>
 </html>

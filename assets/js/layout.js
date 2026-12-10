@@ -279,6 +279,7 @@
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></symbol>
     <symbol id="i-captions" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 10.3a2.2 2.2 0 1 0 0 3.4M17 10.3a2.2 2.2 0 1 0 0 3.4"/></symbol>
     <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5L6.2 16M12 11.5l5.8 4.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
     <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M2 12l5-4 4 2 3-2 4 3 4-1v5l-6 5-4-3-3 2-7-6z"/></symbol>
     <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3.5" width="6.5" height="5.5" rx="1.4"/><rect x="14.5" y="3.5" width="6.5" height="5.5" rx="1.4"/><rect x="8.7" y="15" width="6.5" height="5.5" rx="1.4"/><path d="M9.5 6.2h5M6 9v3.5h6V15M18 9v3.5h-6"/></symbol>
   </defs>

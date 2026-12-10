@@ -142,3 +142,12 @@ PHASE 2 (Founder feedback and responsive refinement)
   Free SEO audit      Now a manual request with two fields. It replaces the automated scan and report.
                       Set forms.endpoint to your lead inbox, or the request cannot be sent.
   assets/css/phase2.css, assets/js/phase2.js   header, hero panel, dropdowns, mobile menu/accordions, Back to Top.
+
+WHY US AND OUR WORK PAGES
+- Wording follows the client document "Why Us page full website wording".
+- assets/js/data/experience.js: pictures, logos and partner quotes. showPlaceholders: true draws a labelled box
+  wherever real material is still missing, and shows made-up sample logos (assets/img/sample/).
+  SET IT TO false BEFORE LAUNCH to hide the empty boxes and sample logos.
+- FactorKPI banners and video stills: PROJECTS media in assets/js/data/portfolio.js.
+- Founder message and team photo: founder / teamPhoto in assets/js/config.js.
+- Still to confirm: our role on E-Invoicing, QMS and Travelion; country lines other than Malaysia; permission for logos; testimonials.
