@@ -66,6 +66,13 @@ html:not(.menu-open) body[data-nav="home"] .siteheader:not(.solid) .navservice>a
 .help .hi.is-q{background:var(--c);box-shadow:inset 0 0 0 6px color-mix(in srgb,var(--c) 11%,#fff);color:#fff;font-size:17px;font-weight:800}
 .help .btn{width:100%;margin-top:18px;justify-content:center}
 
+.g-hero.p2-hero video#heroVideo{display:block;object-position:center 35%}   /* shown as a still when animations are off */
+.g-hero.p2-hero video#heroVideo.on{opacity:.8}
+@media(max-width:990px){
+  .g-hero.p2-hero video#heroVideo{height:min(100%,640px);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .g-hero.p2-hero .gh-shade{background:rgba(7,11,26,.68)}
+}
+
 /* ---------- Marketing highlights ---------- */
 .p2-hl{text-align:center}
 .p2-hl-head h2{margin:0;font-size:clamp(30px,3.8vw,54px)}
@@ -175,6 +182,22 @@ html:not(.menu-open) body[data-nav="home"] .siteheader:not(.solid) .navservice>a
 .svc-bar h2{margin:0;font-size:clamp(24px,2.4vw,34px)}
 .svc-acc{display:none}
 .svc-detail[hidden]{display:none}
+
+/* ---------- First 90 days: keep room under the button ---------- */
+.g-how-stage .actions .btn{margin-bottom:4px}
+@media (min-width:992px) and (min-height:800px){
+  .g-how.pin .g-how-stage{box-sizing:border-box;padding:16px 0 28px}
+  .g-how.pin.tight .g-how-head h2{font-size:clamp(28px,2.6vw,38px);margin:2px 0 4px}
+  .g-how.pin.tight .g-how-head .lead{font-size:17px}
+  .g-how.pin.tight .g-prog{margin:12px 0 30px}
+  .g-how.pin.tight .g-phase{padding:18px 22px 18px}
+  .g-how.pin.tight .gp-badge{width:44px;height:44px;right:16px;top:16px}
+  .g-how.pin.tight .g-phase h3{font-size:24px;margin:10px 0 4px}
+  .g-how.pin.tight .g-phase>p{font-size:16.5px}
+  .g-how.pin.tight .g-pts{margin-top:10px;padding-top:10px;gap:8px}
+  .g-how.pin.tight .g-pts li{font-size:16px}
+  .g-how.pin.tight .g-how-note{margin:12px 0 10px}
+}
 
 /* ---------- Responsive ---------- */
 @media(max-width:990px){

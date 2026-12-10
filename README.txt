@@ -79,7 +79,10 @@ PHOTOS AND CONTACT EXTRAS (assets/js/config.js - each one is hidden while empty)
 
 WEBSITE IMPROVEMENT GUIDELINE (v3) - THINGS YOU SUPPLY (assets/js/config.js, assets/js/data/portfolio.js)
   introVideoUrl       homepage intro video (YouTube/Vimeo embed URL or .mp4). Opens from the hero video card.
-  introVideoPreview   short silent .mp4 that auto-plays in the hero card after 3 seconds (optional)
+  introVideoPreview   short silent .mp4 that loops as the home hero background. Now assets/video/hero.mp4:
+                      stock clip "Office meeting" (no. 261) from mixkit.co, Mixkit Stock Video Free License
+                      (free for commercial use, no credit needed).
+  introVideoPoster    still picture for the same background (assets/video/hero.jpg)
   seoVideoUrl         "SEO, AEO and GEO" explainer video (Search & AI section + Services > SEO)
   teamPhoto           real team photo: appears blurred behind the "Our work" section on the home page
   assets/js/data/portfolio.js

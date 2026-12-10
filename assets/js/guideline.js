@@ -57,6 +57,7 @@
 
   /* ---------- 2. Hero preview video ---------- */
   var hv = $('#heroVideo');
+  if (hv && S.introVideoPoster) { hv.poster = S.introVideoPoster; hv.classList.add('on'); }   // still picture first
   if (hv && S.introVideoPreview && !reduced) {
     setTimeout(function () {
       if (/\.html?(\?|$)/i.test(S.introVideoPreview)) {   // a web-page preview (e.g. the demo) instead of an .mp4
@@ -132,7 +133,18 @@
     if (reduced) { tone(0); showAll(); return; }
     how.classList.add('js');
     var pinned = false, tick = false;
-    function applyMode() { pinned = pinMQ.matches; how.classList.toggle('pin', pinned); update(); }
+    // pin only when everything, button included, fits the screen: tighten first, otherwise let it scroll normally
+    var inner = $('.wrap', stage);
+    function fits() { return inner.offsetHeight + 44 <= stage.clientHeight; }
+    function applyMode() {
+      how.classList.remove('tight');
+      pinned = pinMQ.matches; how.classList.toggle('pin', pinned);
+      if (pinned && !fits()) {
+        how.classList.add('tight');
+        if (!fits()) { pinned = false; how.classList.remove('pin', 'tight'); }
+      }
+      update();
+    }
     function update() {
       tick = false;
       if (!pinned) return;
@@ -151,7 +163,9 @@
       phases.forEach(function (ph, n) { ph.classList.toggle('on', pts[n * 3].classList.contains('on')); ph.classList.toggle('cur', n === cur); });
     }
     window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', applyMode);
+    window.addEventListener('load', applyMode);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(applyMode);
     if (pinMQ.addEventListener) pinMQ.addEventListener('change', applyMode); else pinMQ.addListener(applyMode);
     // stacked layout: reveal each point as it is reached, and change the colour with the stage in view
     if (hasIO) {

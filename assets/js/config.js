@@ -29,7 +29,8 @@ window.SITE = {
   /* ---- Media ----
      The introduction video is assets/video/intro.html (72-second motion graphic with captions); the SEO video is still a demo placeholder (assets/video/demo.html). Replace each with the real video link / .mp4, or empty "" to remove. */
   introVideoUrl: "assets/video/intro.html",            // FULL intro video (plays with sound in a pop-up). YouTube/Vimeo EMBED link or a .mp4 file, e.g. "https://www.youtube.com/embed/XXXX"
-  introVideoPreview: "assets/video/intro.html?bg=1",   // muted background behind the home page hero. The built-in animation, or a .mp4 file, e.g. "assets/video/hero-preview.mp4"
+  introVideoPreview: "assets/video/hero.mp4",           // muted, looping background behind the home page hero (.mp4). Stock footage for now: swap in your own when it is ready
+  introVideoPoster: "assets/video/hero.jpg",            // still picture shown while the video loads, and instead of it when the visitor has animations turned off
   seoVideoUrl: "assets/video/demo.html?v=seo",              // "SEO, AEO & GEO - What's the Difference?" (60-90 seconds). Same formats as introVideoUrl. Used on Home and the SEO service
 
   /* ---- Forms ---- */
