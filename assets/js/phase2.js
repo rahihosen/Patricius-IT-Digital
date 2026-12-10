@@ -1,7 +1,7 @@
 /* ============================================================
    PHASE 2 LAYER (all pages, loaded last)
    1. Branded inline dropdowns (replace the system pop-up list)
-   2. Home: floating header, hero service panel, highlight cards
+   2. Home: floating header, highlight cards
    3. Home: growth stages as accordions on phones
    4. Home: four featured services (config.js featuredServices)
    5. Featured projects (portfolio.js PROJECTS) + project page
@@ -115,28 +115,12 @@
   var row = $('.subnav.static .wrap'), cur = row && $('a.active', row);
   if (cur) row.scrollLeft += cur.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - cur.offsetWidth) / 2;
 
-  /* ---------- 2. Home: header, hero panel, highlight cards ---------- */
+  /* ---------- 2. Home: header, highlight cards ---------- */
   if (home) (function () {
     var head = $('.siteheader');
     function solid() { head.classList.toggle('solid', window.scrollY > 24); }
     window.addEventListener('scroll', solid, { passive: true });
     solid();
-
-    var form = $('#helpForm');
-    if (form) {
-      form.addEventListener('change', function (e) {
-        var box = e.target;
-        if (!box.checked) return;
-        $$('input[name="svc"]', form).forEach(function (o) {
-          if (o !== box && (box.hasAttribute('data-unsure') || o.hasAttribute('data-unsure'))) o.checked = false;
-        });
-      });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var picked = $$('input[name="svc"]:checked', form).map(function (x) { return x.value; });
-        P.requestForm('consult', picked.length ? { interest: 'Help with: ' + picked.join(', ') } : null);
-      });
-    }
 
     // a highlight card opens the matching growth stage
     $$('.hc[data-stage]').forEach(function (a) {

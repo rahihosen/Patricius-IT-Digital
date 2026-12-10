@@ -33,26 +33,22 @@
     $$('[data-anim]').forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- 2a. Hero card: the introduction video starts by itself (muted, looping, no controls) ---------- */
+  /* ---------- 2a. Hero card: shows a still frame of the introduction; it plays only when clicked ---------- */
   (function () {
     var card = $('.g-vid[data-video-key="intro"]'), u = S.introVideoUrl || '';
-    if (!card || !u || reduced) return;
-    var art = card.querySelector('.g-vid-art'), el;
+    if (!card || !u) return;
+    var el;
     if (/\.(mp4|webm|ogg)(\?|$)/i.test(u)) {
-      el = document.createElement('video'); el.muted = true; el.loop = true; el.playsInline = true; el.setAttribute('muted', ''); el.src = u;
-      el.addEventListener('playing', function () { show(); }, { once: true });
-      var p = el.play(); if (p && p.catch) p.catch(function () {});
-    } else if (/\.html?(\?|$)/i.test(u)) {      // the built-in animated introduction
+      el = document.createElement('video'); el.muted = true; el.playsInline = true; el.preload = 'metadata'; el.setAttribute('muted', '');
+      el.addEventListener('loadeddata', show, { once: true }); el.src = u + '#t=0.1';
+    } else if (/\.html?(\?|$)/i.test(u)) {      // the built-in animated introduction, held on one frame
       el = document.createElement('iframe'); el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); el.title = '';
-      el.src = u + (u.indexOf('?') === -1 ? '?' : '&') + 'ui=0';
-      el.addEventListener('load', function () { show(); });
-    } else return;                                // YouTube/Vimeo links: keep the poster, a click plays it with sound
+      el.src = u + (u.indexOf('?') === -1 ? '?' : '&') + 'ui=0&pause=1&t=6';
+      el.addEventListener('load', show);
+    } else return;                                // YouTube/Vimeo links: keep the poster, a click plays it
     el.className = 'gv-live';
-    function show() { card.classList.add('live'); }
-    art.appendChild(el);
-    // pause the small preview while the full video is open
-    document.addEventListener('click', function (e) { if (e.target.closest('[data-open="video"]') && el.pause) el.pause(); });
-    if (dlg) dlg.addEventListener('close', function () { if (el.play) { var p2 = el.play(); if (p2 && p2.catch) p2.catch(function () {}); } });
+    function show() { card.classList.add('still'); }
+    card.querySelector('.g-vid-art').appendChild(el);
   })();
 
   /* ---------- 2. Hero preview video ---------- */
