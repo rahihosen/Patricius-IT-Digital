@@ -50,7 +50,7 @@ window.SITE = {
   pagesBuilt: ["index.html", "services.html", "social-media-marketing.html", "google-ads.html", "youtube-marketing.html",
                "seo-aeo-geo.html", "content-creative-production.html", "website-conversion-optimization.html",
                "marketing-ai-automation.html", "factorkpi.html", "why-us.html", "our-work.html", "pricing.html",
-               "resources.html", "contact.html", "privacy.html", "terms.html"],
+               "resources.html", "contact.html", "work-aarontech.html", "work-humn-social.html", "insight-b2b-buyers.html", "insight-e-invoicing-malaysia.html", "insight-education.html", "insight-international.html", "insight-kpis.html", "insight-travel-bookings.html", "insights.html", "work-limkokwing.html", "work-matrade.html", "work-power-it.html", "work-siom-marble.html", "work-skill-quotient.html", "work-studyleap.html", "work-technology-partnerships.html", "work-tek-asia.html", "work-transline-cargo.html", "work-travelion.html", "privacy.html", "terms.html"],
 
   /* ---- Prices ---- */
   defaultCurrency: "BDT",       // "BDT" or "USD" - visitors can switch on the Services / Pricing pages
