@@ -16,7 +16,7 @@
       topic: 'Strategy', date: '',
       title: 'Ready to get your brand noticed?',
       desc: 'A simple guide to reaching the right people and winning more customers.',
-      cta: ['consult', 'Book a Free Strategy Call', 'SaaS marketing plan'],
+      cta: ['consult', 'Book a Call', 'SaaS marketing plan'],
       sections: [
         ['Start with the right customers', 'Define the type of business that needs what you sell, the person who makes buying decisions, and the problem you solve.'],
         ['Make your value clear', 'Show the benefits in language your buyers understand. Use a landing page, product demo and answers to common questions.'],
@@ -40,7 +40,7 @@
       topic: 'Advertising', date: '',
       title: 'Google Ads or LinkedIn Ads?',
       desc: 'Find out where your marketing budget could work better.',
-      cta: ['consult', 'Book a Free Strategy Call', 'Google Ads or LinkedIn Ads advice'],
+      cta: ['consult', 'Book a Call', 'Google Ads or LinkedIn Ads advice'],
       sections: [
         ['Google Ads: capture demand', 'Reach people who are actively searching for what you offer. This is useful when buyers already know what problem they need to solve.'],
         ['LinkedIn Ads: reach specific buyers', 'Reach business audiences based on relevant professional characteristics where platform targeting permits. This is useful for B2B products and decision-makers.'],

@@ -17,3 +17,24 @@
    ============================================================ */
 window.PORTFOLIO = [
 ];
+
+/* ============================================================
+   FEATURED PROJECTS - the large block on Home and Our Work, and its detail page.
+   Add another object to show another project (give it its own page, copied from factorkpi.html).
+   Only real, approved material: leave a field "" or the list empty and that part is not shown.
+   No sales or campaign results unless they are verified.
+
+   media item: { title: "Launch poster", category: "Posters", image: "assets/img/work/poster-01.jpg",
+                 video: "assets/video/promo.mp4" (optional; the image is its cover), alt: "..." }
+   ============================================================ */
+window.PROJECTS = [
+  {
+    id: "factorkpi",
+    name: "FactorKPI",
+    url: "factorkpi.html",
+    intro: "Our own software product for workforce and KPI management.",
+    objective: "",   // campaign objective, in plain words (pending content review)
+    approach: "",    // creative approach (pending content review)
+    media: []        // real banners, posters, social posts and videos
+  }
+];

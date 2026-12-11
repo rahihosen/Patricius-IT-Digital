@@ -79,7 +79,10 @@ PHOTOS AND CONTACT EXTRAS (assets/js/config.js - each one is hidden while empty)
 
 WEBSITE IMPROVEMENT GUIDELINE (v3) - THINGS YOU SUPPLY (assets/js/config.js, assets/js/data/portfolio.js)
   introVideoUrl       homepage intro video (YouTube/Vimeo embed URL or .mp4). Opens from the hero video card.
-  introVideoPreview   short silent .mp4 that auto-plays in the hero card after 3 seconds (optional)
+  introVideoPreview   short silent .mp4 that loops as the home hero background. Now assets/video/hero.mp4:
+                      stock clip "Office meeting" (no. 261) from mixkit.co, Mixkit Stock Video Free License
+                      (free for commercial use, no credit needed).
+  introVideoPoster    still picture for the same background (assets/video/hero.jpg)
   seoVideoUrl         "SEO, AEO and GEO" explainer video (Search & AI section + Services > SEO)
   teamPhoto           real team photo: appears blurred behind the "Our work" section on the home page
   assets/js/data/portfolio.js
@@ -88,18 +91,6 @@ WEBSITE IMPROVEMENT GUIDELINE (v3) - THINGS YOU SUPPLY (assets/js/config.js, ass
                       Nothing is invented: while the list is empty a friendly "coming soon" panel shows.
   popup               { enabled, delaySeconds, scrollPercent } - the consultation pop-up
                       (opens once per visit after 30 seconds or 50% scroll).
-  audit               { endpoint, psiKey } - the free "Check my site" SEO audit.
-                      endpoint: your own backend. The page POSTs { "url": "https://..." } and expects JSON:
-                        { url, finalUrl, scope,
-                          scores:{ overall, performance, accessibility, seo, bestPractices },   (0-100 or null)
-                          mobile:[{label,status,detail}], speed:[["Label","value"]],
-                          onPage:[{label,status,detail}], technical:[{label,status,detail}],
-                          https:{label,status,detail}, recommendations:[{priority,title,detail}],
-                          notTested:["..."] }       status = "pass" | "warn" | "fail" | "na"
-                      (keep any Google API key on that backend)
-                      psiKey: a Google PageSpeed Insights API key (browser-callable) as the alternative.
-                      With neither set the tool says honestly that it is not switched on yet - it never
-                      shows made-up scores. Contact leads from the audit go to forms.endpoint.
   Results/ROI figures, client names, testimonials and achievements are NEVER pre-filled - add only
   verified ones.
 
@@ -111,8 +102,8 @@ FOLDER
   assets/css/palette.css      which colour palette is used (one line)
   assets/css/styles.css       layout and components (no brand colours inside)
   assets/css/studio.css       "Growth Studio" design layer: font, buttons, home page sections
-  assets/css/guideline.css    guideline v3 layer: home sections, pop-up, audit report, service backgrounds
-  assets/js/guideline.js      hero video, gallery, 90-day scroll section, pop-up, SEO audit
+  assets/css/guideline.css    guideline v3 layer: home sections, pop-up, service backgrounds
+  assets/js/guideline.js      hero video, gallery, 90-day scroll section, pop-up, SEO audit request
   assets/css/palettes/        the colour palettes
   assets/js/config.js         company settings
   assets/js/layout.js         shared header, footer, icons, assistant, pop-up
@@ -140,3 +131,23 @@ INTRODUCTION VIDEO (assets/video/intro.html)
   To preview a moment: intro.html?t=40&pause=1   (seconds)
   When you have a recorded video, put its link in introVideoUrl (config.js) and this page is no longer used.
   The "Illustration only" report scene is not client data; do not replace it with figures unless verified.
+
+PHASE 2 (Founder feedback and responsive refinement)
+  Service pages       social-media-marketing.html, google-ads.html, youtube-marketing.html, seo-aeo-geo.html,
+                      content-creative-production.html, website-conversion-optimization.html,
+                      marketing-ai-automation.html. services.html is the overview. Prices and scope stay in catalog.js.
+                      Direct link to one service: google-ads.html#<service-name>.
+  featuredServices    config.js: which four services appear on the home page.
+  PROJECTS            assets/js/data/portfolio.js: featured projects (FactorKPI). Add real media, objective and approach there.
+  Free SEO audit      Now a manual request with two fields. It replaces the automated scan and report.
+                      Set forms.endpoint to your lead inbox, or the request cannot be sent.
+  assets/css/phase2.css, assets/js/phase2.js   header, hero panel, dropdowns, mobile menu/accordions, Back to Top.
+
+WHY US AND OUR WORK PAGES
+- Wording follows the client document "Why Us page full website wording".
+- assets/js/data/experience.js: pictures, logos and partner quotes. showPlaceholders: true draws a labelled box
+  wherever real material is still missing, and shows made-up sample logos and quote authors (assets/img/sample/).
+  SET IT TO false BEFORE LAUNCH to hide the empty boxes and samples.
+- FactorKPI banners and video stills: PROJECTS media in assets/js/data/portfolio.js.
+- Founder message and team photo: founder / teamPhoto in assets/js/config.js.
+- Still to confirm: our role on E-Invoicing, QMS and Travelion; country lines other than Malaysia; permission for logos; testimonials.

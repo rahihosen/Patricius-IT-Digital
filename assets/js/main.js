@@ -68,20 +68,43 @@
     }
   });
 
+  /* ---------- Page scroll lock (full-screen menu, chat) ----------
+     overflow:hidden keeps the sticky header in place; the touch handler stops iOS from scrolling the page behind. */
+  var locks = {};
+  function lockScroll(key, on) {
+    if (on) locks[key] = 1; else delete locks[key];
+    document.documentElement.classList.toggle('pd-lock', Object.keys(locks).length > 0);
+  }
+  document.addEventListener('touchmove', function (e) {
+    if (!document.documentElement.classList.contains('pd-lock')) return;
+    for (var el = e.target; el && el !== document.body; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return;
+    }
+    e.preventDefault();
+  }, { passive: false });
+
   /* ---------- 3. Mobile menu + services dropdown ---------- */
   var nav = $('#nav'), menuBtn = $('#menuToggle'), mega = $('#mega'), megaBtn = $('#megaToggle');
-  menuBtn.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menuBtn.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
-  });
+    lockScroll('menu', open);
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  var wide = window.matchMedia('(min-width:991px)');
+  var onWide = function () { if (wide.matches && nav.classList.contains('open')) setMenu(false); };
+  if (wide.addEventListener) wide.addEventListener('change', onWide); else wide.addListener(onWide);
   function setMega(open) {
     mega.classList.toggle('open', open);
     megaBtn.setAttribute('aria-expanded', open);
   }
   megaBtn.addEventListener('click', function (e) { e.stopPropagation(); setMega(!mega.classList.contains('open')); });
   document.addEventListener('click', function (e) { if (!e.target.closest('.navservice')) setMega(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMega(false); toggleChat(false); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMega(false); toggleChat(false); if (nav.classList.contains('open')) setMenu(false); } });
   var navService = $('.navservice');
   var hoverOK = window.matchMedia('(min-width:991px) and (hover:hover)');
   navService.addEventListener('mouseenter', function () { if (hoverOK.matches) setMega(true); });
@@ -128,7 +151,7 @@
   // page scripts (e.g. services.js) build some sections after this file runs, so wait for them
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchSections); else watchSections();
   subLinks.forEach(function (l) {
-    l.addEventListener('click', function () { nav.classList.remove('open'); });
+    l.addEventListener('click', function () { setMenu(false); });
   });
   })();
 
@@ -158,7 +181,7 @@
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', function () { if (!dlg.open) dlgBody.innerHTML = ''; });   // stops any playing video
 
-  /* ---- Book a Free Strategy Call / Free Trial request form ---- */
+  /* ---- Book a Call / Free Trial request form ---- */
   var GOALS = ['Generate more leads', 'Get more demos or signups', 'Improve search visibility', 'Build brand awareness',
     'Improve website conversions', 'Automate marketing and follow-ups', 'Other / not sure'];
   var BUDGETS = ['Under BDT 15,000', 'BDT 15,000-30,000', 'BDT 30,000-60,000', 'BDT 60,000+',
@@ -168,11 +191,11 @@
   }
   var COPY = {
     consult: {
-      label: 'Free strategy call',
+      label: 'Book a call',
       title: 'Let’s talk about <em>your growth.</em>',
       lead: 'Tell us about your business and where you want to grow. We’ll review your goals and suggest the next step.',
       expect: ['A quick review of your goals', 'A tailored recommendation', 'No commitment'],
-      button: 'Book My Free Strategy Call'
+      button: 'Book a Call'
     },
     trial: {
       label: 'Free trial',
@@ -198,7 +221,7 @@
     var formHtml =
       '<form class="form" novalidate>' +
         '<div class="tabs" role="tablist">' +
-          '<button type="button" role="tab" data-tab="consult" aria-selected="' + (kind === 'consult') + '">Strategy Call</button>' +
+          '<button type="button" role="tab" data-tab="consult" aria-selected="' + (kind === 'consult') + '">Book a Call</button>' +
           '<button type="button" role="tab" data-tab="trial" aria-selected="' + (kind === 'trial') + '">Free Trial</button>' +
         '</div>' +
         (c.notice ? '<div class="notice">' + c.notice + '</div>' : '') +
@@ -305,30 +328,27 @@
     var what = t.getAttribute('data-open');
     toggleChat(false);
     setMega(false);
-    nav.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.querySelector('use').setAttribute('href', '#i-menu');
+    if (nav.classList.contains('open')) setMenu(false);
     if (what === 'consult' || what === 'trial') requestForm(what, t.getAttribute('data-interest') ? { interest: t.getAttribute('data-interest') } : null);
     if (what === 'video') videoDialog(t.getAttribute('data-video-title'), t.getAttribute('data-video-key'));
   });
 
-  /* ---------- 7. Free SEO audit box (footer) ---------- */
-  $('#auditForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = $('#auditUrl').value.trim();
-    var err = $('#auditErr');
-    if (!/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(v)) {
-      err.hidden = false;
-      err.textContent = 'Enter a website address like yourwebsite.com';
-      return;
-    }
-    err.hidden = true;
-    if (window.PDAudit) window.PDAudit.start(v);
-  });
+  /* ---------- 7. The free SEO audit request lives in guideline.js ---------- */
 
   /* ---------- 8. AI Growth Assistant (preview chat) ---------- */
   var chat = $('#chat'), chatBtn = $('#chatToggle'), log = $('#chatLog'), input = $('#chatInput');
   var lang = 'en';
+  var phone = window.matchMedia('(max-width:780px)');
+  // keep the chat above the on-screen keyboard
+  var vv = window.visualViewport;
+  if (vv) {
+    var fit = function () {
+      var h = document.documentElement.style;
+      h.setProperty('--vvh', vv.height + 'px');
+      h.setProperty('--kb', Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + 'px');
+    };
+    vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
+  }
   var T = {
     en: {
       hello: 'Hi! What are you trying to achieve?',
@@ -341,8 +361,8 @@
       demos: 'Google Search and LinkedIn may help you reach relevant buyers for your SaaS product. These channels can bring more targeted traffic, sign-ups and demo requests. Would you like to share your budget, or request a trial to get started?',
       seo: 'SEO, AEO and GEO help people discover your business through search and AI. Google Ads can also reach people actively searching for solutions.',
       team: 'Our team will be happy to talk. Choose how you would like to reach us.',
-      free: 'This is a guided preview, not live AI. I can help you find services, pricing or a free strategy call.',
-      consult: 'Book a Free Strategy Call', trialBtn: 'Request Free Trial', wa: 'WhatsApp our team'
+      free: 'This is a guided preview, not live AI. I can help you find services, pricing or book a call.',
+      consult: 'Book a Call', trialBtn: 'Request Free Trial', wa: 'WhatsApp our team'
     },
     bn: {
       hello: 'হ্যালো! আপনি কী অর্জন করতে চান?',
@@ -356,7 +376,7 @@
       seo: 'SEO, AEO ও GEO সার্চ এবং এআই-এর মাধ্যমে মানুষকে আপনার সফটওয়্যার খুঁজে পেতে সাহায্য করে। গুগল অ্যাডসও সমাধান খুঁজছেন এমন মানুষের কাছে পৌঁছাতে পারে।',
       team: 'আমাদের টিম আপনার সাথে কথা বলতে প্রস্তুত। কীভাবে যোগাযোগ করতে চান বেছে নিন।',
       free: 'এটি একটি গাইডেড প্রিভিউ, লাইভ এআই নয়। আমি সেবা, মূল্য বা বিনামূল্যে পরামর্শ খুঁজে পেতে সাহায্য করতে পারি।',
-      consult: 'বিনামূল্যে পরামর্শ', trialBtn: 'ফ্রি ট্রায়ালের অনুরোধ', wa: 'WhatsApp-এ কথা বলুন'
+      consult: 'কল বুক করুন', trialBtn: 'ফ্রি ট্রায়ালের অনুরোধ', wa: 'WhatsApp-এ কথা বলুন'
     }
   };
   function bot(html) { log.insertAdjacentHTML('beforeend', '<div class="bubble">' + html + '</div>'); log.scrollTop = log.scrollHeight; }
@@ -415,7 +435,10 @@
     chat.classList.toggle('open', open);
     chatBtn.setAttribute('aria-expanded', open);
     if (open && !log.children.length) greet();
-    if (open) input.focus();
+    lockScroll('chat', open && phone.matches);
+    document.documentElement.classList.toggle('chat-open', open);
+    // on phones, wait for a tap before opening the keyboard
+    if (open && !phone.matches) input.focus();
   }
   chatBtn.addEventListener('click', function () { toggleChat(); });
   $('#chatClose').addEventListener('click', function () { toggleChat(false); });
@@ -453,7 +476,7 @@
     $: $, $$: $$, esc: esc, icon: ICON, toast: toast,
     openDialog: openDialog, requestForm: requestForm, videoDialog: videoDialog, whatsapp: whatsapp,
     currency: getCurrency, setCurrency: setCurrency, money: money, fmt: fmtNum,
-    currencySwitch: currencySwitch, syncCurrency: syncCurrencySwitches
+    currencySwitch: currencySwitch, syncCurrency: syncCurrencySwitches, lock: lockScroll
   };
 
   /* ---------- 13. Gentle fade-up as sections scroll into view ----------

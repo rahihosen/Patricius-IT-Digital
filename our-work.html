@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Work</title>
-<meta name="description" content="Creative marketing work for SaaS and B2B brands, backed by real software experience. See what we've been working on.">
+<meta name="description" content="Technology businesses we have worked with closely, including the FactorKPI campaign, and the creative work behind them.">
 <meta name="robots" content="noindex,nofollow">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,93 +15,123 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/studio.css">
 <link rel="stylesheet" href="assets/css/guideline.css">
+<link rel="stylesheet" href="assets/css/phase2.css">
+<link rel="stylesheet" href="assets/css/work.css">
 </head>
 <body data-nav="our-work" data-title="Our Work">
 <script src="assets/js/layout.js"></script>
 
 <main id="main" tabindex="-1">
 
+<!-- Wording follows the client's "Why Us page full website wording" document. -->
 <section class="page-hero slim" id="top">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a><span class="sep">/</span><span aria-current="page">Our Work</span></nav>
     <div class="label">Our work</div>
-    <h1>See what we've been <em>working on.</em></h1>
-    <p class="lead">Creative marketing work, backed by real software experience.</p>
+    <h1>See what we've been <em class="wu-grad">working on.</em></h1>
+    <p class="lead">Technology businesses we've worked with closely, and the creative work behind them.</p>
+    <nav class="wu-jump" aria-label="On this page"><a href="#factorkpi">FactorKPI campaign</a><a href="#creative">Creative work</a><a href="#more-projects">More projects</a></nav>
+  </div>
+</section>
 
-    <!-- Creative work: banners, posters, social posts and videos. Add items in assets/js/data/portfolio.js -->
+<!-- ===================== FACTORKPI CAMPAIGN ===================== -->
+<section class="section alt" id="factorkpi">
+  <div class="wrap wu-two">
+    <div class="wu-proj-text">
+      <div class="label">Manufacturing · SaaS</div>
+      <h2>FactorKPI</h2>
+      <p class="lead">Shift, site and workforce performance software for factories, contractors and industrial businesses.</p>
+      <h3>Our role</h3>
+      <p>Product marketing creatives, campaign banners, social posts and promotional video content, including its AI and WhatsApp assistant features.</p>
+      <h3>What it taught us</h3>
+      <p>How to make operational software feel simple to busy factory managers, and how to sell new features like AI in plain words.</p>
+      <div class="actions">
+        <button class="btn btn-accent" data-open="consult" data-interest="Work like the FactorKPI campaign">Book a Call <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <a class="btn btn-out" href="factorkpi.html">About FactorKPI</a>
+      </div>
+    </div>
+    <div>
+      <!-- Real banners, posts and video stills: add them to PROJECTS media in assets/js/data/portfolio.js -->
+      <div class="g-gallery wu-campaign" id="campaignMedia" hidden></div>
+      <div class="wu-shots" data-shots="factorkpi"></div>
+      <ul class="wu-made" id="campaignMade">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><b>Campaign banners</b></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><b>Product creatives</b></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><b>Social posts</b></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-clapper"/></svg><b>Promotional video</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CREATIVE WORK ===================== -->
+<section class="section" id="creative">
+  <div class="wrap">
+    <div class="label">Creative work</div>
+    <h2>Banners, posters, social posts <em class="wu-grad">and videos.</em></h2>
+    <!-- Add items in assets/js/data/portfolio.js -->
     <div class="g-pagework">
       <div class="g-gallery" id="pageWork" aria-live="polite"></div>
       <div class="g-gallery-empty" id="pageWorkEmpty" hidden>
         <div class="ge-tiles" aria-hidden="true">
-          <span><svg class="ic"><use href="#i-image"/></svg>Banners</span>
-          <span><svg class="ic"><use href="#i-slides"/></svg>Posters</span>
-          <span><svg class="ic"><use href="#i-users"/></svg>Social posts</span>
-          <span><svg class="ic"><use href="#i-clapper"/></svg>Videos</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Banners</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-slides"/></svg>Posters</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Social posts</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-clapper"/></svg>Videos</span>
         </div>
         <h3>New campaign work is on its way.</h3>
-        <p>We're adding our latest creative work here. Want to see examples now? Ask for them on a free strategy call.</p>
-        <button class="btn btn-accent" data-open="consult" data-interest="Portfolio examples">Book a Free Strategy Call</button>
+        <p>We're adding our latest creative work here. Want to see examples now? Ask for them on a call.</p>
+        <button class="btn btn-accent" data-open="consult" data-interest="Portfolio examples">Book a Call</button>
       </div>
       <div class="g-more"><button type="button" class="btn btn-out" id="pageWorkMore" hidden>Show more work</button></div>
     </div>
-    <h2 class="g-subh">The software experience behind our marketing</h2>
+  </div>
+</section>
 
-    <div class="filters" role="group" aria-label="Filter work">
-      <button type="button" data-filter="all" aria-pressed="true">All Work</button>
-      <button type="button" data-filter="software" aria-pressed="false">Software</button>
-      <button type="button" data-filter="marketing" aria-pressed="false">Marketing</button>
-      <button type="button" data-filter="case-studies" aria-pressed="false">Case Studies</button>
-    </div>
-
-    <div class="work-grid" id="workGrid">
-      <article class="panel work-card" data-type="marketing">
-        <div class="art" role="img" aria-label="Product video and brochure concept"><svg viewBox="0 0 520 340"><use href="#art-creative"/></svg></div>
-        <div class="body">
-          <span class="kicker">Marketing &amp; creative</span>
-          <h3>Good brands deserve good storytelling.</h3>
-          <p>Explore our approach to videos, social content and campaign design.</p>
-          <button class="link link-btn" data-work="creative">Explore our creative work <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <!-- Illustration: replace with an approved project screenshot -->
-        </div>
+<!-- ===================== MORE PROJECTS ===================== -->
+<section class="section alt" id="more-projects">
+  <div class="wrap">
+    <div class="label">More projects</div>
+    <h2>Different businesses. Different challenges. <em class="wu-grad">Real experience.</em></h2>
+    <div class="wu-more">
+      <article>
+        <span class="wu-learnt-ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span>
+        <small>Fintech · Malaysia</small>
+        <h3>E-Invoicing</h3>
+        <p>Enterprise e-invoicing for businesses meeting Malaysia's e-invoicing requirements.</p>
+        <h4>What it taught us</h4>
+        <p>How regulation drives buying decisions, and how to explain compliance software to finance teams without jargon.</p>
       </article>
-      <article class="panel work-card" data-type="software">
-        <div class="art" role="img" aria-label="FactorKPI dashboard concept"><svg viewBox="0 0 520 340"><use href="#art-dashboard"/></svg></div>
-        <div class="body">
-          <span class="kicker">Our own SaaS product</span>
-          <h3>FactorKPI</h3>
-          <p>Making workforce performance easier to track, understand and manage.</p>
-          <button class="link link-btn" data-work="factorkpi">Explore FactorKPI <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <!-- Illustration: replace with an approved project screenshot -->
-        </div>
+      <article>
+        <span class="wu-learnt-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <small>Enterprise · Quality &amp; compliance</small>
+        <h3>Quality Management System</h3>
+        <p>Software for quality workflows, process automation, audits, performance monitoring and reporting.</p>
+        <h4>What it taught us</h4>
+        <p>How enterprise buyers judge software: process fit, reporting and trust.</p>
       </article>
-      <article class="panel work-card" data-type="software">
-        <div class="art" role="img" aria-label="Software project list concept"><svg viewBox="0 0 520 340"><use href="#art-it"/></svg></div>
-        <div class="body">
-          <span class="kicker">Software development</span>
-          <h3>Software built for real businesses.</h3>
-          <p>A closer look at our software development experience through Patricius IT.</p>
-          <button class="link link-btn" data-work="patricius-it">Explore our projects <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <!-- Illustration: replace with an approved project screenshot -->
-        </div>
+      <article>
+        <span class="wu-learnt-ic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
+        <small>Travel tech</small>
+        <h3>Travelion</h3>
+        <p>Online travel booking and ticketing platform.</p>
+        <h4>What it taught us</h4>
+        <p>How people search, compare and pay online, and what makes them trust a booking.</p>
       </article>
     </div>
-    <div class="empty hidden" id="workEmpty">
-      <h3>Case studies are on the way.</h3>
-      <p>Verified case studies are being prepared. Explore our software and creative work in the meantime.</p>
-      <button class="btn btn-out" type="button" data-filter="all">Show all work</button>
-    </div>
+    <div class="actions"><a class="link" href="why-us.html#projects">More about our experience <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
 <section class="cta-band">
   <div class="wrap">
     <div class="cta-text">
-      <h2>Want marketing like this for your business?</h2>
-      <p>Tell us about your business and goals. We'll suggest where to start.</p>
+      <h2>Let's see what we can do for your business.</h2>
+      <p>Tell us what you're building. We'll show you where we'd start.</p>
     </div>
     <div class="actions">
-      <button class="btn" data-open="consult">Book a Free Strategy Call</button>
-      <button class="btn btn-out" data-open="trial">Request Free Trial</button>
+      <button class="btn" data-open="consult">Book a Call <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <a class="btn btn-out" href="why-us.html">Why Us</a>
     </div>
   </div>
 </section>
@@ -110,63 +140,10 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
-<script>
-  /* Our Work: filters + details pop-up */
-  (function () {
-    /* Each project: challenge -> what we did -> result.
-       Leave "result" empty until there are approved, verified figures; it is hidden while empty. */
-    var WORK = {
-      'factorkpi': { tag: 'Software development', title: 'FactorKPI',
-        challenge: 'Industrial and project-based teams needed a clearer way to track work output, time, quality and safety.',
-        did: 'We built FactorKPI, a workforce performance and KPI management product with reporting and dashboards.',
-        result: '',
-        note: 'The illustration is a design concept; it is not evidence of marketing results.' },
-      'patricius-it': { tag: 'Software development', title: 'Software built for real businesses.',
-        challenge: 'Businesses need dependable systems for everyday work, such as point of sale and quality management.',
-        did: 'Through Patricius IT we design and build custom B2B software, including POS and QMS systems. We bring that product understanding to every marketing project.',
-        result: '',
-        note: 'Detailed customer stories and approved project assets are still to be added.' },
-      'creative': { tag: 'Marketing & creative', title: 'Good brands deserve good storytelling.',
-        challenge: 'Great products and services are often overlooked because they are hard to explain.',
-        didLabel: 'What we offer',
-        did: 'Videos, explainers, social media content and advertising creatives that show how a business solves real problems.',
-        result: '',
-        note: 'These concept illustrations show the types of work we offer; they are not verified client results.' }
-    };
-    var cards = PD.$$('#workGrid .work-card'), empty = PD.$('#workEmpty');
-    // hide a filter until at least one card has that type (e.g. "Case Studies")
-    PD.$$('.filters [data-filter]').forEach(function (b) {
-      var t = b.getAttribute('data-filter');
-      if (t !== 'all' && !cards.some(function (c) { return c.getAttribute('data-type') === t; })) b.hidden = true;
-    });
-    function filter(type) {
-      PD.$$('.filters [data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === type); });
-      var shown = 0;
-      cards.forEach(function (c) {
-        var on = type === 'all' || c.getAttribute('data-type') === type;
-        c.classList.toggle('hidden', !on);
-        if (on) shown++;
-      });
-      empty.classList.toggle('hidden', shown > 0);
-    }
-    document.addEventListener('click', function (e) {
-      var f = e.target.closest('[data-filter]');
-      if (f) { filter(f.getAttribute('data-filter')); return; }
-      var w = e.target.closest('[data-work]');
-      if (w) {
-        var d = WORK[w.getAttribute('data-work')];
-        var parts = [['The challenge', d.challenge], [d.didLabel || 'What we did', d.did], ['The result', d.result]].filter(function (p) { return p[1]; });
-        PD.openDialog('<span class="label">' + PD.esc(d.tag) + '</span><h2 id="dlgTitle">' + PD.esc(d.title) + '</h2>' +
-          '<ol class="cs-steps">' + parts.map(function (p, i) {
-            return '<li><span class="cs-n">' + (i + 1) + '</span><div><h3>' + PD.esc(p[0]) + '</h3><p>' + PD.esc(p[1]) + '</p></div></li>';
-          }).join('') + '</ol>' +
-          '<p class="note">' + PD.esc(d.note) + '</p><div class="actions"><button class="btn" data-open="consult" data-interest="' + PD.esc(d.title) + '">Book a Free Strategy Call</button>' +
-          '<button class="btn btn-out" data-close>Back to our work</button></div>');
-      }
-    });
-  })();
-</script>
 <script src="assets/js/data/portfolio.js"></script>
+<script src="assets/js/data/experience.js"></script>
 <script src="assets/js/guideline.js"></script>
+<script src="assets/js/phase2.js"></script>
+<script src="assets/js/work.js"></script>
 </body>
 </html>
