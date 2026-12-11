@@ -123,7 +123,7 @@
   function sectionHTML(c, ci) {
     return '<section class="section svc-cat" id="' + c.id + '" aria-label="' + esc(c.name) + ' services and prices" data-anim>' + bgHTML(c) +
       '<div class="wrap">' +
-        '<div class="svc-bar"><h2>Choose a service</h2>' + P.currencySwitch() + '</div>' +
+        '<div class="svc-bar"><h2>Choose a service</h2>' + /* HIDDEN PRICES: P.currencySwitch() + */ '</div>' +
         '<div class="grp-tabs" role="tablist" aria-label="' + esc(c.name) + ' groups">' +
           c.groups.map(function (g, gi) {
             return '<button type="button" role="tab" data-c="' + ci + '" data-g="' + gi + '" aria-selected="' + (gi === 0) + '">' + esc(g.name) + '</button>';
@@ -138,7 +138,7 @@
           '</div>' +
         '</div>' +
         (c.id === 'search' ? searchExtras() : '') +
-        '<p class="legal-note">Indicative starting fees. Final scope and prices are confirmed before work begins. Ad spend and external tools are separate where applicable.</p>' +
+        /* HIDDEN PRICES: '<p class="legal-note">Indicative starting fees. Final scope and prices are confirmed before work begins. Ad spend and external tools are separate where applicable.</p>' + */
       '</div>' +
     '</section>';
   }
@@ -164,14 +164,14 @@
     desc.hidden = !g.desc;
     root.querySelector('[data-side="' + ci + '"]').innerHTML = g.items.map(function (it, i) {
       return '<button type="button" data-c="' + ci + '" data-i="' + i + '"' + (i === s.i ? ' aria-current="true"' : '') + '>' +
-        '<span>' + esc(it.name) + (isRec(c, it) ? '<em class="rec">' + I('star') + 'Recommended</em>' : '') + '</span><small>' + esc(price(it)) + '</small></button>';
+        '<span>' + esc(it.name) + (isRec(c, it) ? '<em class="rec">' + I('star') + 'Recommended</em>' : '') + '</span>' + /* HIDDEN PRICES: '<small>' + esc(price(it)) + '</small>' + */ '</button>';
     }).join('');
     var acc = root.querySelector('[data-acc="' + ci + '"]');
     home(ci);   // keep the detail card safe while the accordion is rebuilt
     acc.innerHTML = g.items.map(function (it, i) {
       return '<button type="button" class="acc-h" data-c="' + ci + '" data-a="' + i + '" aria-expanded="false">' +
         '<span class="acc-n">' + esc(it.name) + (isRec(c, it) ? '<em class="rec">' + I('star') + 'Recommended</em>' : '') + '</span>' +
-        '<span class="acc-p"><b>' + esc(price(it)) + '</b><small>' + esc(UNITS[it.unit] || it.unit) + '</small></span>' + I('chevron') + '</button>';
+        /* HIDDEN PRICES: '<span class="acc-p"><b>' + esc(price(it)) + '</b><small>' + esc(UNITS[it.unit] || it.unit) + '</small></span>' + */ I('chevron') + '</button>';
     }).join('');
     renderDetail(ci);
     place(ci);
@@ -186,7 +186,7 @@
     box.innerHTML =
       '<div class="svc-top">' +
         '<div><span class="chip">' + esc(g.name) + '</span>' + (isRec(c, it) ? '<span class="chip chip-rec">' + I('star') + 'Recommended starting point</span>' : '') + '<h3>' + esc(it.name) + '</h3><p>' + esc(it.desc) + '</p></div>' +
-        '<div class="pricebox"><div class="small">Proposed starting fee</div><div class="price">' + esc(price(it)) + '</div><div class="small">' + esc(UNITS[it.unit] || it.unit) + '</div></div>' +
+        /* HIDDEN PRICES: '<div class="pricebox"><div class="small">Proposed starting fee</div><div class="price">' + esc(price(it)) + '</div><div class="small">' + esc(UNITS[it.unit] || it.unit) + '</div></div>' + */
       '</div>' +
       '<div class="svc-facts">' +
         '<div><h4>What’s included</h4><ul class="checklist">' + it.includes.map(function (x) { return '<li>' + I('check') + '<span>' + esc(x.charAt(0).toUpperCase() + x.slice(1)) + '</span></li>'; }).join('') + '</ul></div>' +

@@ -13,17 +13,19 @@
     USD: ['Under USD 300', 'USD 300-600', 'USD 600-1,200', 'USD 1,200+', 'Not decided']
   };
 
-  $$('[data-currency-slot]').forEach(function (slot) { slot.outerHTML = P.currencySwitch(); });
+  // HIDDEN PRICES: currency switch
+  // $$('[data-currency-slot]').forEach(function (slot) { slot.outerHTML = P.currencySwitch(); });
 
   function renderPlans() {
     $('#plans').innerHTML = C.plans.map(function (p) {
-      var interest = p.name + ' monthly plan (' + P.money(p.bdt, p.usd) + ' / month)';
+      // HIDDEN PRICES: var interest = p.name + ' monthly plan (' + P.money(p.bdt, p.usd) + ' / month)';
+      var interest = p.name + ' monthly plan';
       return '<article class="panel plan' + (p.highlight ? ' highlight' : '') + '">' +
         (p.highlight ? '<span class="badge">Balanced starting point</span>' : '') +
         '<div class="plan-name"><span class="ic-box">' + I(p.icon) + '</span><h3>' + esc(p.name) + '</h3></div>' +
         (p.bestFor ? '<span class="plan-best">Best for: ' + esc(p.bestFor) + '</span>' : '') +
         '<p>' + esc(p.desc) + '</p>' +
-        '<div class="price">' + P.money(p.bdt, p.usd) + ' <small>/ month</small></div>' +
+        /* HIDDEN PRICES: '<div class="price">' + P.money(p.bdt, p.usd) + ' <small>/ month</small></div>' + */
         '<ul class="checklist">' + p.includes.map(function (x) { return '<li>' + I('check') + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul>' +
         '<button class="btn' + (p.highlight ? ' btn-accent' : ' btn-out') + '" data-open="consult" data-interest="' + esc(interest) + '">Discuss ' + esc(p.name) + '</button>' +
       '</article>';
@@ -44,7 +46,7 @@
     }
     t.innerHTML = '<caption class="sr-only">Compare the monthly plans</caption>' +
       '<thead><tr><td></td>' + C.plans.map(function (p, i) {
-        return '<th scope="col"' + hl[i] + '>' + esc(p.name) + '<small>' + esc(P.money(p.bdt, p.usd)) + ' / month</small></th>';
+        return '<th scope="col"' + hl[i] + '>' + esc(p.name) + /* HIDDEN PRICES: '<small>' + esc(P.money(p.bdt, p.usd)) + ' / month</small>' + */ '</th>';
       }).join('') + '</tr></thead>' +
       C.planCompare.map(function (g) {
         return '<tbody><tr class="cmp-group"><th scope="colgroup" colspan="' + (C.plans.length + 1) + '">' + esc(g.group) + '</th></tr>' +

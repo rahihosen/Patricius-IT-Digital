@@ -38,8 +38,11 @@
     P.$$('[data-from]').forEach(function (el) {
       var it = lowest[el.getAttribute('data-from')];
       if (!it) { el.textContent = ''; return; }
+      /* HIDDEN PRICES: "From" price on service cards
       var unit = UNIT[it.unit.replace('from/', '')] || '';
       el.innerHTML = '<small>From</small> <b>' + esc(P.money(it.bdt, it.usd)) + '</b><small>' + esc(unit) + '</small>';
+      */
+      el.textContent = '';
     });
 
     // Pricing: one card per monthly plan
@@ -47,14 +50,15 @@
     if (box && C.plans) {
       box.innerHTML = C.plans.map(function (p) {
         var price = P.money(p.bdt, p.usd);
-        var interest = p.name + ' monthly plan (' + price + ' / month)';
+        // HIDDEN PRICES: var interest = p.name + ' monthly plan (' + price + ' / month)';
+        var interest = p.name + ' monthly plan';
         var includes = p.includes.filter(function (x) { return x !== p.reporting; });
         return '<article class="pp' + (p.highlight ? ' hl' : '') + '"' + (STAGE_COLOR[p.bestFor] ? ' style="--st:' + STAGE_COLOR[p.bestFor] + '"' : '') + '>' +
           (p.highlight ? '<span class="pp-badge">Balanced starting point</span>' : '') +
           (p.bestFor ? '<span class="pp-best">Best for: ' + esc(p.bestFor) + '</span>' : '') +
           '<h3>' + esc(p.name) + '</h3>' +
           '<p class="pp-desc">' + esc(p.desc) + '</p>' +
-          '<div class="pp-price">' + esc(price) + ' <small>/ month</small></div>' +
+          /* HIDDEN PRICES: '<div class="pp-price">' + esc(price) + ' <small>/ month</small></div>' + */
           '<p class="pp-ads">Ad spend not included</p>' +
           '<ul>' + includes.map(check).join('') + '</ul>' +
           (p.reporting ? '<div class="pp-meta">' + I('chart') + '<span>Reporting: ' + esc(p.reporting) + '</span></div>' : '') +
@@ -72,7 +76,7 @@
         '<div class="gs-pname">' + I(p.icon || 'layers') + '<div><span class="gs-k">Where we\'d usually start</span><b>' + esc(p.name) + ' plan</b><small>' + esc(p.desc) + '</small></div></div>' +
         '<ul class="gs-pinc">' + p.includes.slice(0, 3).map(check).join('') + '</ul>' +
         '<div class="gs-pcta">' +
-          '<div class="gs-price"><b>' + esc(P.money(p.bdt, p.usd)) + '</b><small>/ month</small></div>' +
+          /* HIDDEN PRICES: '<div class="gs-price"><b>' + esc(P.money(p.bdt, p.usd)) + '</b><small>/ month</small></div>' + */
           '<button class="btn btn-accent" data-open="consult" data-interest="' + esc(stage + ' stage - ' + p.name + ' plan') + '">Discuss my growth goals ' + I('arrow') + '</button>' +
           '<span class="gs-pnote">Ad spend separate &middot; <a href="pricing.html#packages" data-page>Compare plans</a></span>' +
         '</div>';
@@ -120,7 +124,8 @@
     qs.hidden = false;
   }
 
-  P.$$('[data-home-currency]').forEach(function (slot) { slot.outerHTML = P.currencySwitch(); });
+  // HIDDEN PRICES: currency switch
+  // P.$$('[data-home-currency]').forEach(function (slot) { slot.outerHTML = P.currencySwitch(); });
   P.syncCurrency();
 
   // FAQ card: founder name, title and photo (or initials) from config.js
