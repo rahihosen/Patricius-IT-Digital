@@ -141,9 +141,16 @@
       }
       update();
     }
+    // stacked layout (phone/tablet): the bar fills smoothly while the three cards scroll past
+    function stacked() {
+      var first = phases[0].getBoundingClientRect(), last = phases[phases.length - 1].getBoundingClientRect();
+      var vh = window.innerHeight, start = vh * 0.8, end = vh * 0.62;
+      var span = (last.bottom - first.top) - (end - start);
+      how.style.setProperty('--p', clamp(span > 0 ? (start - first.top) / span : 0, 0, 1).toFixed(4));
+    }
     function update() {
       tick = false;
-      if (!pinned) return;
+      if (!pinned) { stacked(); return; }
       var r = track.getBoundingClientRect();
       var top = (parseFloat(getComputedStyle(stage).top) || 0);
       var travel = Math.max(1, track.offsetHeight - stage.offsetHeight);
@@ -178,7 +185,6 @@
           e.target.classList.add('on');
           phases.forEach(function (ph, k) { ph.classList.toggle('cur', k === n); });
           how.style.setProperty('--o1', n === 0 ? 1 : 0); how.style.setProperty('--o2', n === 1 ? 1 : 0); how.style.setProperty('--o3', n === 2 ? 1 : 0);
-          how.style.setProperty('--p', (n / 2).toFixed(2));
         });
       }, { rootMargin: '-35% 0px -45% 0px' });
       phases.forEach(function (ph) { io2.observe(ph); });

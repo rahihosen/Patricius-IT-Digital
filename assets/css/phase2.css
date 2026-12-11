@@ -192,6 +192,11 @@ html:not(.menu-open) body[data-nav="home"] .siteheader:not(.solid) .navservice>a
   :root{--subnav-h:60px}
   .subnav .wrap{padding-top:12px;padding-bottom:12px}
   .p2-hero-grid{grid-template-columns:1fr}
+  /* one column: headline and text, then the video, then the two buttons */
+  .p2-hero-grid{gap:0}
+  .p2-hero-grid .sx-hero-copy{display:contents}
+  .p2-hero-grid .g-hero-media{order:2;margin-top:34px}
+  .p2-hero-grid .actions{order:3;margin-top:28px}
   /* full-screen menu */
   html.menu-open .siteheader{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
   html.menu-open .mainnav.open{position:fixed;justify-content:flex-start;left:0;right:0;top:var(--header-h);height:calc(100vh - var(--header-h));height:calc(100dvh - var(--header-h));flex-wrap:nowrap;overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:6px 6% 40px;z-index:5}

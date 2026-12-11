@@ -8,6 +8,7 @@ PAGES
   services.html    Services - 7 services, 85 detailed services with prices
   pricing.html     Pricing - monthly plans + "Build your growth plan" form
   why-us.html      Why Us - story, foundation, approach, founder message
+  (founder quote band: assets/css/founderquote.css + assets/js/founderquote.js, used on Why Us and Our Work)
   our-work.html    Our Work - featured stories, country filter, insights, founder note
   work-<name>.html 11 client story pages + work-technology-partnerships.html (made from the client's Our Work preview)
   insights.html    Insights list; insight-<name>.html are the 6 articles
