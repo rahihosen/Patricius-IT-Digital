@@ -358,6 +358,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 .g-how-head .lead{margin:0;font-size:clamp(18px,1.6vw,22px)}
 .g-prog{position:relative;height:10px;border-radius:10px;background:rgba(15,23,42,.1);margin:30px 0 46px}
 .g-prog i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p) * 100%);border-radius:10px;background:linear-gradient(90deg,var(--g-blue),var(--g-violet),var(--g-green))}
+/* stacked layout: the bar stays in view under the menu while the three stages scroll past */
+.g-how:not(.pin) .g-how-stage{overflow:clip}
+.g-how:not(.pin) .g-prog{position:sticky;top:calc(var(--header-h) + var(--subnav-h) + 14px);z-index:6}
+.g-how:not(.pin) .g-prog:before{content:"";position:absolute;inset:-12px -14px -38px;border-radius:16px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:-1;box-shadow:0 8px 22px -14px rgba(15,23,42,.35)}
 .g-prog span{position:absolute;top:18px;font-size:15px;font-weight:800;color:var(--color-muted);white-space:nowrap}
 .g-prog .m1{left:0}.g-prog .m2{left:50%;transform:translateX(-50%)}.g-prog .m3{right:0}
 .g-phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}

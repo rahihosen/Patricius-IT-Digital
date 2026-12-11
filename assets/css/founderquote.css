@@ -1,0 +1,48 @@
+/* ============================================================
+   Founder quote band (Why Us and Our Work).
+   A full-width light band: Mr. Himel's round photo on the left, the quote in
+   large text on the right, signed underneath. No button.
+   Colours follow the active palette (the "Colours" picker).
+   Photo: set founder.photo in assets/js/config.js (see founderquote.js).
+   ============================================================ */
+.fq-band{
+  --fq-ink:var(--color-primary);
+  --fq-ac:var(--color-accent-text,var(--color-accent));
+  --fq-a1:var(--color-accent);
+  --fq-a2:var(--a2,var(--color-accent));
+  --fq-t1:color-mix(in srgb,var(--fq-a1) 5%,#fff);
+  --fq-u1:color-mix(in srgb,var(--fq-a2) 7%,#fff);
+  --fq-t3:color-mix(in srgb,var(--fq-a1) 15%,#fff);
+  --fq-u2:color-mix(in srgb,var(--fq-a2) 11%,#fff);
+  --fq-b1:color-mix(in srgb,var(--fq-a1) 15%,#fff);
+  --fq-g3:color-mix(in srgb,var(--fq-ink) 68%,#fff);
+  background:linear-gradient(180deg,var(--fq-t1),var(--fq-u1));
+  border-top:1px solid var(--fq-b1);border-bottom:1px solid var(--fq-b1);
+  padding:clamp(48px,6vw,84px) 0;margin:0;font-family:inherit;color:var(--fq-ink);
+}
+.fq-band *,.fq-band *:before{box-sizing:border-box}
+.fq-band .fq-in{width:min(var(--max,1200px),92%);margin:0 auto;padding:0;display:grid;grid-template-columns:clamp(150px,17vw,220px) 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.fq-band .fq-photo{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--fq-t3),var(--fq-u2));border:4px solid #fff;box-shadow:0 18px 44px color-mix(in srgb,var(--fq-ink) 14%,transparent),0 0 0 1px var(--fq-b1);display:flex;align-items:center;justify-content:center;color:var(--fq-ac)}
+.fq-band .fq-photo span{font-size:clamp(40px,5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.fq-band .fq-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.fq-band .fq-quote{position:relative;margin:0;padding:0 0 0 clamp(0px,1vw,8px)}
+.fq-band .fq-quote:before{content:"\201C";position:absolute;left:-6px;top:-.62em;font-size:clamp(90px,9vw,140px);line-height:1;font-weight:800;color:var(--fq-a2);opacity:.22;pointer-events:none}
+.fq-band .fq-quote blockquote{position:relative;margin:0;padding:0;border:0;background:none}
+.fq-band .fq-quote p{margin:0;font-size:clamp(22px,2.4vw,34px);line-height:1.42;font-weight:600;letter-spacing:-.022em;color:var(--fq-ink);max-width:30em}
+.fq-band .fq-quote figcaption{margin-top:22px;font-size:17.5px;line-height:1.4;color:var(--fq-g3)}
+.fq-band .fq-quote figcaption b{color:var(--fq-ink);font-weight:800}
+
+/* gentle entrance: the photo fades in, then the quote (script adds .fq-js, then .fq-seen) */
+.fq-band.fq-js .fq-photo{opacity:0;transform:scale(.92)}
+.fq-band.fq-js .fq-quote{opacity:0;transform:translateY(16px)}
+.fq-band.fq-js.fq-seen .fq-photo{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
+.fq-band.fq-js.fq-seen .fq-quote{opacity:1;transform:none;transition:opacity .9s ease .3s,transform .9s ease .3s}
+
+@media(max-width:760px){
+  .fq-band .fq-in{grid-template-columns:1fr;gap:26px;justify-items:start}
+  .fq-band .fq-photo{width:150px}
+  .fq-band .fq-quote:before{left:-2px;top:-.5em}
+}
+@media(prefers-reduced-motion:reduce){
+  .fq-band.fq-js .fq-photo,.fq-band.fq-js .fq-quote{opacity:1;transform:none;transition:none}
+}
