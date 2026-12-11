@@ -146,8 +146,8 @@ PHASE 2 (Founder feedback and responsive refinement)
 WHY US AND OUR WORK PAGES
 - Wording follows the client document "Why Us page full website wording".
 - assets/js/data/experience.js: pictures, logos and partner quotes. showPlaceholders: true draws a labelled box
-  wherever real material is still missing, and shows made-up sample logos (assets/img/sample/).
-  SET IT TO false BEFORE LAUNCH to hide the empty boxes and sample logos.
+  wherever real material is still missing, and shows made-up sample logos and quote authors (assets/img/sample/).
+  SET IT TO false BEFORE LAUNCH to hide the empty boxes and samples.
 - FactorKPI banners and video stills: PROJECTS media in assets/js/data/portfolio.js.
 - Founder message and team photo: founder / teamPhoto in assets/js/config.js.
 - Still to confirm: our role on E-Invoicing, QMS and Travelion; country lines other than Malaysia; permission for logos; testimonials.

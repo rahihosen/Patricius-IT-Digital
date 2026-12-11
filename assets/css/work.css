@@ -28,7 +28,13 @@ main [hidden]{display:none!important}
 
 .wu-strip{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:36px}
 .wu-strip p{margin:0;max-width:20ch;font-size:14.5px;color:var(--color-muted)}
-.wu-strip ul{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;list-style:none;margin:0;padding:0}
+.wu-marquee{flex:1 1 320px;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wu-track{display:flex;width:max-content;animation:wuSlide 36s linear infinite}
+.wu-marquee:hover .wu-track{animation-play-state:paused}
+.wu-strip ul{flex:none;display:flex;align-items:center;gap:46px;list-style:none;margin:0;padding:0 23px}
+.wu-strip li{flex:none}
+@keyframes wuSlide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.wu-track{width:auto;animation:none}.wu-track ul{flex-wrap:wrap;row-gap:14px}.wu-track ul[aria-hidden]{display:none}.wu-marquee{-webkit-mask-image:none;mask-image:none}}
 .wu-strip img{max-width:130px;height:36px;object-fit:contain}
 
 .wu-prompt{display:flex;flex-direction:column;align-items:center;gap:3px;width:max-content;max-width:100%;margin:38px auto 0;text-align:center;text-decoration:none;color:var(--color-primary)}
@@ -106,13 +112,15 @@ main [hidden]{display:none!important}
 .wu-two.wu-top{align-items:start;margin-top:22px}
 .wu-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .wu-tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:22px 0 0;padding:0}
-.wu-tags li>*{display:block;padding:10px 17px;border-radius:999px;background:var(--color-bg);border:1px solid var(--color-border);font-size:15.5px;font-weight:700;color:var(--color-primary);text-decoration:none}
-.wu-tags a:hover,.wu-tags a:focus-visible{border-color:var(--color-accent);background:color-mix(in srgb,var(--color-accent) 10%,var(--color-bg));color:var(--color-accent)}
+.wu-tags li>*{display:block;font:inherit;cursor:pointer;padding:10px 17px;border-radius:999px;background:var(--color-bg);border:1px solid var(--color-border);font-size:15.5px;font-weight:700;color:var(--color-primary);text-decoration:none}
+.wu-tags li>:hover,.wu-tags li>:focus-visible{border-color:var(--color-accent);background:color-mix(in srgb,var(--color-accent) 10%,var(--color-bg));color:var(--color-accent)}
 .wu-map{padding:22px;border-radius:24px;border:1px solid var(--color-border);background:var(--color-bg) radial-gradient(color-mix(in srgb,var(--color-primary) 18%,transparent) 1.4px,transparent 1.6px) 0 0/14px 14px}
 .wu-map>p{margin:12px 0 0;font-size:13.5px;color:var(--color-muted);text-align:center}
 .wu-map-plot{position:relative;aspect-ratio:285/160;margin:14px 6px}
-.wu-dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:0;background:none;cursor:pointer}
-.wu-dot:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--color-accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--color-accent) 20%,transparent)}
+.wu-dot{position:absolute;width:30px;height:20px;margin:-10px 0 0 -15px;padding:0;border:0;background:none;cursor:pointer}
+.wu-dot img{display:block;width:100%;height:100%;border-radius:4px;box-shadow:0 0 0 2px #fff,0 4px 10px -2px rgba(16,24,40,.45);transition:transform .2s}
+.wu-dot.on img,.wu-dot:hover img,.wu-dot:focus-visible img{transform:scale(1.15);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--color-accent),0 6px 14px -3px rgba(16,24,40,.45)}
+@media(max-width:560px){.wu-dot{width:24px;height:16px;margin:-8px 0 0 -12px}}
 .wu-dot span{position:absolute;left:50%;bottom:calc(100% + 4px);translate:-50% 0;display:none;width:max-content;max-width:190px;padding:8px 12px;border-radius:10px;background:var(--color-primary-dark);color:#fff;text-align:left;font-size:13.5px;line-height:1.35;pointer-events:none;z-index:2}
 .wu-dot.left span{translate:-70% 0}
 .wu-dot.on span{bottom:auto;top:calc(100% + 4px);translate:-88% 0}   /* below and to the left, clear of the neighbouring dots */

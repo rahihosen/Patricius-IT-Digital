@@ -109,7 +109,12 @@
   function slots(n, word) { var out = ''; while (n-- > 0) out += '<li class="wu-ph">' + word + '</li>'; return out; }
   var strip = $('#logoStrip'), wall = $('#collaborations');
   if (strip && (logos.length || holders)) {
-    $('ul', strip).innerHTML = logos.length ? logos.slice(0, 6).map(function (l) { return '<li>' + logo(l) + '</li>'; }).join('') : slots(6, 'LOGO');
+    /* sliding strip, like the one on the home page: two identical rows, the second makes the loop seamless */
+    var items = logos.map(function (l) { return '<li>' + logo(l).replace(' loading="lazy"', '') + '</li>'; });
+    while (items.length && items.length < 12) items = items.concat(items);
+    var row = items.length ? items.join('') : slots(12, 'LOGO'), track = $('.wu-track', strip);
+    track.innerHTML = '<ul>' + row + '</ul><ul aria-hidden="true">' + row + '</ul>';
+    track.style.animationDuration = (items.length || 12) * 3 + 's';
     strip.hidden = false;
   }
   if (wall && (logos.length || holders)) {
@@ -149,12 +154,12 @@
   /* ---------- Partner quotes ---------- */
   var quotes = list(X.quotes).filter(function (q) { return (q.quote && q.name) || (holders && q.company); }), sec = $('#partners');
   if (sec && quotes.length) {
-    $('.wu-quotes', sec).innerHTML = quotes.map(function (q) {
-      var ready = q.quote && q.name;
+    $('.wu-quotes', sec).innerHTML = quotes.map(function (q, i) {
+      var ready = q.quote && q.name, s = (!ready && holders && list(X.sampleAuthors)[i]) || {}, logo = q.logo || s.logo;
       return '<figure>' + (q.type ? '<small>' + esc(q.type) + '</small>' : '') + '<blockquote' + (ready ? '' : ' class="empty-q"') + '>' +
         esc(ready ? q.quote : '[Existing ' + q.company + ' testimonial, shown word for word once approved]') + '</blockquote><figcaption>' +
-        (q.logo ? '<img src="' + esc(q.logo) + '" alt="">' : '<i class="wu-ph">LOGO</i>') +
-        '<span><b>' + esc(ready ? q.name : 'Name, Role') + '</b>' + esc(ready ? [q.role, q.company].filter(Boolean).join(', ') : q.company) + '</span></figcaption></figure>';
+        (logo ? '<img src="' + esc(logo) + '" alt="">' : '<i class="wu-ph">LOGO</i>') +
+        '<span><b>' + esc(ready ? q.name : s.name || 'Name, Role') + '</b>' + esc([ready ? q.role : s.role, q.company].filter(Boolean).join(', ')) + '</span></figcaption></figure>';
     }).join('');
     sec.hidden = false;
   }

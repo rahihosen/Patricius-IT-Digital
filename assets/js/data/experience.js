@@ -41,6 +41,10 @@ window.EXPERIENCE = {
   sampleLogos: ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon', 'Zeta', 'Eta', 'Theta', 'Iota', 'Kappa', 'Lambda', 'Mu', 'Nu', 'Xi', 'Omicron', 'Pi', 'Rho', 'Sigma', 'Tau']
     .map(function (n, i) { return { name: 'Sample ' + n, image: 'assets/img/sample/logo-' + (i < 9 ? '0' : '') + (i + 1) + '.svg' }; }),
 
+  /* Made-up name, role and logo to preview the quote cards, one per card in order.
+     They show only while showPlaceholders is true and that quote is not filled in. */
+  sampleAuthors: [1, 2, 3].map(function (n) { return { name: 'Sample Name', role: 'Sample Role', logo: 'assets/img/sample/partner-' + n + '.svg' }; }),
+
   /* Partner quotes, word for word and confirmed by them. No email addresses.
      Fill quote, name and role; until then the card is an empty box (or hidden). */
   quotes: [
