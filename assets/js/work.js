@@ -121,6 +121,7 @@
     $('.wu-logos', wall).innerHTML = logos.length ? logos.map(function (l) {
       return '<li>' + (l.url ? '<a href="' + esc(l.url) + '">' + logo(l) + '<span>Read our story →</span></a>' : logo(l)) + '</li>';
     }).join('') : slots(X.logoSlots || 0, 'Logo');
+    if (X.logoSlots) $('.wu-logos', wall).innerHTML += '<li class="wu-total"><b>' + X.logoSlots + '</b><small>Business collaborations</small></li>';
     wall.hidden = false;
   }
 

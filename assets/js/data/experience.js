@@ -33,7 +33,8 @@ window.EXPERIENCE = {
   },
 
   /* Company logos (only with permission): { name: "Company", image: "assets/img/clients/company.svg", url: "" }
-     "url" is optional: add it when that story is ready. logoSlots = empty boxes shown until then. */
+     "url" is optional: add it when that story is ready. logoSlots = empty boxes shown until then,
+     and the total in the last cell. */
   logos: [],
   logoSlots: 19,
 
