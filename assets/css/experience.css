@@ -1,0 +1,81 @@
+/* ============================================================
+   Home: Experience & Achievements (sits between Why We're Different and Search & AI)
+   Colours are fixed to the approved reference (lavender and purple), whatever palette is being previewed.
+   ============================================================ */
+.g-exp{--ex:#7C5CFF;--exd:#0B0B2E;--exb:#2F5BFF;--exl:#E6E1FA;position:relative;overflow:hidden;isolation:isolate;
+  padding:clamp(60px,6.5vw,92px) 0 clamp(120px,13vw,190px);
+  background:radial-gradient(620px 360px at 94% 0,rgba(124,92,255,.14),transparent 70%),radial-gradient(560px 380px at 2% 34%,rgba(124,92,255,.09),transparent 70%),linear-gradient(180deg,#EEF4FF 0,#F6F3FF 15%,#F2EEFF 100%)}
+.exp-in{position:relative;z-index:1;text-align:center}
+
+/* faded dotted world maps and thin connection arcs, one on each side */
+.exp-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.exp-map{position:absolute;top:34px;height:440px;background:url(../img/world-dots.svg) no-repeat;background-size:1152px 448px;opacity:.9}
+.exp-map.l{left:0;width:min(38vw,720px);background-position:-130px 0;
+  -webkit-mask-image:radial-gradient(ellipse 92% 80% at 0% 38%,#000 0,rgba(0,0,0,.55) 48%,transparent 84%);mask-image:radial-gradient(ellipse 92% 80% at 0% 38%,#000 0,rgba(0,0,0,.55) 48%,transparent 84%)}
+.exp-map.r{right:0;width:min(32vw,620px);background-position:-560px 0;
+  -webkit-mask-image:radial-gradient(ellipse 96% 84% at 100% 30%,#000 0,rgba(0,0,0,.55) 50%,transparent 86%);mask-image:radial-gradient(ellipse 96% 84% at 100% 30%,#000 0,rgba(0,0,0,.55) 50%,transparent 86%)}
+.exp-arc{position:absolute;top:60px;width:min(36vw,520px);height:auto;overflow:visible}
+.exp-arc.l{left:0}.exp-arc.r{right:0}
+.exp-arc path{fill:none;stroke:color-mix(in srgb,var(--ex) 55%,transparent);stroke-width:1.2}
+.exp-arc .n{fill:var(--ex)}.exp-arc .h{fill:color-mix(in srgb,var(--ex) 22%,transparent)}
+.exp-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(90px,11vw,160px)}
+.exp-wave .w1{fill:rgba(124,92,255,.10)}.exp-wave .w2{fill:rgba(124,92,255,.15)}.exp-wave .w3{fill:#fff}
+
+/* eyebrow pill with a hairline on each side */
+.exp-eyebrow{display:flex;align-items:center;justify-content:center;gap:18px}
+.exp-eyebrow:before,.exp-eyebrow:after{content:"";flex:0 1 clamp(40px,11vw,150px);height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ex) 50%,transparent))}
+.exp-eyebrow:after{transform:scaleX(-1)}
+.exp-eyebrow span{padding:11px 26px;border-radius:999px;background:color-mix(in srgb,var(--ex) 12%,#fff);
+  color:color-mix(in srgb,var(--ex) 80%,#14123A);font-size:clamp(12.5px,1.2vw,16px);font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+
+.g-exp h2{margin:26px auto 0;max-width:none;font-size:clamp(38px,5vw,70px);line-height:1.07;letter-spacing:-.025em;font-weight:800;color:var(--exd)}
+.g-exp h2 em{font-style:normal;background:linear-gradient(90deg,var(--ex),var(--exb) 55%,var(--ex));-webkit-background-clip:text;background-clip:text;color:transparent}
+.exp-swoosh{display:block;margin:10px auto 0;width:min(30%,250px);height:14px}
+.exp-swoosh path{fill:none;stroke:var(--ex);stroke-width:3;stroke-linecap:round;opacity:.8}
+.exp-lead{max-width:780px;margin:26px auto 0;font-size:clamp(16px,1.4vw,20px);line-height:1.65;color:color-mix(in srgb,var(--exd) 78%,#fff)}
+
+/* four white counter cards in one row */
+.exp-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;list-style:none;margin:46px 0 0;padding:0;text-align:left}
+.exp-cards li{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:24px;background:#fff;
+  border:1px solid color-mix(in srgb,var(--ex) 12%,#fff);box-shadow:0 20px 44px -24px color-mix(in srgb,var(--ex) 50%,transparent),0 2px 6px rgba(16,24,40,.04)}
+.exp-ic{flex:none;display:grid;place-items:center;width:68px;height:68px;border-radius:20px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)}
+.exp-ic .ic{width:34px;height:34px}
+.exp-val{min-width:0;display:flex;flex-direction:column;justify-content:center;min-height:62px;padding-left:18px;border-left:1px solid var(--exl)}
+.exp-val b{display:block;font-size:clamp(36px,3.7vw,54px);line-height:1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--c) 82%,#101828)}
+.exp-val small{display:block;margin-top:6px;font-size:clamp(14px,1.2vw,17px);font-weight:700;line-height:1.25;color:color-mix(in srgb,var(--exd) 85%,#fff)}
+
+/* experience across borders: flag pills (they are labels, not buttons) */
+.exp-borders h3{display:flex;align-items:center;justify-content:center;gap:24px;margin:48px 0 22px;font-size:clamp(20px,1.9vw,27px);font-weight:800;color:var(--exd)}
+.exp-borders h3:before,.exp-borders h3:after{content:"";flex:0 1 clamp(40px,17vw,230px);height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ex) 55%,transparent))}
+.exp-borders h3:after{transform:scaleX(-1)}
+.exp-flags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;list-style:none;margin:0;padding:0}
+.exp-flags li{display:inline-flex;align-items:center;gap:10px;padding:9px 20px 9px 14px;border-radius:999px;background:#fff;cursor:default;
+  border:1px solid color-mix(in srgb,var(--ex) 14%,#fff);box-shadow:0 8px 20px -14px color-mix(in srgb,var(--ex) 55%,transparent);
+  font-size:clamp(14px,1.2vw,16.5px);font-weight:600;color:var(--exd)}
+.exp-flags img{display:block;width:30px;height:20px;border-radius:4px;box-shadow:0 0 0 1px rgba(16,24,40,.08)}
+
+.exp-cta{margin-top:40px}
+.exp-btn{display:inline-flex;align-items:center;gap:12px;padding:19px 40px;border-radius:999px;text-decoration:none;color:#fff;font-size:clamp(16px,1.4vw,19px);font-weight:700;
+  background:linear-gradient(95deg,#4A2FCB,#7A3BE8);
+  box-shadow:0 18px 36px -16px color-mix(in srgb,var(--ex) 75%,transparent);transition:transform .2s,box-shadow .2s}
+.exp-btn:hover,.exp-btn:focus-visible{transform:translateY(-2px);box-shadow:0 22px 40px -16px color-mix(in srgb,var(--ex) 85%,transparent)}
+.exp-btn .ic{width:20px;height:20px}
+
+@media(max-width:1100px){
+  .exp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .exp-arc{display:none}
+}
+@media(max-width:700px){
+  .exp-map.l{width:62vw;opacity:.7}.exp-map.r{width:50vw;opacity:.7}
+  .exp-eyebrow:before,.exp-eyebrow:after{display:none}
+  .exp-cards{gap:12px;margin-top:34px}
+  .exp-cards li{flex-direction:column;align-items:flex-start;gap:12px;padding:16px 14px}
+  .exp-ic{width:54px;height:54px;border-radius:16px}.exp-ic .ic{width:28px;height:28px}
+  .exp-val{padding-left:0;border-left:0;min-height:0}
+  .exp-borders h3{gap:14px;margin-top:38px}
+  .exp-flags{gap:8px}.exp-flags li{padding:7px 14px 7px 10px;gap:8px}.exp-flags img{width:26px;height:17px}
+}
+@media(max-width:480px){
+  .exp-borders h3{gap:10px;font-size:18px}.exp-borders h3:before,.exp-borders h3:after{flex-basis:24px}
+  .exp-flags{gap:5px}.exp-flags li{padding:6px 8px 6px 6px;gap:5px;font-size:11.5px}.exp-flags img{width:18px;height:12px;border-radius:3px}
+}
