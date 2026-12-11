@@ -8,7 +8,11 @@ PAGES
   services.html    Services - 7 services, 85 detailed services with prices
   pricing.html     Pricing - monthly plans + "Build your growth plan" form
   why-us.html      Why Us - story, foundation, approach, founder message
-  our-work.html    Our Work - work cards with filters
+  our-work.html    Our Work - featured stories, country filter, insights, founder note
+  work-<name>.html 11 client story pages + work-technology-partnerships.html (made from the client's Our Work preview)
+  insights.html    Insights list; insight-<name>.html are the 6 articles
+                   All Our Work pages share assets/css/ourwork.css (scoped under .ow) and assets/js/ourwork.js.
+                   Logos are in assets/img/work/. Confirm the clients agree to their logo, name and quote before launch.
   resources.html   Resources - 3 articles + SEO ROI calculator + Ad budget planner
   contact.html     Contact - consultation / free trial form (contact.html#trial opens the trial tab)
   privacy.html     Privacy Policy (draft template)
