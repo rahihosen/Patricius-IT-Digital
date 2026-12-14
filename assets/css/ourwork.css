@@ -307,4 +307,6 @@
 
 /* founder quote band: styles live in founderquote.css */
 .ow .fq-band{margin-top:64px}
+/* article: the text card fills its column so it lines up with the header band above it */
+.ow .abody{max-width:none}
 @media(max-width:900px){.ow .hero h1{font-size:clamp(32px,8vw,44px)}.ow .hero.chero h1,.ow .ahero h1{font-size:clamp(30px,7.4vw,40px)}}
