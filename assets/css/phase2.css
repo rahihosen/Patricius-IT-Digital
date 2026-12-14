@@ -166,6 +166,9 @@ html:not(.menu-open) body[data-nav="home"] .siteheader:not(.solid) .navservice>a
 
 /* ---------- Service pages ---------- */
 .page-hero.svc-hero{padding-bottom:36px}
+/* service pages: less empty space between the page title and the service picker */
+#svcRoot>.svc-cat{padding-top:44px;padding-bottom:72px}
+@media(max-width:780px){#svcRoot>.svc-cat{padding-top:32px;padding-bottom:56px}}
 .svc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .svc-bar h2{margin:0;font-size:clamp(24px,2.4vw,34px)}
 .svc-acc{display:none}
