@@ -13,6 +13,8 @@ PAGES
   work-<name>.html 11 client story pages + work-technology-partnerships.html (made from the client's Our Work preview)
   insights.html    Insights list; insight-<name>.html are the 6 articles
                    All Our Work pages share assets/css/ourwork.css (scoped under .ow) and assets/js/ourwork.js.
+                   Wording = Our_Work_Final_Content.docx (approved 14 Dec 2026). Featured: StudyLeap, AaronTech, Travelion.
+                   E-invoicing article (insight-e-invoicing-malaysia.html): re-check LHDN dates and thresholds once or twice a year.
                    Logos are in assets/img/work/. Confirm the clients agree to their logo, name and quote before launch.
   resources.html   Resources - 3 articles + SEO ROI calculator + Ad budget planner
   contact.html     Contact - consultation / free trial form (contact.html#trial opens the trial tab)
