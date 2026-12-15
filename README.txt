@@ -1,4 +1,4 @@
-PATRICIUS DIGITAL - Website
+DIGIVEX - Website
 ============================
 Open index.html in any browser. No installation needed.
 Live preview: https://rahihosen.github.io/Patricius-IT-Digital/

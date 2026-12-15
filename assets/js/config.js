@@ -6,7 +6,8 @@
 window.SITE = {
 
   /* ---- Company ---- */
-  name: "Patricius Digital",                       // shown in header, footer, chat, browser tab
+  name: "Digivex",                                 // shown in header, footer, chat, browser tab
+  logoAccent: "vex",                               // end of the name shown in the accent colour in the logo ("" = plain, or the last word of a two-word name)
   tagline: "Digital marketing agency for SaaS & B2B",      // small label above the hero headline
   description: "Smart marketing for SaaS and B2B brands: SEO, Google Ads, social media, AI search and creative content that turn interest into customers.",
 

@@ -23,7 +23,12 @@
   });
   // Logo wordmark: company name with the last word in the accent colour
   $$('[data-site="logo-name"]').forEach(function (el) {
-    var words = (S.name || '').trim().split(/\s+/), last = words.length > 1 ? words.pop() : '';
+    var name = (S.name || '').trim(), acc = S.logoAccent || '';
+    if (acc && name.length > acc.length && name.slice(-acc.length) === acc) {   // e.g. "Digivex" -> Digi + vex (accent)
+      el.innerHTML = esc(name.slice(0, -acc.length)) + '<span class="brand-accent">' + esc(acc) + '</span>';
+      return;
+    }
+    var words = name.split(/\s+/), last = words.length > 1 ? words.pop() : '';
     el.innerHTML = esc(words.join(' ')) + (last ? ' <span class="brand-accent">' + esc(last) + '</span>' : '');
   });
   var pageTitle = document.body.getAttribute('data-title');
